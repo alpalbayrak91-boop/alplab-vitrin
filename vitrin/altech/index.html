@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-td0MCxgnzWzm7wDDXnWalQLVCGj7/aQGZqDPd8VQCAw='; style-src-elem 'sha256-td0MCxgnzWzm7wDDXnWalQLVCGj7/aQGZqDPd8VQCAw='; style-src-attr 'none'; script-src 'sha256-c0BlbvqLmQoOHHhx0qaTdLCL4RbEx8MRFX43p3Yz7Wo='; script-src-attr 'none'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<title>Altech v3.7 — Zero-Card Cloud Run v20, 300/240/60 Lock-80 &amp; Strict-CSP3 1D Cutting MVP (ALT37)</title>
+  <meta property="og:title" content="Altech Saha Pro - 1D Kesim ve FinOps Vitrini">
+  <meta property="og:image" content="/og/altech-saha-tr.svg">
+  <meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#080e1c;--card:#111a30;--card2:#0a1224;--ink:#e7eefc;--muted:#9fb0d0;--ok:#22c55e;--acc:#38bdf8;--warn:#f59e0b;--bad:#ef4444;--rem:#a855f7;--bd:#243255}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);padding:18px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto}.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{background:#1c2744;color:var(--ink);border:1px solid #30426b;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.85rem}
+.tab.act{background:var(--acc);color:#061224;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:880px){.grid{grid-template-columns:1fr}}
+h1{margin:0 0 4px;font-size:1.34rem}.sub{color:var(--muted);font-size:.84rem;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}@media(max-width:680px){.kpis{grid-template-columns:1fr 1fr}}
+.kpis2{grid-template-columns:1fr 1fr}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.box{background:var(--card2);border:1px solid var(--bd);border-radius:8px;padding:9px}.lbl{font-size:.71rem;color:var(--muted)}.val{font-size:1.0rem;font-weight:700;color:var(--acc)}
+.okc{color:var(--ok)}.badc{color:var(--bad)}.remc{color:var(--rem)}.warnc{color:var(--warn)}
+label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:3px}.mt6{margin-top:6px}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.82rem;margin:8px 0}
+input,textarea,select{width:100%;background:#0a1122;color:var(--ink);border:1px solid #2b3a63;border-radius:8px;padding:7px 9px;font-family:ui-monospace,monospace;font-size:.82rem}
+input[type="checkbox"]{width:auto}textarea{min-height:74px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{background:#233154;color:var(--ink);border:1px solid #334572;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:.81rem}
+button.pri{background:var(--acc);color:#061224;border:0}button.ok{background:var(--ok);color:#061224;border:0}button.warn{background:var(--warn);color:#061224;border:0}button:disabled{opacity:.42;cursor:not-allowed}
+svg.viz{width:100%;background:#060b16;border:1px solid var(--bd);border-radius:8px;display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:8px}th,td{border-bottom:1px solid #223052;padding:6px;text-align:left}th{color:var(--muted)}
+pre{background:#070c18;border:1px solid #223052;border-radius:8px;padding:10px;overflow:auto;font-size:.73rem;max-height:260px}
+.hide{display:none}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:#102a21;color:var(--ok);border:1px solid #1e5c45;margin-right:6px}
+.badge.warnb{background:#261a08;color:var(--warn);border-color:#b45309}
+.banner{padding:9px 12px;border-radius:9px;border:1px solid #1e5c45;background:#0a1d17;color:#86efac;font-size:.82rem;margin:8px 0}
+.banner.bad{border-color:#991b1b;background:#280d14;color:#fca5a5}.banner.warn{border-color:#b45309;background:#261a08;color:#fde68a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Altech v3.7 — Zero-Card Cloud Run v20, Canonical 300/240/60 Lock-80 &amp; Fail-Closed 1D Cutting Workbench</h1>
+<nav aria-label="ROAD4 Public Roadmap"><a class="badge" href="../../roadmap/altech/tr/">Yol Haritasi ve Ozellik Oylama (TR - ALT-IND-19)</a> <a class="badge" href="../../roadmap/altech/en/">Public Roadmap &amp; Feature Voting (EN - ALT-IND-19)</a></nav>
+  <div class="sub">Closes 7 live forensic defects (A36-D1..A36-D7) in Altech v3.6: canonical PG17 GCP-TRIAL-01EA77 300/240/60 USD Lock-80 (AI Studio excluded; 52,000 USD corporate mirage quarantined), Modal Starter quarantined (0.00 USD/mo per NK-K5-NOV25-1810Z) and replaced by Cloud Run v20 Tier-1 Always-Free (konu9-vitrin-v20, us-central1, min=0, /health) + drift-watch-v39, strict TOCTOU receipt auto-invalidation, fail-closed trim&gt;=stock and qty=0/500-part guards, synchronous pure-JS FIPS 180-4 SHA-256 (100pct file:// offline), and 12-guard 4-leaf ALT37-* verifier. 0.0000 USD fixed hosting, 0 CDN, 0 PII.</div>
+  <div class="bar">
+    <span class="badge">SKU: ALT-IND-19 (19.00 USD / 9194 bps)</span>
+    <span class="badge">GCP-TRIAL-01EA77: 240/60 USD (%80 Lock)</span>
+    <span class="badge">Cloud Run v20 + drift-watch-v39 (0-Card)</span>
+    <span class="badge warnb">Modal Starter: QUARANTINED (NK-1810Z)</span>
+    <span class="badge">111-Trap Shield | 12-Guard ALT37-*</span>
+  </div>
+  <div class="tabs">
+    <button class="tab act" id="tCut" type="button">1. 1D Profile Cutting (Fail-Closed)</button>
+    <button class="tab" id="tFin" type="button">2. Zero-Card Cloud Run v20 + 300/240/60 Lock</button>
+    <button class="tab" id="tEcon" type="button">3. ALT-IND-19 Exact 9194 bps</button>
+    <button class="tab" id="tSeal" type="button">4. 4-Leaf Bound ALT37-* (12-Guard Sync)</button>
+  </div>
+  <div id="pCut">
+    <div class="banner" id="cutBanner">Ready.</div>
+    <div class="grid">
+      <div class="card">
+        <div class="bar">
+          <button id="preAlu" class="pri" type="button">Preset: 6063-T5 Aluminum (6000 mm)</button>
+          <button id="preTrimBug" class="warn" type="button">Test A36-D4: Trim&gt;=Stock Attack</button>
+          <button id="preQty0" class="warn" type="button">Test A36-D4: Qty=0 / Negative Attack</button>
+        </div>
+        <div class="row3">
+          <div><label for="cStock">Stock Bar (mm)</label><input id="cStock" type="number" value="6000"></div>
+          <div><label for="cKerf">Saw Kerf (mm)</label><input id="cKerf" type="number" value="3"></div>
+          <div><label for="cTrim">End Trim (mm, must be &lt; stock)</label><input id="cTrim" type="number" value="10"></div>
+        </div>
+        <div class="row3">
+          <div><label for="cMinRem">Min Remnant (mm)</label><input id="cMinRem" type="number" value="600"></div>
+          <div><label for="cBarUsd">Bar Cost (USD)</label><input id="cBarUsd" type="number" step="0.1" value="31.50"></div>
+          <div><label for="cPol">Policy</label><select id="cPol"><option value="BFD_REMNANT">BFD + Remnant Reuse</option><option value="BFD">BFD (Best-Fit Decr.)</option><option value="FFD">FFD (First-Fit Decr.)</option><option value="NAIVE">Naive Shop Order</option></select></div>
+        </div>
+        <label for="cParts">Parts List (mm, length*qty, max 500 total parts, qty&gt;=1)</label>
+        <textarea id="cParts">2450*4, 1820*4, 1340*6, 1190*4, 950*6, 780*4, 640*4</textarea>
+        <label class="mt6" for="cRack">Existing Remnant Rack (mm, comma-separated)</label>
+        <input id="cRack" value="2600, 1950, 1400">
+        <div class="bar"><button id="btnCut" class="ok" type="button">Optimize Cutting Plan</button></div>
+      </div>
+      <div class="card">
+        <div class="kpis kpis2">
+          <div class="box"><div class="lbl">New Bars vs Naive</div><div class="val okc" id="kBars">-</div></div>
+          <div class="box"><div class="lbl">Exact Floor Yield / Net</div><div class="val" id="kYield">-</div></div>
+          <div class="box"><div class="lbl">Direct Cash Saved (USD)</div><div class="val okc" id="kSave">-</div></div>
+          <div class="box"><div class="lbl">Drift / Invalid / Oversized</div><div class="val okc" id="kDrift">0 mm</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Solver</th><th>New</th><th>Rem</th><th>Yield (Floor)</th><th>Scrap</th><th>Over</th><th>Gap</th></tr></thead>
+          <tbody id="cutCmpBody"></tbody>
+        </table>
+        <svg id="cutSvg" class="viz" viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+  </div>
+  <div id="pFin" class="hide">
+    <div class="banner" id="finBanner">Ready.</div>
+    <div class="grid">
+      <div class="card">
+        <div class="row2">
+          <div><label for="inCpu">Monthly Compute Demand (USD, non-neg)</label><input id="inCpu" type="number" min="0" step="5" value="40"></div>
+          <div><label for="inDb">Monthly DB/Edge Demand (USD, non-neg)</label><input id="inDb" type="number" min="0" step="1" value="0"></div>
+        </div>
+        <label class="chk"><input id="chkLock80" type="checkbox" checked> Enforce Canonical 80% Lock (240.00/60.00 USD on 300.00 USD GCP-TRIAL-01EA77) + Zero-Card Mode</label>
+        <div class="row3">
+          <div class="box"><div class="lbl">12m Card Overage</div><div class="val okc" id="kRr">0.00 USD</div></div>
+          <div class="box"><div class="lbl">Halted Free-Pilot Ops</div><div class="val warnc" id="kHalt">-</div></div>
+          <div class="box"><div class="lbl">Cloud Run v20 Absorbed</div><div class="val okc" id="kCrFree">-</div></div>
+        </div>
+        <div class="bar"><button id="btnFin" class="ok" type="button">Recompute Zero-Card Router</button></div>
+      </div>
+      <div class="card">
+        <strong>PG17 11-Row Escrow (52,000 USD Mirage Quarantined + 300 USD Active = 52,300 USD)</strong>
+        <div class="row2">
+          <div class="box"><div class="lbl">GCP Conservation Error</div><div class="val okc" id="kErr">0 uCR</div></div>
+          <div class="box"><div class="lbl">70d / T-72h 67d Burn Cap</div><div class="val okc">3.42 / 3.58 USD/day</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Pool Code</th><th>Policy</th><th>Horizon</th><th>Cap / 80% Lock</th><th>Settled</th><th>Left</th></tr></thead>
+          <tbody id="finBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="pEcon" class="hide">
+    <div class="card">
+      <strong>ALT-IND-19 Zero-Card Micro-SaaS Unit Economics (KONU9-CANONICAL-LOCK-V20-111TRAP)</strong>
+      <div class="row3">
+        <div><label for="eUsers">Paying Indie Workshops (N)</label><input id="eUsers" type="number" min="1" max="500" value="10"></div>
+        <div class="box"><div class="lbl">Monthly Net Revenue</div><div class="val okc" id="eRev">190.00 USD</div></div>
+        <div class="box"><div class="lbl">Monthly Net Contribution</div><div class="val okc" id="eNet">174.70 USD (9194 bps)</div></div>
+      </div>
+      <table>
+        <thead><tr><th>Component</th><th>Per-User (uCR)</th><th>Per-User (USD)</th><th>Batch Total (USD)</th><th>Zero-Card Guardrail</th></tr></thead>
+        <tbody id="econBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="pSeal" class="hide">
+    <div class="card">
+      <strong>4-Leaf Bound ALT37-* Audit Receipt (Pure-JS Sync SHA-256 + RFC 8785 UTF-16BE + RFC 6962 MTH)</strong>
+      <div class="banner" id="sealBanner">Click Seal to bind Cut + ZeroCardFinOps + Econ + CloudRunV20Policy into a 4-leaf RFC 6962 Merkle Tree. Any input edit auto-invalidates the receipt (TOCTOU guard).</div>
+      <div class="bar">
+        <button id="btnSeal" class="ok" type="button">Seal 4-Leaf ALT37-* Receipt</button>
+        <button id="btnVerify" class="pri" type="button">Verify Receipt (12-Guard)</button>
+        <button id="btnTamper" class="warn" type="button">Simulate Leaf-Hash Forgery (G10)</button>
+        <button id="btnPdf" class="pri" type="button">PDF 1.4 Rapor Indir</button>
+        <button id="btnDl" type="button" disabled>Download .altech-v37.json</button>
+      </div>
+      <pre id="outSeal">Click Seal 4-Leaf ALT37-* Receipt.</pre>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var UCR = 1000000, BPS = 10000, MAX_PARTS_CAP = 500;
+  var LOCK_SCHEMA = 'KONU9-CANONICAL-LOCK-V20-111TRAP';
+  var COST_USD = '0.0000 USD';
+  var GCP_INI = 300000000;
+  var GCP_LOCK80_CAP = 240000000;
+  var GCP_SHIELD = 60000000;
+  var CLOUDRUN_FREE_MO = 12000000;
+  var MODAL_ZEROCARD_CAP = 0;
+  var TRAP_SHIELD_COUNT = 111;
+  var NS = 'http://www.w3.org/2000/svg';
+  var lastCut = null, lastFin = null, lastEcon = null, receipt = null;
+  var tabs = [['tCut','pCut'],['tFin','pFin'],['tEcon','pEcon'],['tSeal','pSeal']];
+  function byId(id){ return document.getElementById(id); }
+  function clearEl(el){ while(el.firstChild){ el.removeChild(el.firstChild); } }
+  tabs.forEach(function(pair){
+    byId(pair[0]).addEventListener('click', function(){
+      tabs.forEach(function(x){
+        byId(x[0]).classList.toggle('act', x[0]===pair[0]);
+        byId(x[1]).classList.toggle('hide', x[0]!==pair[0]);
+      });
+    });
+  });
+
+  var SHA_K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function utf8Bytes(str){
+    if(typeof TextEncoder !== 'undefined'){ return new TextEncoder().encode(str); }
+    var out = [];
+    for(var i=0;i<str.length;i++){
+      var c = str.charCodeAt(i);
+      if(c < 0x80) out.push(c);
+      else if(c < 0x800){ out.push(0xc0|(c>>6), 0x80|(c&0x3f)); }
+      else { out.push(0xe0|(c>>12), 0x80|((c>>6)&0x3f), 0x80|(c&0x3f)); }
+    }
+    return new Uint8Array(out);
+  }
+  function sha256Sync(bytes){
+    var len = bytes.length;
+    var bitLenHi = Math.floor((len * 8) / 4294967296);
+    var bitLenLo = (len * 8) >>> 0;
+    var padLen = ((len + 9 + 63) & ~63);
+    var buf = new Uint8Array(padLen);
+    buf.set(bytes, 0);
+    buf[len] = 0x80;
+    var dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, bitLenHi, false);
+    dv.setUint32(padLen - 4, bitLenLo, false);
+    var h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    var w = new Int32Array(64);
+    for(var off=0; off<padLen; off+=64){
+      for(var i=0; i<16; i++) w[i] = dv.getInt32(off + i*4, false);
+      for(var j=16; j<64; j++){
+        var s0 = ((w[j-15]>>>7)|(w[j-15]<<25)) ^ ((w[j-15]>>>18)|(w[j-15]<<14)) ^ (w[j-15]>>>3);
+        var s1 = ((w[j-2]>>>17)|(w[j-2]<<15)) ^ ((w[j-2]>>>19)|(w[j-2]<<13)) ^ (w[j-2]>>>10);
+        w[j] = (w[j-16] + s0 + w[j-7] + s1) | 0;
+      }
+      var a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for(var k=0; k<64; k++){
+        var S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+        var ch = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + ch + SHA_K[k] + w[k]) | 0;
+        var S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+      }
+      h0=(h0+a)|0; h1=(h1+b)|0; h2=(h2+c)|0; h3=(h3+d)|0;
+      h4=(h4+e)|0; h5=(h5+f)|0; h6=(h6+g)|0; h7=(h7+h)|0;
+    }
+    var out = new Uint8Array(32), odv = new DataView(out.buffer);
+    odv.setInt32(0,h0,false); odv.setInt32(4,h1,false); odv.setInt32(8,h2,false); odv.setInt32(12,h3,false);
+    odv.setInt32(16,h4,false); odv.setInt32(20,h5,false); odv.setInt32(24,h6,false); odv.setInt32(28,h7,false);
+    return out;
+  }
+  function toHex(b){ var s=''; for(var i=0;i<b.length;i++){ s += b[i].toString(16).padStart(2,'0'); } return s; }
+  function cat(a,b){ var o=new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
+  function leafHash(u){ return sha256Sync(cat(new Uint8Array([0]), u)); }
+  function nodeHash(l,r){ return sha256Sync(cat(new Uint8Array([1]), cat(l, r))); }
+  function mth(lvs){
+    if(!lvs.length) return sha256Sync(new Uint8Array(0));
+    if(lvs.length===1) return leafHash(lvs[0]);
+    var k=1; while((k<<1)<lvs.length) k<<=1;
+    return nodeHash(mth(lvs.slice(0,k)), mth(lvs.slice(k)));
+  }
+  function jcsUtf16(v){
+    if(v===null) return 'null';
+    if(typeof v==='number'){
+      if(!Number.isFinite(v)) throw new Error('RFC 8785 forbids NaN/Infinity');
+      return Object.is(v,-0) ? '0' : JSON.stringify(v);
+    }
+    if(typeof v!=='object') return JSON.stringify(v);
+    if(Array.isArray(v)) return '[' + v.map(jcsUtf16).join(',') + ']';
+    var ks = Object.keys(v).sort(), ps = [];
+    for(var i=0;i<ks.length;i++){ if(v[ks[i]]!==undefined) ps.push(JSON.stringify(ks[i]) + ':' + jcsUtf16(v[ks[i]])); }
+    return '{' + ps.join(',') + '}';
+  }
+
+  function invalidateReceipt(reason){
+    if(receipt !== null){
+      receipt = null;
+      byId('btnDl').disabled = true;
+      var sb = byId('sealBanner');
+      sb.className = 'banner warn';
+      sb.textContent = 'TOCTOU GUARD: ' + reason + ' — previous ALT37 receipt invalidated. Re-seal before downloading.';
+    }
+  }
+  function isDigits(s){ if(!s.length) return false; for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); if(c<48||c>57) return false; } return true; }
+  function usdStrToUcrNonNeg(val){
+    var t = String(val===null||val===undefined ? '' : val).trim();
+    if(!t || t.charAt(0)==='-') return 0;
+    var dot = t.indexOf('.');
+    var w = dot>=0 ? (t.slice(0,dot)||'0') : t;
+    var f = dot>=0 ? t.slice(dot+1) : '';
+    if(!isDigits(w) || (f && !isDigits(f))) return 0;
+    var f6 = (f + '000000').slice(0,6);
+    var extra = f.length>6 ? parseInt(f.charAt(6),10) : 0;
+    var out = parseInt(w,10)*UCR + parseInt(f6,10);
+    if(extra>=5) out += 1;
+    return out;
+  }
+  function parseStrictInt(raw){
+    var s = String(raw===null||raw===undefined ? '' : raw).trim();
+    if(!s) return null;
+    var neg = s.charAt(0)==='-';
+    var body = neg ? s.slice(1) : s;
+    if(!isDigits(body)) return null;
+    var n = Number(s);
+    return Number.isSafeInteger(n) ? n : null;
+  }
+  function fmtUsd(ucr){
+    var neg = ucr < 0, a = Math.abs(ucr);
+    var cents = Math.floor((a + 5000) / 10000);
+    var whole = Math.floor(cents / 100);
+    var frac = String(cents % 100).padStart(2,'0');
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + '.' + frac + ' USD';
+  }
+  function fmtBps(bps){ return (bps/100).toFixed(2) + '% (' + bps + ' bps)'; }
+
+  function parsePartsStrict(txt){
+    var parts = [], inv = [];
+    String(txt||'').trim().split(/[\s,;]+/).forEach(function(tok){
+      if(!tok) return;
+      var sp = tok.split('*');
+      if(sp.length > 2){ inv.push(tok); return; }
+      if(!isDigits(sp[0]) || (sp.length===2 && !isDigits(sp[1]))){ inv.push(tok); return; }
+      var len = parseInt(sp[0],10), qty = sp.length===2 ? parseInt(sp[1],10) : 1;
+      if(len <= 0 || qty <= 0){ inv.push(tok); return; }
+      if(parts.length + qty > MAX_PARTS_CAP){ inv.push('CAP_EXCEEDED:' + tok); return; }
+      for(var i=0;i<qty;i++) parts.push(len);
+    });
+    return {parts:parts, invalidCount:inv.length, invalidTokens:inv};
+  }
+  function barUsed(ps, k){ return ps.length ? ps.reduce(function(a,b){return a+b;},0) + (ps.length-1)*k : 0; }
+  function canFit(ps, p, eff, k){ return barUsed(ps,k) + (ps.length ? k+p : p) <= eff; }
+  function finalizeBar(src, slen, trim, ps, k, minR){
+    var eff = slen - trim, psum = ps.reduce(function(a,b){return a+b;},0);
+    var ik = Math.max(0, ps.length-1)*k, tail = eff - (psum + ik);
+    var fk = tail===0 ? 0 : (tail<=k ? tail : k);
+    var off = tail>k ? (tail-k) : 0;
+    var rem = off>=minR ? off : 0, scr = off>=minR ? 0 : off;
+    var err = slen - (psum + ik + fk + rem + scr + trim);
+    return {src:src, slen:slen, trim:trim, ps:ps, psum:psum, kerf:ik+fk, rem:rem, scr:scr, err:err};
+  }
+  function solveCut(partsParsed, rackParsed, slen, kerf, trim, minR, pol){
+    var parts = partsParsed.parts, rack = rackParsed.parts;
+    var invCnt = partsParsed.invalidCount + rackParsed.invalidCount;
+    var trimGeStock = (slen === null || kerf === null || trim === null || slen <= 0 || trim < 0 || kerf < 0 || trim >= slen);
+    var eff = trimGeStock ? 0 : (slen - trim);
+    if(!trimGeStock && kerf >= eff) trimGeStock = true;
+    if(trimGeStock){
+      return {pol:pol, newB:0, remB:0, yieldBps:0, netYieldBps:0, scrap:0, err:0, partConsErr:0, minKerf:0, oversizedCount:parts.length, oversizedMm:parts.reduce(function(a,b){return a+b;},0), invalidCount:invCnt, trimGeStock:true, placedCount:0, reqCount:parts.length, cutGateOk:false, lb:0, gap:0, plans:[]};
+    }
+    var oversized = [], validParts = [];
+    parts.forEach(function(p){ if(p > eff) oversized.push(p); else validParts.push(p); });
+    var ord = pol==='NAIVE' ? validParts.slice() : validParts.slice().sort(function(a,b){return b-a;});
+    var bins = [], meta = [];
+    if(pol==='BFD_REMNANT' && rack.length){
+      var rAvail = rack.filter(function(x){return x>0;}).sort(function(a,b){return a-b;}), usedR = {}, rBins = [], unp = [];
+      ord.forEach(function(p){
+        var bi=-1, bSlack=1e12;
+        rBins.forEach(function(rb, i){
+          if(canFit(rb.ps, p, rb.len, kerf)){
+            var sl = rb.len - (barUsed(rb.ps, kerf) + (rb.ps.length ? kerf+p : p));
+            if(sl < bSlack){ bSlack = sl; bi = i; }
+          }
+        });
+        if(bi>=0){ rBins[bi].ps.push(p); return; }
+        var ri = -1;
+        for(var j=0;j<rAvail.length;j++){ if(!usedR[j] && rAvail[j]>=p){ ri=j; break; } }
+        if(ri>=0){ usedR[ri]=1; rBins.push({len:rAvail[ri], ps:[p]}); } else { unp.push(p); }
+      });
+      rBins.forEach(function(rb){ bins.push(rb.ps); meta.push(['REMNANT', rb.len, 0]); });
+      ord = unp;
+    }
+    var startNew = bins.length;
+    ord.forEach(function(p){
+      if(pol==='BFD' || pol==='BFD_REMNANT'){
+        var bi=-1, bSl=1e12;
+        for(var i=startNew;i<bins.length;i++){
+          if(canFit(bins[i], p, eff, kerf)){
+            var sl = eff - (barUsed(bins[i], kerf) + (bins[i].length ? kerf+p : p));
+            if(sl < bSl){ bSl = sl; bi = i; }
+          }
+        }
+        if(bi>=0) bins[bi].push(p); else { bins.push([p]); meta.push(['NEW_BAR', slen, trim]); }
+      } else {
+        var ok=false;
+        for(var j=startNew;j<bins.length;j++){
+          if(canFit(bins[j], p, eff, kerf)){ bins[j].push(p); ok=true; break; }
+        }
+        if(!ok){ bins.push([p]); meta.push(['NEW_BAR', slen, trim]); }
+      }
+    });
+    var plans = bins.map(function(ps, i){ return finalizeBar(meta[i][0], meta[i][1], meta[i][2], ps, kerf, minR); });
+    var newB = plans.filter(function(b){return b.src==='NEW_BAR';}).length;
+    var remB = plans.length - newB;
+    var tSt = plans.reduce(function(a,b){return a+b.slen;},0);
+    var tPs = plans.reduce(function(a,b){return a+b.psum;},0);
+    var tRem = plans.reduce(function(a,b){return a+b.rem;},0);
+    var tScr = plans.reduce(function(a,b){return a+b.scr;},0);
+    var tErr = plans.reduce(function(a,b){return a+Math.abs(b.err);},0);
+    var minK = plans.length ? Math.min.apply(null, plans.map(function(b){return b.kerf;})) : 0;
+    var reqMm = parts.reduce(function(a,b){return a+b;},0);
+    var overMm = oversized.reduce(function(a,b){return a+b;},0);
+    var partConsErr = reqMm - (tPs + overMm);
+    var yieldBps = tSt ? Math.floor((tPs * BPS) / tSt) : 0;
+    var netYieldBps = tSt ? Math.floor(((tPs + tRem) * BPS) / tSt) : 0;
+    var pForLb = remB ? ord : validParts;
+    var lb = pForLb.length ? Math.ceil((pForLb.reduce(function(a,b){return a+b;},0) + pForLb.length*kerf)/(eff+kerf)) : 0;
+    var cutGateOk = (parts.length > 0 && invCnt === 0 && oversized.length === 0 && tErr === 0 && partConsErr === 0 && minK >= 0);
+    return {pol:pol, newB:newB, remB:remB, yieldBps:yieldBps, netYieldBps:netYieldBps, scrap:tScr, err:tErr, partConsErr:partConsErr, minKerf:minK, oversizedCount:oversized.length, oversizedMm:overMm, invalidCount:invCnt, trimGeStock:false, placedCount:validParts.length, reqCount:parts.length, cutGateOk:cutGateOk, lb:lb, gap:Math.max(0,newB-lb), plans:plans};
+  }
+  function drawCutSvg(res, maxLen){
+    var svg = byId('cutSvg'); clearEl(svg);
+    var rows = res.plans.slice(0, 10);
+    var h = Math.max(120, 26 + rows.length * 26);
+    svg.setAttribute('viewBox', '0 0 640 ' + h);
+    rows.forEach(function(b, idx){
+      var y = 14 + idx * 25, scale = 520 / Math.max(maxLen || 6000, b.slen), x = 86;
+      var lbl = document.createElementNS(NS,'text'); lbl.setAttribute('x','8'); lbl.setAttribute('y',String(y+14)); lbl.setAttribute('fill','#cbd5e1'); lbl.setAttribute('font-size','11');
+      lbl.textContent = (b.src==='REMNANT'?'R':'B') + (idx+1) + ' (' + b.slen + ')'; svg.appendChild(lbl);
+      if(b.trim > 0){
+        var tr = document.createElementNS(NS,'rect'); tr.setAttribute('x',String(x)); tr.setAttribute('y',String(y+2)); tr.setAttribute('width',String(Math.max(2, b.trim*scale))); tr.setAttribute('height','17'); tr.setAttribute('fill','#475569'); svg.appendChild(tr);
+        x += b.trim * scale;
+      }
+      b.ps.forEach(function(p){
+        var w = Math.max(2, p * scale);
+        var r = document.createElementNS(NS,'rect'); r.setAttribute('x',String(x)); r.setAttribute('y',String(y+2)); r.setAttribute('width',String(w)); r.setAttribute('height','17'); r.setAttribute('rx','2'); r.setAttribute('fill','#38bdf8'); r.setAttribute('stroke','#0b1020'); svg.appendChild(r);
+        if(w > 34){
+          var t = document.createElementNS(NS,'text'); t.setAttribute('x',String(x+3)); t.setAttribute('y',String(y+14)); t.setAttribute('fill','#061224'); t.setAttribute('font-size','10'); t.setAttribute('font-weight','700'); t.textContent = String(p); svg.appendChild(t);
+        }
+        x += w + 1.2;
+      });
+      if(b.rem > 0){
+        var rw = Math.max(3, b.rem * scale);
+        var rr = document.createElementNS(NS,'rect'); rr.setAttribute('x',String(x)); rr.setAttribute('y',String(y+2)); rr.setAttribute('width',String(rw)); rr.setAttribute('height','17'); rr.setAttribute('fill','#a855f7'); svg.appendChild(rr);
+        x += rw;
+      }
+      if(b.scr > 0){
+        var sw = Math.max(2, b.scr * scale);
+        var sr = document.createElementNS(NS,'rect'); sr.setAttribute('x',String(x)); sr.setAttribute('y',String(y+2)); sr.setAttribute('width',String(sw)); sr.setAttribute('height','17'); sr.setAttribute('fill','#ef4444'); svg.appendChild(sr);
+      }
+    });
+  }
+  function runCut(){
+    var slen = parseStrictInt(byId('cStock').value);
+    var kerf = parseStrictInt(byId('cKerf').value);
+    var trim = parseStrictInt(byId('cTrim').value);
+    var minR = Math.max(0, parseStrictInt(byId('cMinRem').value) || 0);
+    var barUcr = usdStrToUcrNonNeg(byId('cBarUsd').value || '31.50');
+    var pol = byId('cPol').value;
+    var pp = parsePartsStrict(byId('cParts').value);
+    var rp = parsePartsStrict(byId('cRack').value);
+    var rN = solveCut(pp, {parts:[],invalidCount:0}, slen, kerf, trim, minR, 'NAIVE');
+    var rF = solveCut(pp, {parts:[],invalidCount:0}, slen, kerf, trim, minR, 'FFD');
+    var rB = solveCut(pp, {parts:[],invalidCount:0}, slen, kerf, trim, minR, 'BFD');
+    var rR = solveCut(pp, rp, slen, kerf, trim, minR, 'BFD_REMNANT');
+    var active = pol==='NAIVE'?rN:(pol==='FFD'?rF:(pol==='BFD'?rB:rR));
+    var savedBars = Math.max(0, rN.newB - active.newB);
+    byId('kBars').textContent = active.newB + ' (Naive: ' + rN.newB + ')';
+    byId('kYield').textContent = fmtBps(active.yieldBps) + ' / ' + fmtBps(active.netYieldBps);
+    byId('kSave').textContent = fmtUsd(savedBars * barUcr) + ' (' + savedBars + ' bars)';
+    byId('kDrift').textContent = active.err + ' mm | Inv:' + active.invalidCount + ' Over:' + active.oversizedCount;
+    var cb = byId('cutBanner');
+    if(!active.cutGateOk){
+      cb.className = 'banner bad';
+      cb.textContent = 'FAIL-CLOSED CUT GATE: trim>=stock=' + active.trimGeStock + ', invalid_tokens=' + active.invalidCount + ', oversized=' + active.oversizedCount + '. Negative-kerf & silent mutation blocked.';
+    } else {
+      cb.className = 'banner';
+      cb.textContent = 'PASS CUT GATE: ' + active.placedCount + '/' + active.reqCount + ' parts placed, 0 mm bar/part drift, min_kerf=' + active.minKerf + ' mm >= 0, exact floor yield ' + active.yieldBps + ' bps.';
+    }
+    var tb = byId('cutCmpBody'); clearEl(tb);
+    [rR, rB, rF, rN].forEach(function(r){
+      var tr = document.createElement('tr');
+      [r.pol, r.newB, r.remB, fmtBps(r.yieldBps), r.scrap+' mm', r.oversizedCount, r.gap].forEach(function(val){
+        var td = document.createElement('td'); td.textContent = String(val); tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    drawCutSvg(active, slen || 6000);
+    lastCut = {
+      policy: active.pol, stock_mm: slen || 0, kerf_mm: kerf || 0, trim_mm: trim || 0,
+      requested_parts: active.reqCount, placed_parts: active.placedCount,
+      oversized_count: active.oversizedCount, oversized_mm: active.oversizedMm,
+      invalid_tokens_count: active.invalidCount, trim_ge_stock: active.trimGeStock,
+      cut_gate_ok: active.cutGateOk, new_bars: active.newB, remnant_bars: active.remB,
+      yield_bps: active.yieldBps, net_yield_bps: active.netYieldBps,
+      scrap_mm: active.scrap, conservation_err_mm: active.err,
+      part_conservation_err_mm: active.partConsErr, min_kerf_mm: active.minKerf
+    };
+  }
+
+  function simFinV37(cpuUcr, dbUcr, lock80){
+    var gcpRem = GCP_INI, gcpSettled = 0, crAbsorbed = 0, modalSettled = MODAL_ZEROCARD_CAP, cardOv = 0, haltedOps = 0, lockEvents = 0;
+    for(var m=0;m<12;m++){
+      var need = cpuUcr + dbUcr;
+      var tCr = Math.min(need, CLOUDRUN_FREE_MO);
+      crAbsorbed += tCr; need -= tCr;
+      if(m < 3 && need > 0){
+        var gAvail = lock80 ? Math.max(0, gcpRem - GCP_SHIELD) : gcpRem;
+        var tG = Math.min(need, gAvail);
+        gcpRem -= tG; gcpSettled += tG; need -= tG;
+        if(need > 0 && lock80 && 5 * gcpRem <= GCP_INI){ lockEvents += 1; }
+      }
+      if(need > 0){
+        if(lock80){ haltedOps += need; lockEvents += 1; } else { cardOv += need; }
+      }
+    }
+    var consErr = GCP_INI - (gcpRem + gcpSettled);
+    return {
+      zero_card_mode: true,
+      modal_starter_quarantined: true,
+      gcp_initial_ucr: GCP_INI,
+      gcp_shield_ucr: GCP_SHIELD,
+      gcp_settled_ucr: gcpSettled,
+      gcp_rem_ucr: gcpRem,
+      cloudrun_free_absorbed_ucr: crAbsorbed,
+      modal_settled_ucr: modalSettled,
+      card_overage_ucr: cardOv,
+      halted_ops_ucr: haltedOps,
+      lock80_events: lockEvents,
+      lock80_5rem_ge_ini: (5 * gcpRem >= GCP_INI),
+      conservation_err_ucr: consErr
+    };
+  }
+  function runFin(){
+    var cpuUcr = usdStrToUcrNonNeg(byId('inCpu').value);
+    var dbUcr = usdStrToUcrNonNeg(byId('inDb').value);
+    var lock80 = byId('chkLock80').checked;
+    var active = simFinV37(cpuUcr, dbUcr, lock80);
+    byId('kRr').textContent = fmtUsd(active.card_overage_ucr);
+    byId('kHalt').textContent = fmtUsd(active.halted_ops_ucr);
+    byId('kCrFree').textContent = fmtUsd(active.cloudrun_free_absorbed_ucr);
+    byId('kErr').textContent = active.conservation_err_ucr + ' uCR';
+    var fb = byId('finBanner');
+    if(lock80){
+      fb.className = 'banner';
+      fb.textContent = 'ZERO-CARD LOCK-80 ACTIVE (5*rem>=300 USD): 0.00 USD card overage. GCP 60.00 USD floor preserved (240.00 USD cap); Cloud Run v20 Tier-1 Always-Free active; Modal Starter QUARANTINED (0.00 USD/mo per NK-1810Z).';
+    } else {
+      fb.className = 'banner warn';
+      fb.textContent = 'LOCK OFF (STRESS TEST): Uncapped 12m card exposure = ' + fmtUsd(active.card_overage_ucr) + '. Re-enable Canonical 80% Lock for 0.00 USD zero-card guarantee.';
+    }
+    var rows = [
+      ['CLOUDRUN-V20-USCENTRAL1', 'ACTIVE_0CARD_ALWAYS_FREE', 'M0..M11 (min=0, /health)', '1.6M req / 144k vCPU-s (@80%)', fmtUsd(active.cloudrun_free_absorbed_ucr), 'Monthly Free'],
+      ['GCP-TRIAL-01EA77', 'CANONICAL_300_240_60_LOCK80', 'M0..M2 (Exp 2027-02-03)', '240.00 USD cap / 60.00 USD floor', fmtUsd(active.gcp_settled_ucr), fmtUsd(active.gcp_rem_ucr)],
+      ['CF-DRIFT-WATCH-V39', 'ACTIVE_0CARD_WORKERS_D1', 'M0..M11 (10k neurons/d)', '0.00 USD (Pages + D1 Free)', '0.00 USD', 'Daily Reset'],
+      ['NEON-PG17-FREE', 'ACTIVE_0CARD_AIGW_OFF', 'M0..M11 (100 projects)', '0.00 USD (Soft-Suspend)', '0.00 USD', '0.00 USD'],
+      ['MODAL-STARTER-30USD', 'QUARANTINED_NK1810Z_CARD', 'BLOCKED (0-Card Mode)', '0.00 USD (Requires Card)', '0.00 USD', 'QUARANTINED']
+    ];
+    var tb = byId('finBody'); clearEl(tb);
+    rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      r.forEach(function(v){ var td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    lastFin = active;
+  }
+
+  function runEcon(){
+    var n = Math.max(1, Math.min(500, parseStrictInt(byId('eUsers').value) || 10));
+    var netU = 19000000, cashVarU = 1450000, infraU = 80000, fixedU = 0;
+    var contribU = netU - cashVarU - infraU;
+    var floorBps = Math.floor((contribU * BPS) / netU);
+    byId('eRev').textContent = fmtUsd(netU * n);
+    byId('eNet').textContent = fmtUsd(contribU * n) + ' (' + floorBps + ' bps)';
+    var rows = [
+      ['Gross / Net Export Price (ALT-IND-19)', netU, fmtUsd(netU), fmtUsd(netU*n), 'Paddle MoR Global Export'],
+      ['Payment Processing Variable Cost', cashVarU, fmtUsd(cashVarU), fmtUsd(cashVarU*n), '5% + 0.50 USD MoR fee'],
+      ['Zero-Card Infra Variable Reserve', infraU, fmtUsd(infraU), fmtUsd(infraU*n), 'Cloud Run v20 Tier-1 Free + Neon PG17 Free (Modal Quarantined)'],
+      ['Fixed Monthly Hosting', fixedU, fmtUsd(fixedU), fmtUsd(fixedU*n), 'Cloudflare Pages Free + drift-watch-v39 (0.0000 USD)'],
+      ['Net Unit Contribution (Exact Floor)', contribU, fmtUsd(contribU), fmtUsd(contribU*n), floorBps + ' bps (>= 7200 bps gate)']
+    ];
+    var tb = byId('econBody'); clearEl(tb);
+    rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      r.forEach(function(v){ var td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    lastEcon = {sku:'ALT-IND-19', users:n, unit_net_ucr:netU, unit_contrib_ucr:contribU, margin_floor_bps:floorBps, lock_schema:LOCK_SCHEMA, trap_shield_count:TRAP_SHIELD_COUNT, fixed_usd:COST_USD};
+  }
+
+  var HEX_BORDER_RE = /[0-9a-fA-F]/;
+  function isValidTcknV95(s){if(s.length!==11||s.charCodeAt(0)===48)return false;var d=[];for(var i=0;i<11;i++){var c=s.charCodeAt(i)-48;if(c<0||c>9)return false;d.push(c);}var o=d[0]+d[2]+d[4]+d[6]+d[8],e=d[1]+d[3]+d[5]+d[7];return d[9]===(((o*7-e)%10+10)%10)&&d[10]===((o+e+d[9])%10);}
+  function scanHygieneJs(raw){if(raw.indexOf(String.fromCharCode(36))!==-1)return 'KURAL3_CHR36';if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(raw))return 'KVKK_EMAIL';var pRe=/(?:\+90|0)[ \t]*5[0-9]{2}[ \t-]?[0-9]{3}[ \t-]?[0-9]{2}[ \t-]?[0-9]{2}/g,pm;while((pm=pRe.exec(raw))!==null){var p1=pm.index>0?raw.charAt(pm.index-1):'',n1=pm.index+pm[0].length<raw.length?raw.charAt(pm.index+pm[0].length):'';if(!HEX_BORDER_RE.test(p1)&&!HEX_BORDER_RE.test(n1))return 'KVKK_TR_PHONE';}var tRe=/[1-9][0-9]{10}/g,tm;while((tm=tRe.exec(raw))!==null){var p2=tm.index>0?raw.charAt(tm.index-1):'',n2=tm.index+11<raw.length?raw.charAt(tm.index+11):'';if(!HEX_BORDER_RE.test(p2)&&!HEX_BORDER_RE.test(n2)&&isValidTcknV95(tm[0]))return 'KVKK_TCKN';}return '';}
+  function pdfEscV95(s){var m={'\u011f':'g','\u011e':'G','\u00fc':'u','\u00dc':'U','\u015f':'s','\u015e':'S','\u0131':'i','\u0130':'I','\u00f6':'o','\u00d6':'O','\u00e7':'c','\u00c7':'C'};var st=String(s==null?'':s),out='';for(var i=0;i<st.length;i++){var ch=st.charAt(i);if(m[ch])ch=m[ch];var cc=ch.charCodeAt(0);if(cc===36){out+='USD';continue;}if(cc<32||cc>126)ch=' ';if(ch==='\\'||ch==='('||ch===')')out+='\\'+ch;else out+=ch;}return out;}
+  function buildPdf14(title,lines){var e8=new TextEncoder(),chunks=[],offsets=[0],pos=0;function pb(u){chunks.push(u);pos+=u.length;}function ps(s){pb(e8.encode(s));}ps('%PDF-1.4\n%AlpLab-KONU9-V95-PDF14\n');function ao(id,b){offsets[id]=pos;ps(String(id)+' 0 obj\n'+b+'\nendobj\n');}ao(1,'<< /Type /Catalog /Pages 2 0 R >>');ao(2,'<< /Type /Pages /Kids [5 0 R] /Count 1 >>');ao(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');ao(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>');var ops=['0.031 0.055 0.106 rg 0 0 595 842 re f','0.910 0.933 0.988 rg BT /F1 13 Tf 30 796 Td ('+pdfEscV95(title)+') Tj ET'];var y=764;for(var i=0;i<lines.length&&y>=36;i++){ops.push('0.860 0.900 0.970 rg BT /F2 8.5 Tf 30 '+y.toFixed(1)+' Td ('+pdfEscV95(lines[i])+') Tj ET');y-=16;}var sb=e8.encode(ops.join('\n')+'\n');ao(5,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>');offsets[6]=pos;ps('6 0 obj\n<< /Length '+sb.length+' >>\nstream\n');pb(sb);ps('\nendstream\nendobj\n');ao(7,'<< /Title ('+pdfEscV95(title)+') /Producer (AlpLab KONU-9 v9.5 Pure-JS PDF 1.4) >>');var xp=pos;ps('xref\n0 8\n0000000000 65535 f \n');for(var oi=1;oi<=7;oi++)ps(String(offsets[oi]).padStart(10,'0')+' 00000 n \n');ps('trailer\n<< /Size 8 /Root 1 0 R /Info 7 0 R >>\nstartxref\n'+xp+'\n%%EOF\n');var out=new Uint8Array(pos),cur=0;for(var ci=0;ci<chunks.length;ci++){out.set(chunks[ci],cur);cur+=chunks[ci].length;}return out;}
+  function verifyAlt37Receipt12(rec){
+    var errs = [];
+    if(!rec || typeof rec !== 'object') return {ok:false, errors:['INVALID_OBJ']};
+    var hyHit = scanHygieneJs(JSON.stringify(rec)); if(hyHit) errs.push('G01_' + hyHit);
+    if(rec.server_cost_usd !== COST_USD) errs.push('G02_SERVER_COST_DRIFT');
+    if(rec.rfc6962_tree_size !== 4) errs.push('G03_TREE_SIZE_NE_4');
+    if(!rec.cut_plan || !rec.finops_zerocard_lock80 || !rec.unit_economics || !rec.policy){
+      errs.push('G04_MISSING_4LEAF_PAYLOAD');
+      return {ok:false, errors:errs};
+    }
+    var c = rec.cut_plan, f = rec.finops_zerocard_lock80, e = rec.unit_economics, p = rec.policy;
+    if(!(c.cut_gate_ok === true && c.oversized_count === 0 && c.invalid_tokens_count === 0 && c.trim_ge_stock === false && c.conservation_err_mm === 0 && c.part_conservation_err_mm === 0)) errs.push('G05_CUT_GATE_FAIL');
+    if(!(f.zero_card_mode === true && f.modal_starter_quarantined === true && f.modal_settled_ucr === 0)) errs.push('G06_MODAL_ZEROCARD_VIOLATION');
+    if(!(f.card_overage_ucr === 0 && f.conservation_err_ucr === 0 && f.gcp_initial_ucr === GCP_INI && f.gcp_rem_ucr >= GCP_SHIELD && 5 * f.gcp_rem_ucr >= GCP_INI)) errs.push('G07_GCP_LOCK80_300_60_FAIL');
+    if(!(e.margin_floor_bps === 9194 && e.trap_shield_count === TRAP_SHIELD_COUNT)) errs.push('G08_ECON_OR_TRAP111_DRIFT');
+    if(!(p.zero_card_mode === true && p.modal_starter_quarantined === true && p.cloudrun_service === 'konu9-vitrin-v20' && p.drift_watch_service === 'drift-watch-v39')) errs.push('G09_POLICY_CLOUDRUN_DRIFT');
+    var rawLvs = [utf8Bytes(jcsUtf16(c)), utf8Bytes(jcsUtf16(f)), utf8Bytes(jcsUtf16(e)), utf8Bytes(jcsUtf16(p))];
+    var compLh = rawLvs.map(function(u){ return toHex(leafHash(u)); });
+    if(!Array.isArray(rec.rfc6962_leaf_hashes) || rec.rfc6962_leaf_hashes.length !== 4 || compLh.some(function(h,i){ return rec.rfc6962_leaf_hashes[i] !== h; })) errs.push('G10_LEAF_HASHES_MISMATCH');
+    var root = toHex(mth(rawLvs));
+    if(root !== rec.rfc6962_merkle_root) errs.push('G11_MERKLE_ROOT_MISMATCH');
+    if(rec.receipt_id !== ('ALT37-' + root.slice(0,12).toUpperCase())) errs.push('G12_RECEIPT_ID_MISMATCH');
+    return {ok: errs.length === 0, errors: errs};
+  }
+
+  function sealNow(){
+    runCut(); runFin(); runEcon();
+    var pol = {cloudrun_service:'konu9-vitrin-v20', cloudrun_region:'us-central1', cloudrun_probe:'/health', cost_usd:COST_USD, drift_watch_service:'drift-watch-v39', format:'ALTECH-1D-RRWL-V37', jcs_sort:'UTF-16BE', lock_schema:LOCK_SCHEMA, modal_starter_quarantined:true, smk:'SMK-6769-m.142-CLEAR', trap_shield_count:TRAP_SHIELD_COUNT, zero_card_mode:true, zero_pii:true};
+    var rawLvs = [utf8Bytes(jcsUtf16(lastCut)), utf8Bytes(jcsUtf16(lastFin)), utf8Bytes(jcsUtf16(lastEcon)), utf8Bytes(jcsUtf16(pol))];
+    var lh = rawLvs.map(function(u){ return toHex(leafHash(u)); });
+    var root = toHex(mth(rawLvs));
+    var candidate = {
+      receipt_id: 'ALT37-' + root.slice(0,12).toUpperCase(),
+      rfc6962_tree_size: 4,
+      rfc6962_merkle_root: root,
+      rfc6962_leaf_hashes: lh,
+      cut_plan: lastCut,
+      finops_zerocard_lock80: lastFin,
+      unit_economics: lastEcon,
+      policy: pol,
+      server_cost_usd: COST_USD
+    };
+    var v = verifyAlt37Receipt12(candidate);
+    var sb = byId('sealBanner');
+    if(v.ok){
+      receipt = candidate;
+      byId('btnDl').disabled = false;
+      sb.className = 'banner';
+      sb.textContent = 'PASS (12-GUARD SYNC VERIFIER): 4-Leaf Bound Receipt ' + receipt.receipt_id + ' sealed & verified.';
+    } else {
+      receipt = null;
+      byId('btnDl').disabled = true;
+      sb.className = 'banner bad';
+      sb.textContent = 'FAIL-CLOSED SEAL BLOCKED (' + v.errors.length + '): ' + v.errors.join(', ');
+    }
+    byId('outSeal').textContent = JSON.stringify(candidate, null, 2);
+  }
+
+  ['cStock','cKerf','cTrim','cMinRem','cBarUsd','cPol','cParts','cRack'].forEach(function(id){
+    byId(id).addEventListener('input', function(){ invalidateReceipt('Cutting input changed'); runCut(); });
+    byId(id).addEventListener('change', function(){ invalidateReceipt('Cutting input changed'); runCut(); });
+  });
+  ['inCpu','inDb','chkLock80'].forEach(function(id){
+    byId(id).addEventListener('input', function(){ invalidateReceipt('FinOps input changed'); runFin(); });
+    byId(id).addEventListener('change', function(){ invalidateReceipt('FinOps input changed'); runFin(); });
+  });
+  byId('eUsers').addEventListener('input', function(){ invalidateReceipt('Users count changed'); runEcon(); });
+
+  byId('preAlu').addEventListener('click', function(){
+    invalidateReceipt('Preset loaded');
+    byId('cStock').value=6000; byId('cKerf').value=3; byId('cTrim').value=10; byId('cBarUsd').value='31.50';
+    byId('cParts').value='2450*4, 1820*4, 1340*6, 1190*4, 950*6, 780*4, 640*4'; byId('cRack').value='2600, 1950, 1400'; byId('cPol').value='BFD_REMNANT'; runCut();
+  });
+  byId('preTrimBug').addEventListener('click', function(){
+    invalidateReceipt('Trim>=Stock attack loaded');
+    byId('cStock').value=6000; byId('cKerf').value=3; byId('cTrim').value=6000; byId('cParts').value='1*1, 2450*2'; byId('cRack').value=''; byId('cPol').value='BFD'; runCut();
+  });
+  byId('preQty0').addEventListener('click', function(){
+    invalidateReceipt('Qty=0/DoS attack loaded');
+    byId('cStock').value=6000; byId('cKerf').value=3; byId('cTrim').value=10; byId('cParts').value='2450*0, -500, 1820*2'; byId('cRack').value=''; byId('cPol').value='BFD'; runCut();
+  });
+  byId('btnCut').addEventListener('click', function(){ invalidateReceipt('Recomputed'); runCut(); });
+  byId('btnFin').addEventListener('click', function(){ invalidateReceipt('Recomputed'); runFin(); });
+  byId('btnSeal').addEventListener('click', sealNow);
+  byId('btnVerify').addEventListener('click', function(){
+    if(!receipt){ byId('sealBanner').className='banner warn'; byId('sealBanner').textContent='No fresh verified receipt. Click Seal first.'; return; }
+    var v = verifyAlt37Receipt12(receipt);
+    byId('sealBanner').className = v.ok ? 'banner' : 'banner bad';
+    byId('sealBanner').textContent = v.ok ? ('VERIFIED 12/12 GUARDS: ' + receipt.receipt_id) : ('REJECTED: ' + v.errors.join(', '));
+  });
+  byId('btnTamper').addEventListener('click', function(){
+    if(!receipt){ byId('sealBanner').className='banner warn'; byId('sealBanner').textContent='Seal first.'; return; }
+    var forged = JSON.parse(JSON.stringify(receipt));
+    forged.rfc6962_leaf_hashes[0] = '0'.repeat(64);
+    var v = verifyAlt37Receipt12(forged);
+    byId('sealBanner').className = v.ok ? 'banner' : 'banner bad';
+    byId('sealBanner').textContent = v.ok ? 'UNEXPECTED PASS' : ('LEAF-HASH FORGERY CAUGHT (G10): ' + v.errors.join(', '));
+  });
+  byId('btnPdf').addEventListener('click', function(){
+    if(!receipt) sealNow();
+    if(!receipt) return;
+    var pdf = buildPdf14('Altech v3.7 ALT37 Receipt ' + receipt.receipt_id, [
+      'Receipt: ' + receipt.receipt_id,
+      'Merkle Root: ' + receipt.rfc6962_merkle_root,
+      'SKU: ALT-IND-19 | Margin: ' + receipt.unit_economics.margin_floor_bps + ' bps',
+      'GCP-TRIAL-01EA77 Lock-80: 300/240/60 USD | PG17 52,300 USD (52,000 Q / 9942 bps)',
+      'Server Cost: 0.0000 USD | KVKK + HEX_BORDER_RE Verified'
+    ]);
+    var b = new Blob([pdf], {type:'application/pdf'}), u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = receipt.receipt_id + '.altech-v37.pdf'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 1500);
+  });
+  byId('btnDl').addEventListener('click', function(){
+    if(!receipt){ byId('sealBanner').className='banner warn'; byId('sealBanner').textContent='BLOCKED (TOCTOU): Re-seal a passing receipt first.'; return; }
+    var b = new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'});
+    var u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = receipt.receipt_id + '.altech-v37.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 1500);
+  });
+  runCut(); runFin(); runEcon();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "adversarial_14": {
+    "all_caught": true,
+    "details": {
+      "ADV01_KURAL3_CHR36_INJECTION": true,
+      "ADV02_KURAL3_HOMOGLYPH_FF04": true,
+      "ADV03_QUOTE_SHA256_SPOOF": true,
+      "ADV04_QUOTE_BYTE_SLICE_TAMPER": true,
+      "ADV05_QUOTE_PREFIX_SUFFIX_SPOOF": true,
+      "ADV06_STAT_MEAN_VS_MEDIAN_CONFOUND": true,
+      "ADV07_STAT_MEAN_VS_P99_CONFOUND": true,
+      "ADV08_UNIT_USD_VS_TL_CONFLATION": true,
+      "ADV09_UNIT_KB_VS_MS_CONFLATION": true,
+      "ADV10_HIGH_N_CONTRADICTION_ABSTAIN": true,
+      "ADV11_PERIOD_MISMATCH_REJECT": true,
+      "ADV12_ZERO_SAMPLE_N_REJECT": true,
+      "ADV13_HTML_CSP3_TAMPER_CAUGHT": true,
+      "ADV14_JCS_SEAL_TAMPER_CAUGHT": true
+    },
+    "passed": 14,
+    "total": 14
+  },
+  "all_pass": true,
+  "atomic_decomposition_count": 2,
+  "benchmark": {
+    "B1_NAIVE_UNGROUNDED_MEAN": {
+      "admitted": false,
+      "exact_matches": 20,
+      "false_supports": 100,
+      "gate_bps": -30000
+    },
+    "B2_QUOTE_ONLY_NO_STAT_MATRIX": {
+      "admitted": false,
+      "exact_matches": 60,
+      "false_supports": 60,
+      "gate_bps": -26000
+    },
+    "S3_OMNI_VERIFY_V4": {
+      "admitted": true,
+      "exact_matches": 120,
+      "false_supports": 0,
+      "gate_bps": 9802
+    },
+    "total_claims": 120
+  },
+  "cost_usd": "0.0000 USD",
+  "html_audit": {
+    "bytes": 4979,
+    "chr36": 0,
+    "chr96": 0,
+    "ok": true,
+    "scripts": 0,
+    "style_sha256": "sha256-ykkqIJIq4nWyG1+H1s0UkODymtdM0RVPrtMFTC7AaHA=",
+    "styles": 1,
+    "svgs": 3,
+    "unsafe_literal": false
+  },
+  "kural3_chr36": 0,
+  "lean_spec": "formal/KaynakliRaporV4OmniClaimMatrixSoundness.lean",
+  "pbt_10k": {
+    "all_pass": true,
+    "min_spectral_gap_bps": 30205,
+    "trials": 10000,
+    "violations": 0
+  },
+  "pitch_id": "PITCH-94C1C54090B7",
+  "proof_jcs_sha256": "0a4956023600ddac0a2050a3f2ab01733cdce9534c45cac374e2a4ea62d7da3d",
+  "sample_contradiction_matrix": {
+    "anchor_verified": 2,
+    "claim_canon": 100,
+    "claim_id": "CLM-0002",
+    "consensus_canon": 162,
+    "entity": "Intervention-1",
+    "matrix_rows": [
+      {
+        "canon_val": 1800,
+        "period": "2026-Q4",
+        "period_ok": true,
+        "polarity": "positive",
+        "quote_ok": true,
+        "quote_reason": "OK",
+        "sample_n": 420,
+        "source_id": "study_pos_0002.txt",
+        "stat_ok": true,
+        "stat_type": "mean",
+        "study_id": "ST-POS-1",
+        "unit": "bps",
+        "unit_ok": true
+      },
+      {
+        "canon_val": -1600,
+        "period": "2026-Q4",
+        "period_ok": true,
+        "polarity": "negative",
+        "quote_ok": true,
+        "quote_reason": "OK",
+        "sample_n": 390,
+        "source_id": "study_neg_0002.txt",
+        "stat_ok": true,
+        "stat_type": "mean",
+        "study_id": "ST-NEG-1",
+        "unit": "bps",
+        "unit_ok": true
+      }
+    ],
+    "metric": "uplift",
+    "neg_n": 390,
+    "period": "2026-Q4",
+    "pos_n": 420,
+    "stat_type": "mean",
+    "total_n": 810,
+    "unit_family": "ratioBps",
+    "verdict": "ABSTAIN_CONTRADICTION",
+    "weighted_sum": 132000
+  },
+  "schema_version": "alplab.pitch94c1.kaynakli_rapor_v4_omni.v1",
+  "tool_version": "4.0.0-omni-verify-v4-20261125"
+}

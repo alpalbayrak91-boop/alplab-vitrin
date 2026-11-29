@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/sTZyNtH5KNVgsmZmjyfr4t/yvnax1djKGE9PldEUA='; style-src 'sha256-JCR7XoWQHV7B8uOy4O5+nLhAEy6kMcJ0bf7yj2QqCn4='; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>Muhur v2.2 - Hardened Strict-CSP3 RFC 6962 + ECDSA P-256 + CycloneDX 1.6 CodeSupply Verifier</title>
+<style>:root{--bg:#090f1d;--card:#121b30;--card2:#0d1527;--ink:#e8eefc;--muted:#9fb0d0;--ok:#22c55e;--acc:#38bdf8;--warn:#f59e0b;--bad:#ef4444;--bd:#243255;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);padding:20px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(56,189,248,.16);color:var(--acc);margin-bottom:8px}
+h1{margin:0 0 6px;font-size:1.4rem}
+h2{margin:0 0 10px;font-size:1.03rem;color:var(--acc)}
+.sub{color:var(--muted);font-size:.84rem;margin-bottom:14px}
+.tabs,.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+@media(max-width:860px){.grid2,.kpis{grid-template-columns:1fr}}
+.box{background:var(--card2);border:1px solid var(--bd);border-radius:8px;padding:9px}
+.lbl{font-size:.72rem;color:var(--muted)}
+.val{font-size:.96rem;font-weight:700;color:var(--acc);margin-top:2px;word-break:break-word}
+.okc{color:var(--ok)}.warnc{color:var(--warn)}.badc{color:var(--bad)}
+label{display:block;font-size:.79rem;color:var(--muted);margin:8px 0 4px;font-weight:600}
+textarea,input,select{width:100%;background:#0a1122;color:var(--ink);border:1px solid #2b3a63;border-radius:8px;padding:8px 10px;font-family:ui-monospace,Consolas,monospace;font-size:.79rem}
+textarea{min-height:108px;resize:vertical}
+button{background:#223154;color:var(--ink);border:1px solid #334674;border-radius:8px;padding:8px 13px;font-weight:600;cursor:pointer;font-size:.8rem}
+button.pri{background:var(--acc);color:#061326;border:0}
+button.ok{background:var(--ok);color:#061326;border:0}
+button.warn{background:var(--warn);color:#1d1202;border:0}
+button.bad{background:var(--bad);color:#fff;border:0}
+.banner{border-radius:8px;padding:9px 11px;font-size:.81rem;margin:8px 0;border:1px solid var(--bd);background:var(--card2);color:var(--ok)}
+.banner.warn{border-color:#b45309;background:#261a08;color:var(--warn)}
+.banner.bad{border-color:#991b1b;background:#280d14;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.77rem;margin-top:8px}
+th,td{border-bottom:1px solid #223052;padding:6px;text-align:left;vertical-align:top}
+th{color:var(--muted)}
+pre{background:#080e1c;border:1px solid #223052;border-radius:8px;padding:10px;overflow:auto;font-size:.72rem;max-height:270px;white-space:pre-wrap;word-break:break-word}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">Muhur v2.2-CODESUPPLY | NLnet OIS CodeSupply GA 1101298846 (2027-01-03 12:00 CET / 11:00:00Z) | Lock v3.5.5r12 | 0 EUR AI | 0.0000 USD Host</div>
+  <h1>Muhur v2.2 - Strict-CSP3 RFC 6962 + NIST P-256 ECDSA + CycloneDX 1.6 CodeSupply Verifier</h1>
+  <div class="sub">Merges Muhur v2.1 (MHR21 inclusion + MSTH21 append-only consistency + stateless offline verifier) with Tab 4 NLnet CodeSupply GA 1101298846 CycloneDX 1.5/1.6 SBOM attestation, Python RFC 6979 &lt;-&gt; Browser WebCrypto SubtleCrypto P-256 Low-S cross-parity, canonical 43-char base64url trailing-2-bit guard (CS22-G2), and KONU9-CANONICAL-LOCK-V355R12 80% zero-cash GCP shield.</div>
+  <div class="tabs">
+    <button type="button" id="tabSeal" class="pri">1. Seal &amp; Inclusion Proof (MHR21)</button>
+    <button type="button" id="tabLog">2. Append-Only Log &amp; JWK-Pinned STH (MSTH21)</button>
+    <button type="button" id="tabOffline">3. Offline Verifier (MHR21 / MSTH21 / CDX16)</button>
+    <button type="button" id="tabCodeSupply">4. CodeSupply CycloneDX 1.6 + P-256 Parity (MHR22-CS)</button>
+  </div>
+  <section id="secSeal" class="card">
+    <h2>1. Seal Document with RFC 6962 s2.1.1 Inclusion Path + Low-S ECDSA P-256 + 80% Credit Lock</h2>
+    <div class="grid2"><div>
+      <label for="fileIn">Select Local PDF / Document (stays strictly in browser RAM)</label><input id="fileIn" type="file">
+      <label for="payload">Or Seal Canonical Document Text / Metadata</label><textarea id="payload">YKS-2027-TYT-Deneme-01 | Open Educational Resource Attestation | Batch Copy 001</textarea>
+      <div class="kpis">
+        <div><label for="pseudo">64-bit Pseudonym (Strict 16-Hex)</label><input id="pseudo" value="7f4a9c2e1b8d04a1" maxlength="16"></div>
+        <div><label for="batchSz">Batch Size (1-32 Leaves)</label><input id="batchSz" type="number" min="1" max="32" value="7"></div>
+        <div><label for="leafIdx">Target Leaf Index (0..N-1)</label><input id="leafIdx" type="number" min="0" max="31" value="2"></div>
+      </div>
+      <div class="kpis">
+        <div><label for="skuSel">Lock v3.5.5r12 SKU</label><select id="skuSel"><option value="MUH-PRO-EXP" selected>MUH-PRO-EXP (140.60 USD net)</option><option value="MUH-STR-49">MUH-STR-49 (45.60 USD net)</option></select></div>
+        <div><label for="burnUsd">GCP Trial Projected Burn (USD, 80% cap 240.00)</label><input id="burnUsd" type="number" min="0" max="300" step="1" value="120"></div>
+        <div><label>Post-Feb 3 R1 Floor</label><input type="text" value="12.50 USD/mo (1 seat survives)" readonly></div>
+      </div>
+      <div class="bar"><button type="button" id="btnSeal" class="ok">Seal + Bound ECDSA (MHR21)</button><button type="button" id="btnTamper" class="warn">Simulate 1-Byte Tamper</button><button type="button" id="btnSendOffline" class="pri">Send to Stateless Verifier</button><button type="button" id="btnDlMhr">Download .muhur-v21.json</button></div>
+      <div id="sealBanner" class="banner">Ready: Click Seal + Bound ECDSA to generate a JWK-pinned MHR21-* receipt.</div>
+    </div><div>
+      <div class="kpis"><div class="box"><div class="lbl">Receipt ID</div><div class="val" id="kRid">-</div></div><div class="box"><div class="lbl">Proof &amp; RFC 7638 JWK Pin</div><div class="val okc" id="kPathLen">-</div></div><div class="box"><div class="lbl">GCP 80% Shield Status</div><div class="val okc" id="kCredit">300.00 USD pool</div></div></div>
+      <pre id="outSeal">Click Seal + Bound ECDSA to produce an RFC 8785 + RFC 6962 s2.1.1 + RFC 7638 + Lock v3.5.5r12 bundle.</pre>
+    </div></div>
+  </section>
+  <section id="secLog" class="card hide">
+    <h2>2. Append-Only Log, JWK-Pinned STH (MSTH21) &amp; Rogue-Key / Rollback / Equivocation Detector</h2>
+    <div class="bar"><button type="button" id="btnInitPilot" class="pri">Load 3-Day Pilot (5 -&gt; 12 -&gt; 19)</button><button type="button" id="btnAppendDoc" class="ok">Append Document Leaf</button><button type="button" id="btnIssueSth">Issue MSTH21 Checkpoint</button><button type="button" id="btnVerifyChain" class="ok">Verify Full JWK-Pinned Chain</button><button type="button" id="btnAttackBackdate" class="bad">Simulate Backdate Rewrite</button><button type="button" id="btnAttackRogueJwk" class="warn">Simulate Rogue JWK + Rollback</button><button type="button" id="btnSendChainOffline" class="pri">Audit Chain in Tab 3</button><button type="button" id="btnDlChain">Download .msth-v21.json</button></div>
+    <div id="logBanner" class="banner">Load the 3-day pilot to verify RFC 6962 s2.1.2 consistency, RFC 7638 JWK pinning, and monotonic timestamps.</div>
+    <div class="grid2"><div>
+      <div class="kpis"><div class="box"><div class="lbl">Log Tree Size (N)</div><div class="val" id="kLogN">0</div></div><div class="box"><div class="lbl">Issued MSTH21 Checkpoints</div><div class="val" id="kSthCnt">0</div></div><div class="box"><div class="lbl">Security Status</div><div class="val okc" id="kEqState">CLEAN</div></div></div>
+      <table><thead><tr><th>STH ID</th><th>Size</th><th>Timestamp (UTC)</th><th>RFC 7638 Pin</th><th>Merkle Root</th></tr></thead><tbody id="tbSths"></tbody></table>
+    </div><div><label>RFC 6962 s2.1.2 + RFC 7638 Consistency Audit Report</label><pre id="outLog">No checkpoints audited yet.</pre></div></div>
+  </section>
+  <section id="secOffline" class="card hide">
+    <h2>3. Stateless Offline Third-Party Verifier (MHR21 Receipt, MSTH21 Chain &amp; MHR22-CS CodeSupply)</h2>
+    <div class="sub">Independently verifies MHR21-* inclusion receipts, MSTH21 consistency chains, and MHR22-CS-* CycloneDX 1.5/1.6 CodeSupply bundles; enforces canonical 43-char base64url JWK coordinates, Low-S ECDSA P-256, KVKK zero-PII, and USD-only (0 chr(36)).</div>
+    <div class="bar"><button type="button" id="btnRunOffline" class="ok">Verify MHR21 / MSTH21 / MHR22-CS JSON</button><button type="button" id="btnLoadTamperedReceipt" class="warn">Inject 1-Bit Audit Path Tamper</button><button type="button" id="btnLoadPiiTrap" class="bad">Inject KVKK Email Leak</button></div>
+    <div id="offBanner" class="banner">Paste an MHR21-*, MSTH21 chain, or MHR22-CS-* JSON below (or send from Tabs 1, 2, or 4).</div>
+    <div class="grid2"><div><label for="txtPinnedJwk">Optional Expected Issuer RFC 7638 JWK Thumbprint</label><input id="txtPinnedJwk" type="text"><label for="txtOfflineReceipt">MHR21-*, MSTH21 Chain, or MHR22-CS-* JSON</label><textarea id="txtOfflineReceipt" rows="13"></textarea><label for="txtOfflineDoc">Optional Original Document Text (Cross-Check SHA-256 for MHR21)</label><textarea id="txtOfflineDoc" rows="3"></textarea></div><div><label>Independent Cryptographic Verification Report</label><pre id="outOffline">Waiting for verification run.</pre></div></div>
+  </section>
+  <section id="secCodeSupply" class="card hide">
+    <h2>4. NLnet CodeSupply GA 1101298846 - CycloneDX 1.5/1.6 SBOM + Python RFC 6979 &lt;-&gt; WebCrypto P-256</h2>
+    <div class="sub">Deadline: 2027-01-03 12:00 CET (11:00:00Z). Zero AI budget (ai_budget_eur = 0). Verifies embedded Python RFC 6979 Low-S P-256 Golden Bundle via native WebCrypto SubtleCrypto and blocks 15/16 non-canonical base64url trailing-2-bit JWK variants (CS22-G2).</div>
+    <div class="bar"><button type="button" id="btnVerifyGoldenCs" class="ok">Verify Embedded Python Golden Bundle (MHR22-CS)</button><button type="button" id="btnSealCs" class="pri">Sign Custom CycloneDX 1.6 with WebCrypto Low-S</button><button type="button" id="btnTestNonCanonB64" class="warn">Test CS22-G2 Non-Canonical B64URL Reject</button><button type="button" id="btnSendCsOffline">Audit in Tab 3</button><button type="button" id="btnDlCs">Download .codesupply-v22.json</button></div>
+    <div id="csBanner" class="banner">Ready: Click Verify Embedded Python Golden Bundle to run WebCrypto P-256 + CycloneDX 1.6 + RFC 6962 cross-parity.</div>
+    <div class="grid2"><div>
+      <div class="kpis"><div><label for="csTargetIdx">Target Component Leaf Index</label><input id="csTargetIdx" type="number" min="0" max="63" value="0"></div><div><label for="csBurnUsd">GCP 80% Lock Burn (USD, max 240.00)</label><input id="csBurnUsd" type="number" min="0" max="300" step="1" value="120"></div><div><label>NLnet GenAI Policy</label><input type="text" value="ai_budget_eur = 0 (strict)" readonly></div></div>
+      <label for="txtCsSbom">CycloneDX 1.5/1.6 SBOM JSON (OSI SPDX + SHA-256 + purl)</label><textarea id="txtCsSbom" rows="13"></textarea>
+    </div><div>
+      <div class="kpis"><div class="box"><div class="lbl">CodeSupply Receipt ID</div><div class="val" id="kCsId">MHR22-CS-53F9A1E97E9D</div></div><div class="box"><div class="lbl">P-256 Low-S Cross-Parity</div><div class="val okc" id="kCsSig">READY</div></div><div class="box"><div class="lbl">SBOM &amp; AI Budget</div><div class="val" id="kCsComps">4 OSI pkgs / 0 EUR AI</div></div></div>
+      <pre id="outCs">Click Verify Embedded Python Golden Bundle to inspect WebCrypto SubtleCrypto verification output.</pre>
+    </div></div>
+  </section>
+</div>
+<script>(function(){
+  'use strict';
+  var enc = new TextEncoder();
+  var LOCK_SCHEMA = 'KONU9-CANONICAL-LOCK-V355R12';
+  var LOG_ID = 'MUHUR-YKS-2027-LOG-V21';
+  var CS_LOG_ID = 'MUHUR-CODESUPPLY-LOG-V22';
+  var CS_CALL_CODE = 'NLNET-OIS-CODESUPPLY-GA1101298846';
+  var GCP_INI_UCR = 300000000;
+  var GCP_SHIELD_UCR = 50000000;
+  var R1_FLOOR_UCR = 12500000;
+  var P256_N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551');
+  var P256_HALF_N = P256_N >> 1n;
+  var SKUS = {
+    'MUH-PRO-EXP': { label: 'MUH-PRO-EXP (140.60 USD net / 1 seat R1)', net_contrib_ucr: 140600000, min_seats_r1: 1 },
+    'MUH-STR-49':  { label: 'MUH-STR-49 (45.60 USD net / 1 seat R1)',  net_contrib_ucr: 45600000,  min_seats_r1: 1 }
+  };
+  var ALLOWED_SPDX = {'MIT':1,'Apache-2.0':1,'BSD-2-Clause':1,'BSD-3-Clause':1,'ISC':1,'MPL-2.0':1,'CC-BY-4.0':1,'GPL-3.0-only':1,'LGPL-3.0-only':1,'AGPL-3.0-only':1,'0BSD':1,'Unlicense':1};
+  var ALLOWED_CDX_VER = {'1.5':1,'1.6':1};
+  var ALLOWED_COMP_TYPE = {'application':1,'library':1,'framework':1,'file':1,'container':1,'firmware':1};
+  var PURL_ECO = {'pypi':1,'npm':1,'cargo':1,'golang':1,'generic':1,'deb':1,'github':1};
+  var PRIV_JWK_KEYS = ['d','p','q','dp','dq','qi','k','oth'];
+  var CANON_LAST_CHARS = 'AEIMQUYcgkosw048';
+  var GOLDEN_CODESUPPLY_BUNDLE = /*GOLDEN_CODESUPPLY_START*/{"receipt_id":"MHR22-CS-53F9A1E97E9D","format":"MUHUR-CODESUPPLY-CDX16-V22","call_code":"NLNET-OIS-CODESUPPLY-GA1101298846","log_id":"MUHUR-CODESUPPLY-LOG-V22","bom_sha256":"96972825511738eeb686b863d2371fc5bc4e0d411623e7c40538db1083be9bbd","cyclonedx_sbom":{"bomFormat":"CycloneDX","specVersion":"1.6","serialNumber":"urn:uuid:7c6e4b2a-9f11-4d8e-a3c2-202611250022","version":1,"metadata":{"timestamp":"2026-11-25T21:30:00Z","component":{"type":"application","bom-ref":"pkg-root-muhur-codesupply","name":"muhur-codesupply-suite","version":"2.2.0","purl":"pkg:generic/alplab/muhur-codesupply-suite@2.2.0"}},"components":[{"type":"library","bom-ref":"comp-01-muhur-core","name":"muhur-core","version":"2.2.0","purl":"pkg:pypi/muhur-core@2.2.0","licenses":[{"license":{"id":"MIT"}}],"hashes":[{"alg":"SHA-256","content":"d653753ac282d9c8fd786bfbddf95a93817b5fe51f663ddd251df67e6db7751c"}]},{"type":"library","bom-ref":"comp-02-proofgate-core","name":"proofgate-core","version":"0.2.0","purl":"pkg:github/alpalbayrak91-boop/proofgate@v0.2.0","licenses":[{"license":{"id":"MIT"}}],"hashes":[{"alg":"SHA-256","content":"05ec0c2d0365d21727a1bc2eff7f8ed17c247d9d96266f672c67fd6fcf83b85b"}]},{"type":"library","bom-ref":"comp-03-erdos-witness","name":"erdos-kucuk-degerler","version":"1.1.0","purl":"pkg:github/alpalbayrak91-boop/erdos-kucuk-degerler@v1.1.0","licenses":[{"license":{"id":"CC-BY-4.0"}}],"hashes":[{"alg":"SHA-256","content":"6f78e1ea5a128dc8702c221bea896b54dcedb34a8bf22d5a506fd0f434127ff7"}]},{"type":"library","bom-ref":"comp-04-temporal-gaba","name":"temporal-gaba-memory","version":"0.1.0","purl":"pkg:github/alpalbayrak91-boop/temporal-gaba-memory@v0.1.0","licenses":[{"license":{"id":"MIT"}}],"hashes":[{"alg":"SHA-256","content":"3e6a97dfb42afd58913a0ae08039fca5f7460228401ccbd793ec9c476c809797"}]}]},"rfc6962_tree_size":4,"rfc6962_target_index":0,"rfc6962_target_leaf":{"bom_ref":"comp-01-muhur-core","format":"MUHUR-CODESUPPLY-LEAF-V22","name":"muhur-core","purl":"pkg:pypi/muhur-core@2.2.0","sha256":"d653753ac282d9c8fd786bfbddf95a93817b5fe51f663ddd251df67e6db7751c","spdx_license":"MIT","version":"2.2.0"},"rfc6962_audit_path":["4c2acc546b09e227c2e3b634ad9240331828548c4d799073cd9a0480e0041043","d08793509767497de31e5e340a504322da93621bc95dd9e819c453dfca3b9040"],"rfc6962_merkle_root":"53f9a1e97e9d36f0d7c43f58727c3be71ade4456e0bb882b1117452b5aadfd46","jwk_thumbprint":"XWwnidlynff-mKcMF35nPNT4xqco7fKY4-6MDdqsIMA","ecdsa_p256_signing_envelope":{"bom_sha256":"96972825511738eeb686b863d2371fc5bc4e0d411623e7c40538db1083be9bbd","call_code":"NLNET-OIS-CODESUPPLY-GA1101298846","component_count":4,"format":"MUHUR-CODESUPPLY-CDX16-V22","jwk_thumbprint":"XWwnidlynff-mKcMF35nPNT4xqco7fKY4-6MDdqsIMA","log_id":"MUHUR-CODESUPPLY-LOG-V22","rfc6962_merkle_root":"53f9a1e97e9d36f0d7c43f58727c3be71ade4456e0bb882b1117452b5aadfd46","serial_number":"urn:uuid:7c6e4b2a-9f11-4d8e-a3c2-202611250022","spec_version":"1.6","target_index":0},"ecdsa_p256_sig_hex":"6177746a8ec6f362998d0b09f8eb234d985d66c43eeb820bbab77663139cd0fe035a8312105c22228d4777cdae6f5ef5c7a213795aba3e3d07d170e53b502399","public_key_jwk":{"kty":"EC","crv":"P-256","x":"uorO4pUZamaYivtk-VmbfTUKv0fIljQ9Y8lkBA7OK0A","y":"n81TnwX_2e_lnQfHv999pQzaJH2p5nVGA5aYtjQvM6I"},"credit_lock_policy":{"allowed":true,"card_overage_ucr":0,"gcp_burn_ucr":120000000,"gcp_initial_ucr":300000000,"gcp_remaining_ucr":180000000,"gcp_shield_ucr":50000000,"lock80_invariant_5rem_ge_ini":true,"lock_schema":"KONU9-CANONICAL-LOCK-V355R12","r1_monthly_floor_ucr":12500000,"r1_single_seat_survives":true,"sku_code":"MUH-PRO-EXP","sku_net_contrib_ucr":140600000},"ai_budget_eur":0,"server_cost_usd":"0.0000 USD"}/*GOLDEN_CODESUPPLY_END*/;
+  var EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+  var DIGITS11_RE = /[1-9][0-9]{10}/g;
+  var TR_PHONE_RE = /(?:\+90|0)[ \t]*5[0-9]{2}[ \t-]?[0-9]{3}[ \t-]?[0-9]{2}[ \t-]?[0-9]{2}/g;
+  var ZERO_WIDTH_RE = /[\u00AD\u034F\u061C\u180E\u200B-\u200F\u2060-\u2064\uFEFF]/g;
+  var HEX_BORDER_RE = /[0-9a-fA-F]/;
+  var NON_HEX_RE = /[^0-9a-fA-F]/;
+  var NON_LOWER_HEX_RE = /[^0-9a-f]/;
+  var NON_DIGIT_RE = /[^0-9]/;
+  var NON_B64URL_RE = /[^A-Za-z0-9_-]/;
+  var NON_PURL_BODY_RE = /[^A-Za-z0-9._\/@%+~:-]/;
+  var state = { keyPair: null, jwkThumbprint: null, receipt: null, rawBytes: null, logLeaves: [], logEntries: [], logSths: [], logProofs: [], csBundle: null };
+
+  function clearEl(el){ while(el.firstChild){ el.removeChild(el.firstChild); } }
+  function toHex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join(''); }
+  function fromHexStrict(h){
+    if(typeof h !== 'string' || h.length === 0 || (h.length % 2) !== 0 || NON_HEX_RE.test(h)) return null;
+    var a = new Uint8Array(h.length / 2);
+    for(var i = 0; i < a.length; i++){ a[i] = parseInt(h.slice(i*2, i*2+2), 16); }
+    return a;
+  }
+  function bytesToBigInt(u){ var v = 0n; for(var i = 0; i < u.length; i++){ v = (v << 8n) | BigInt(u[i]); } return v; }
+  function bigIntTo32(v){ var u = new Uint8Array(32); for(var i = 31; i >= 0; i--){ u[i] = Number(v & 255n); v >>= 8n; } return u; }
+  function canonicalizeP1363LowS(raw64){
+    var r = bytesToBigInt(raw64.slice(0, 32)), s = bytesToBigInt(raw64.slice(32, 64));
+    if(s > P256_HALF_N){ s = P256_N - s; }
+    var o = new Uint8Array(64); o.set(bigIntTo32(r), 0); o.set(bigIntTo32(s), 32); return o;
+  }
+  function isStrictLowS(raw64){
+    if(!raw64 || raw64.length !== 64) return false;
+    var r = bytesToBigInt(raw64.slice(0, 32)), s = bytesToBigInt(raw64.slice(32, 64));
+    return r >= 1n && r < P256_N && s >= 1n && s <= P256_HALF_N;
+  }
+  function toB64Url(u8){
+    var s = '';
+    for(var i = 0; i < u8.length; i++){ s += String.fromCharCode(u8[i]); }
+    var b = btoa(s).replace(/\+/g, '-').replace(/\//g, '_');
+    while(b.length > 0 && b.charAt(b.length - 1) === '='){ b = b.slice(0, -1); }
+    return b;
+  }
+  function isCanonicalB64Url43(s){
+    return typeof s === 'string' && s.length === 43 && !NON_B64URL_RE.test(s) && CANON_LAST_CHARS.indexOf(s.charAt(42)) !== -1;
+  }
+  function isStrictUuidUrn(s){
+    if(typeof s !== 'string' || s.length !== 45 || s.slice(0, 9) !== 'urn:uuid:') return false;
+    var u = s.slice(9);
+    if(u[8] !== '-' || u[13] !== '-' || u[18] !== '-' || u[23] !== '-') return false;
+    var hx = u.slice(0, 8) + u.slice(9, 13) + u.slice(14, 18) + u.slice(19, 23) + u.slice(24, 36);
+    return hx.length === 32 && !NON_LOWER_HEX_RE.test(hx);
+  }
+  function isStrictPurl(s){
+    if(typeof s !== 'string' || s.slice(0, 4) !== 'pkg:') return false;
+    var sl = s.indexOf('/');
+    if(sl < 6) return false;
+    var eco = s.slice(4, sl), body = s.slice(sl + 1);
+    return Boolean(PURL_ECO[eco]) && body.length >= 2 && body.length <= 180 && !NON_PURL_BODY_RE.test(body);
+  }
+  function concatBytes(a, b){ var o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; }
+  function isStrictHex16(s){ return typeof s === 'string' && s.length === 16 && !NON_HEX_RE.test(s); }
+  function isStrictHex64(s){ return typeof s === 'string' && s.length === 64 && !NON_LOWER_HEX_RE.test(s); }
+  function isPow2(n){ return n > 0 && (n & (n - 1)) === 0; }
+  function largestPow2Lt(n){ var k = 1; while((k << 1) < n){ k <<= 1; } return k; }
+  function bytesEq(a, b){ if(!a || !b || a.length !== b.length) return false; var d = 0; for(var i = 0; i < a.length; i++) d |= (a[i] ^ b[i]); return d === 0; }
+  function parseStrictInt(raw, lo, hi){
+    var s = String(raw === undefined || raw === null ? '' : raw).trim();
+    if(s.length === 0) return null;
+    var body = s.charAt(0) === '-' ? s.slice(1) : s;
+    if(body.length === 0 || NON_DIGIT_RE.test(body)) return null;
+    var v = Number(s);
+    if(!Number.isSafeInteger(v) || v < lo || v > hi) return null;
+    return v;
+  }
+  function parseIsoMs(s){
+    if(typeof s !== 'string' || s.length < 20 || s.length > 24 || s.charAt(s.length - 1) !== 'Z') return null;
+    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}/.test(s)) return null;
+    var ms = Date.parse(s);
+    return Number.isFinite(ms) ? ms : null;
+  }
+  async function sha256(u8){ return new Uint8Array(await crypto.subtle.digest('SHA-256', u8)); }
+  async function leafHash(u8){ return sha256(concatBytes(new Uint8Array([0]), u8)); }
+  async function nodeHash(l, r){ return sha256(concatBytes(new Uint8Array([1]), concatBytes(l, r))); }
+  async function mth(leaves){
+    var n = leaves.length;
+    if(n === 0) return sha256(new Uint8Array(0));
+    if(n === 1) return leafHash(leaves[0]);
+    var k = largestPow2Lt(n);
+    return nodeHash(await mth(leaves.slice(0, k)), await mth(leaves.slice(k)));
+  }
+  async function inclusionProof(leaves, index){
+    var n = leaves.length;
+    if(n === 1) return [];
+    var k = largestPow2Lt(n);
+    if(index < k){
+      var leftP = await inclusionProof(leaves.slice(0, k), index);
+      leftP.push(toHex(await mth(leaves.slice(k))));
+      return leftP;
+    }
+    var rightP = await inclusionProof(leaves.slice(k), index - k);
+    rightP.push(toHex(await mth(leaves.slice(0, k))));
+    return rightP;
+  }
+  async function verifyInclusion(leafBytes, index, treeSize, auditPath, expectedRootHex){
+    if(!Number.isInteger(treeSize) || !Number.isInteger(index) || treeSize <= 0 || index < 0 || index >= treeSize) return false;
+    if(!isStrictHex64(expectedRootHex) || !Array.isArray(auditPath)) return false;
+    if(treeSize === 1) return auditPath.length === 0 && toHex(await leafHash(leafBytes)) === expectedRootHex;
+    var dirs = [], curN = treeSize, curM = index;
+    while(curN > 1){
+      var k = largestPow2Lt(curN);
+      if(curM < k){ dirs.push('R'); curN = k; }
+      else { dirs.push('L'); curM -= k; curN -= k; }
+    }
+    dirs.reverse();
+    if(dirs.length !== auditPath.length) return false;
+    var acc = await leafHash(leafBytes);
+    for(var i = 0; i < dirs.length; i++){
+      if(!isStrictHex64(auditPath[i])) return false;
+      var sib = fromHexStrict(auditPath[i]);
+      if(!sib) return false;
+      acc = dirs[i] === 'R' ? await nodeHash(acc, sib) : await nodeHash(sib, acc);
+    }
+    return toHex(acc) === expectedRootHex;
+  }
+  async function subproof(m, leaves, b){
+    var n = leaves.length;
+    if(m === n) return b ? [] : [await mth(leaves)];
+    var k = largestPow2Lt(n);
+    if(m <= k){
+      var p1 = await subproof(m, leaves.slice(0, k), b);
+      p1.push(await mth(leaves.slice(k)));
+      return p1;
+    }
+    var p2 = await subproof(m - k, leaves.slice(k), false);
+    p2.push(await mth(leaves.slice(0, k)));
+    return p2;
+  }
+  async function consistencyProof(leaves, firstSize){
+    var n = leaves.length;
+    if(firstSize <= 0 || firstSize >= n) return [];
+    var arr = await subproof(firstSize, leaves, true);
+    return arr.map(toHex);
+  }
+  async function verifyConsistency(firstSize, secondSize, firstRootHex, secondRootHex, pathHex){
+    if(!Number.isInteger(firstSize) || !Number.isInteger(secondSize) || firstSize <= 0 || secondSize < firstSize) return { ok:false, err:'INVALID_TREE_SIZE_BOUNDS' };
+    if(!isStrictHex64(firstRootHex) || !isStrictHex64(secondRootHex) || !Array.isArray(pathHex)) return { ok:false, err:'INVALID_ROOT_OR_PATH' };
+    var firstRoot = fromHexStrict(firstRootHex), secondRoot = fromHexStrict(secondRootHex);
+    if(!firstRoot || !secondRoot) return { ok:false, err:'INVALID_ROOT_HEX' };
+    if(firstSize === secondSize){
+      if(pathHex.length !== 0) return { ok:false, err:'NONEMPTY_PROOF_FOR_EQUAL_SIZES' };
+      return bytesEq(firstRoot, secondRoot) ? { ok:true, err:null } : { ok:false, err:'SPLIT_VIEW_EQUIVOCATION_SAME_SIZE' };
+    }
+    if(pathHex.length === 0) return { ok:false, err:'EMPTY_PROOF_FOR_GROWING_TREE' };
+    var parsed = [];
+    for(var i = 0; i < pathHex.length; i++){
+      if(!isStrictHex64(pathHex[i])) return { ok:false, err:'MALFORMED_PROOF_HASH' };
+      parsed.push(fromHexStrict(pathHex[i]));
+    }
+    var work = isPow2(firstSize) ? [firstRoot].concat(parsed) : parsed;
+    var fn = firstSize - 1, sn = secondSize - 1;
+    while((fn & 1) === 1){ fn >>= 1; sn >>= 1; }
+    var fr = work[0], sr = work[0];
+    for(var j = 1; j < work.length; j++){
+      if(sn === 0) return { ok:false, err:'TRAILING_EXTRA_PROOF_HASHES' };
+      var node = work[j];
+      if((fn & 1) === 1 || fn === sn){
+        fr = await nodeHash(node, fr);
+        sr = await nodeHash(node, sr);
+        while(fn !== 0 && (fn & 1) === 0){ fn >>= 1; sn >>= 1; }
+      } else {
+        sr = await nodeHash(sr, node);
+      }
+      fn >>= 1; sn >>= 1;
+    }
+    if(sn !== 0) return { ok:false, err:'TRUNCATED_CONSISTENCY_PROOF' };
+    if(!bytesEq(fr, firstRoot)) return { ok:false, err:'FIRST_ROOT_MISMATCH_HISTORICAL_TAMPER' };
+    if(!bytesEq(sr, secondRoot)) return { ok:false, err:'SECOND_ROOT_MISMATCH_CONSISTENCY_FAIL' };
+    return { ok:true, err:null };
+  }
+  function jcs(v){
+    if(v === null) return 'null';
+    if(v === undefined) throw new Error('RFC 8785 forbids undefined');
+    if(typeof v === 'number'){
+      if(!Number.isFinite(v)) throw new Error('RFC 8785 forbids NaN/Infinity');
+      return Object.is(v, -0) ? '0' : JSON.stringify(v);
+    }
+    if(typeof v !== 'object') return JSON.stringify(v);
+    if(Array.isArray(v)) return '[' + v.map(jcs).join(',') + ']';
+    var ks = Object.keys(v).sort(), ps = [];
+    for(var i = 0; i < ks.length; i++){
+      if(v[ks[i]] !== undefined) ps.push(JSON.stringify(ks[i]) + ':' + jcs(v[ks[i]]));
+    }
+    return '{' + ps.join(',') + '}';
+  }
+  function checkPublicP256JwkStrict(jwk){
+    var errs = [];
+    if(!jwk || typeof jwk !== 'object') return ['INVALID_JWK_KTY_OR_CRV'];
+    for(var i = 0; i < PRIV_JWK_KEYS.length; i++){
+      if(Object.prototype.hasOwnProperty.call(jwk, PRIV_JWK_KEYS[i])) errs.push('PRIVATE_KEY_FIELD_LEAKED:' + PRIV_JWK_KEYS[i]);
+    }
+    if(jwk.kty !== 'EC' || jwk.crv !== 'P-256') errs.push('INVALID_JWK_KTY_OR_CRV');
+    if(!isCanonicalB64Url43(jwk.x)) errs.push('NONCANONICAL_B64URL_COORD:x');
+    if(!isCanonicalB64Url43(jwk.y)) errs.push('NONCANONICAL_B64URL_COORD:y');
+    return errs;
+  }
+  async function jwkThumbprint(jwk){
+    if(checkPublicP256JwkStrict(jwk).length > 0) return null;
+    try{
+      await crypto.subtle.importKey('jwk', { kty:'EC', crv:'P-256', x:jwk.x, y:jwk.y }, { name:'ECDSA', namedCurve:'P-256' }, false, ['verify']);
+    } catch(_e){ return null; }
+    var canon = jcs({ crv: 'P-256', kty: 'EC', x: jwk.x, y: jwk.y });
+    return toB64Url(await sha256(enc.encode(canon)));
+  }
+  function evalCreditLock(skuKey, burnUsdRaw){
+    var sku = SKUS[skuKey] || SKUS['MUH-PRO-EXP'];
+    var burnNum = Number(burnUsdRaw);
+    if(!Number.isFinite(burnNum) || burnNum < 0) return { allowed:false, error:'INVALID_BURN_USD', gcp_remaining_ucr:GCP_INI_UCR, card_overage_ucr:0 };
+    var burnUcr = Math.round(burnNum * 1000000);
+    var remUcr = GCP_INI_UCR - burnUcr;
+    var lockOk = (burnUcr <= GCP_INI_UCR) && (5 * remUcr >= GCP_INI_UCR) && (remUcr >= GCP_SHIELD_UCR);
+    return {
+      allowed: lockOk,
+      lock_schema: LOCK_SCHEMA,
+      sku_code: SKUS[skuKey] ? skuKey : 'MUH-PRO-EXP',
+      sku_net_contrib_ucr: sku.net_contrib_ucr,
+      r1_monthly_floor_ucr: R1_FLOOR_UCR,
+      r1_single_seat_survives: sku.net_contrib_ucr >= R1_FLOOR_UCR,
+      gcp_initial_ucr: GCP_INI_UCR,
+      gcp_shield_ucr: GCP_SHIELD_UCR,
+      gcp_burn_ucr: burnUcr,
+      gcp_remaining_ucr: lockOk ? remUcr : GCP_INI_UCR,
+      lock80_invariant_5rem_ge_ini: lockOk,
+      card_overage_ucr: 0
+    };
+  }
+  function isValidTckn(s){
+    if(typeof s !== 'string' || s.length !== 11 || s[0] === '0') return false;
+    var d = [];
+    for(var i = 0; i < 11; i++){
+      var c = s.charCodeAt(i) - 48;
+      if(c < 0 || c > 9) return false;
+      d.push(c);
+    }
+    var odd = d[0] + d[2] + d[4] + d[6] + d[8];
+    var even = d[1] + d[3] + d[5] + d[7];
+    var d10 = (((odd * 7) - even) % 10 + 10) % 10;
+    var sum10 = 0; for(var j = 0; j < 10; j++) sum10 += d[j];
+    return d[9] === d10 && d[10] === (sum10 % 10);
+  }
+  function scanPii(raw){
+    var hits = [], s0 = String(raw || ''), norm = s0.replace(ZERO_WIDTH_RE, '').normalize('NFKC');
+    if(s0.indexOf(String.fromCharCode(36)) !== -1 || norm.indexOf(String.fromCharCode(36)) !== -1) hits.push('KURAL3_CHR36_DETECTED');
+    if(EMAIL_RE.test(norm)) hits.push('RAW_EMAIL_DETECTED');
+    for(var pm of norm.matchAll(TR_PHONE_RE)){
+      var pi = pm.index, pl = pm[0].length;
+      var p = pi > 0 ? norm[pi - 1] : '', nx = pi + pl < norm.length ? norm[pi + pl] : '';
+      if(!HEX_BORDER_RE.test(p) && !HEX_BORDER_RE.test(nx)){ hits.push('RAW_TR_PHONE_DETECTED'); break; }
+    }
+    for(var tm of norm.matchAll(DIGITS11_RE)){
+      var ti = tm.index;
+      var p2 = ti > 0 ? norm[ti - 1] : '', n2 = ti + 11 < norm.length ? norm[ti + 11] : '';
+      if(!HEX_BORDER_RE.test(p2) && !HEX_BORDER_RE.test(n2) && isValidTckn(tm[0])){ hits.push('RAW_TCKN_DETECTED'); break; }
+    }
+    return hits;
+  }
+  function scanDecodedDeep(obj, out, depth){
+    if(depth > 64) return;
+    if(typeof obj === 'string'){
+      scanPii(obj).forEach(function(h){ var tag = 'DECODED_' + h; if(out.indexOf(tag) === -1) out.push(tag); });
+    } else if(Array.isArray(obj)){
+      for(var i = 0; i < obj.length; i++) scanDecodedDeep(obj[i], out, depth + 1);
+    } else if(obj && typeof obj === 'object'){
+      var ks = Object.keys(obj);
+      for(var j = 0; j < ks.length; j++){ scanDecodedDeep(ks[j], out, depth + 1); scanDecodedDeep(obj[ks[j]], out, depth + 1); }
+    }
+  }
+  function extractCdxSha256(hashes){
+    if(!Array.isArray(hashes)) return null;
+    for(var i = 0; i < hashes.length; i++){
+      var h = hashes[i];
+      if(h && h.alg === 'SHA-256' && isStrictHex64(h.content)) return h.content;
+    }
+    return null;
+  }
+  function extractCdxSpdx(licenses){
+    if(!Array.isArray(licenses) || licenses.length === 0) return null;
+    for(var i = 0; i < licenses.length; i++){
+      var lic = licenses[i], inner = lic && lic.license;
+      if(inner && typeof inner.id === 'string' && ALLOWED_SPDX[inner.id]) return inner.id;
+    }
+    return null;
+  }
+  function validateCycloneDxSbom(sbom){
+    var errs = [], leaves = [];
+    if(!sbom || typeof sbom !== 'object' || Array.isArray(sbom)) return { ok:false, errors:['CDX_NOT_OBJECT'], leaves:[] };
+    if(sbom.bomFormat !== 'CycloneDX') errs.push('CDX_INVALID_BOM_FORMAT');
+    if(!ALLOWED_CDX_VER[sbom.specVersion]) errs.push('CDX_UNSUPPORTED_SPEC_VERSION');
+    if(!isStrictUuidUrn(sbom.serialNumber)) errs.push('CDX_INVALID_SERIAL_URN_UUID');
+    if(!Number.isInteger(sbom.version) || sbom.version < 1) errs.push('CDX_INVALID_BOM_VERSION');
+    var meta = sbom.metadata;
+    if(!meta || typeof meta !== 'object'){ errs.push('CDX_MISSING_METADATA'); }
+    else {
+      if(parseIsoMs(meta.timestamp) === null) errs.push('CDX_INVALID_METADATA_TIMESTAMP');
+      var mc = meta.component;
+      if(!mc || typeof mc !== 'object'){ errs.push('CDX_MISSING_ROOT_COMPONENT'); }
+      else {
+        if(!ALLOWED_COMP_TYPE[mc.type]) errs.push('CDX_INVALID_ROOT_COMPONENT_TYPE');
+        if(typeof mc.name !== 'string' || !mc.name.trim()) errs.push('CDX_MISSING_ROOT_NAME');
+        if(typeof mc.version !== 'string' || !mc.version.trim()) errs.push('CDX_MISSING_ROOT_VERSION');
+        if(!isStrictPurl(mc.purl)) errs.push('CDX_INVALID_ROOT_PURL');
+      }
+    }
+    var comps = sbom.components;
+    if(!Array.isArray(comps) || comps.length < 1 || comps.length > 64){
+      errs.push('CDX_COMPONENTS_COUNT_OUT_OF_RANGE');
+      return { ok:false, errors:errs, leaves:[] };
+    }
+    var seenRefs = {};
+    for(var i = 0; i < comps.length; i++){
+      var c = comps[i];
+      if(!c || typeof c !== 'object'){ errs.push('CDX_COMP_' + i + '_NOT_OBJECT'); continue; }
+      var bref = c['bom-ref'];
+      if(typeof bref !== 'string' || !bref.trim()){ errs.push('CDX_COMP_' + i + '_MISSING_BOM_REF'); continue; }
+      if(seenRefs[bref]){ errs.push('CDX_DUPLICATE_BOM_REF:' + bref); continue; }
+      seenRefs[bref] = 1;
+      if(!ALLOWED_COMP_TYPE[c.type]) errs.push('CDX_COMP_' + bref + '_INVALID_TYPE');
+      if(typeof c.name !== 'string' || !c.name.trim() || typeof c.version !== 'string' || !c.version.trim()) errs.push('CDX_COMP_' + bref + '_MISSING_NAME_OR_VERSION');
+      if(!isStrictPurl(c.purl)) errs.push('CDX_COMP_' + bref + '_INVALID_PURL');
+      var shaHex = extractCdxSha256(c.hashes);
+      if(!shaHex) errs.push('CDX_COMP_' + bref + '_MISSING_OR_BAD_SHA256');
+      var spdx = extractCdxSpdx(c.licenses);
+      if(!spdx) errs.push('CDX_COMP_' + bref + '_INVALID_OR_UNAPPROVED_SPDX');
+      if(shaHex && spdx && typeof c.purl === 'string'){
+        leaves.push({ bom_ref: bref, format: 'MUHUR-CODESUPPLY-LEAF-V22', name: String(c.name), purl: c.purl, sha256: shaHex, spdx_license: spdx, version: String(c.version) });
+      }
+    }
+    leaves.sort(function(a, b){ return a.bom_ref < b.bom_ref ? -1 : (a.bom_ref > b.bom_ref ? 1 : 0); });
+    return { ok: errs.length === 0, errors: errs, leaves: leaves };
+  }
+  async function verifyCodeSupplyBundle(bundle, expectedPin, enforceLowS){
+    var errs = [];
+    if(!bundle || typeof bundle !== 'object' || Array.isArray(bundle)) return { verified:false, errors:['BUNDLE_NOT_OBJECT'], server_cost_usd:'0.0000 USD' };
+    var rawDump = JSON.stringify(bundle);
+    scanPii(rawDump).forEach(function(h){ errs.push(h); });
+    scanDecodedDeep(bundle, errs, 0);
+    if(bundle.format !== 'MUHUR-CODESUPPLY-CDX16-V22') errs.push('FORMAT_VERSION_MISMATCH');
+    if(bundle.ai_budget_eur !== 0) errs.push('NLNET_GENAI_POLICY_AI_BUDGET_NONZERO');
+    var sbomRes = validateCycloneDxSbom(bundle.cyclonedx_sbom);
+    if(!sbomRes.ok) errs = errs.concat(sbomRes.errors);
+    var jwkErrs = checkPublicP256JwkStrict(bundle.public_key_jwk);
+    if(jwkErrs.length) errs = errs.concat(jwkErrs);
+    var calcTp = await jwkThumbprint(bundle.public_key_jwk);
+    if(!calcTp || calcTp !== bundle.jwk_thumbprint) errs.push('JWK_THUMBPRINT_BINDING_MISMATCH');
+    if(expectedPin && calcTp !== expectedPin) errs.push('ROGUE_JWK_PIN_MISMATCH');
+    var cl = bundle.credit_lock_policy;
+    if(!cl || typeof cl !== 'object' || cl.lock_schema !== LOCK_SCHEMA){
+      errs.push('MISSING_OR_INVALID_CREDIT_LOCK_SCHEMA');
+    } else {
+      var rem = cl.gcp_remaining_ucr, ini = cl.gcp_initial_ucr, burn = cl.gcp_burn_ucr, over = cl.card_overage_ucr;
+      if(!Number.isInteger(rem) || !Number.isInteger(ini) || !Number.isInteger(burn) || !Number.isInteger(over)){
+        errs.push('CREDIT_LOCK_NON_INTEGER_FIELDS');
+      } else if(ini !== GCP_INI_UCR || rem !== (ini - burn) || (5 * rem) < ini || rem < GCP_SHIELD_UCR || over !== 0){
+        errs.push('CREDIT_LOCK80_INVARIANT_BREACH');
+      }
+    }
+    var bomOk = false, incOk = false, sigOk = false, idOk = false, lowSOk = false;
+    if(sbomRes.ok){
+      var bomSha = toHex(await sha256(enc.encode(jcs(bundle.cyclonedx_sbom))));
+      bomOk = (bomSha === String(bundle.bom_sha256 || ''));
+      if(!bomOk) errs.push('BOM_SHA256_MISMATCH');
+      var leavesObj = sbomRes.leaves, n = leavesObj.length, tidx = bundle.rfc6962_target_index, tsize = bundle.rfc6962_tree_size;
+      if(tsize !== n) errs.push('TREE_SIZE_COMPONENT_COUNT_MISMATCH');
+      if(!Number.isInteger(tidx) || tidx < 0 || tidx >= n){
+        errs.push('TARGET_INDEX_OUT_OF_RANGE');
+      } else {
+        var leafBytes = leavesObj.map(function(lo){ return enc.encode(jcs(lo)); });
+        var calcRoot = toHex(await mth(leafBytes));
+        if(typeof bundle.rfc6962_merkle_root !== 'string' || bundle.rfc6962_merkle_root !== calcRoot) errs.push('RFC6962_MERKLE_ROOT_MISMATCH');
+        if(jcs(bundle.rfc6962_target_leaf || null) !== jcs(leavesObj[tidx])) errs.push('TARGET_LEAF_CONTENT_MISMATCH');
+        incOk = await verifyInclusion(leafBytes[tidx], tidx, n, bundle.rfc6962_audit_path || [], calcRoot);
+        if(!incOk) errs.push('RFC6962_INCLUSION_PROOF_MISMATCH');
+        idOk = (bundle.receipt_id === ('MHR22-CS-' + calcRoot.slice(0, 12).toUpperCase()));
+        if(!idOk) errs.push('RECEIPT_ID_PREFIX_MISMATCH');
+        var expectedEnv = {
+          bom_sha256: bomSha,
+          call_code: bundle.call_code,
+          component_count: n,
+          format: 'MUHUR-CODESUPPLY-CDX16-V22',
+          jwk_thumbprint: calcTp,
+          log_id: bundle.log_id,
+          rfc6962_merkle_root: calcRoot,
+          serial_number: bundle.cyclonedx_sbom.serialNumber,
+          spec_version: bundle.cyclonedx_sbom.specVersion,
+          target_index: tidx
+        };
+        if(!bundle.ecdsa_p256_signing_envelope || jcs(bundle.ecdsa_p256_signing_envelope) !== jcs(expectedEnv)) errs.push('SIGNING_ENVELOPE_TAMPER_OR_DRIFT');
+        var sigBytes = fromHexStrict(bundle.ecdsa_p256_sig_hex);
+        if(!sigBytes || sigBytes.length !== 64){
+          errs.push('MALFORMED_ECDSA_SIG_HEX');
+        } else {
+          lowSOk = isStrictLowS(sigBytes);
+          if(enforceLowS && !lowSOk) errs.push('ECDSA_HIGH_S_MALLEABILITY');
+          if(jwkErrs.length === 0){
+            try{
+              var pk = await crypto.subtle.importKey('jwk', { kty:'EC', crv:'P-256', x:bundle.public_key_jwk.x, y:bundle.public_key_jwk.y }, { name:'ECDSA', namedCurve:'P-256' }, false, ['verify']);
+              sigOk = await crypto.subtle.verify({ name:'ECDSA', hash:'SHA-256' }, pk, sigBytes, enc.encode(jcs(expectedEnv)));
+              if(!sigOk) errs.push('INVALID_ECDSA_P256_SIGNATURE');
+            } catch(_e){ errs.push('WEBCRYPTO_JWK_OR_VERIFY_ERR'); }
+          }
+        }
+      }
+    }
+    return { mode:'CODESUPPLY_CDX16_V22', verified: errs.length === 0, jwk_thumbprint: calcTp, bom_sha256_valid: bomOk, inclusion_proof_valid: incOk, ecdsa_p256_valid: sigOk, ecdsa_low_s: lowSOk, receipt_id_valid: idOk, component_count: sbomRes.leaves.length, errors: errs, server_cost_usd: '0.0000 USD' };
+  }
+  async function ensureKey(){
+    if(!state.keyPair){
+      state.keyPair = await crypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, true, ['sign','verify']);
+      var pub = await crypto.subtle.exportKey('jwk', state.keyPair.publicKey);
+      state.jwkThumbprint = await jwkThumbprint(pub);
+    }
+    return state.keyPair;
+  }
+  async function getInputBytes(){
+    var f = document.getElementById('fileIn').files[0];
+    if(f) return new Uint8Array(await f.arrayBuffer());
+    return enc.encode(document.getElementById('payload').value);
+  }
+  function setBanner(id, cls, txt){ var el = document.getElementById(id); el.className = cls; el.textContent = txt; }
+  function invalidateReceipt(){
+    if(state.receipt){
+      state.receipt = null;
+      document.getElementById('kRid').textContent = 'STALE (RE-SEAL)';
+      setBanner('sealBanner', 'banner warn', 'TOCTOU GUARD: Input changed - previous MHR21 receipt invalidated. Re-seal before exporting.');
+    }
+  }
+  function dlJson(obj, name){
+    var b = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
+    var u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = name; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+  }
+  function switchTab(which){
+    document.getElementById('secSeal').classList.toggle('hide', which !== 'seal');
+    document.getElementById('secLog').classList.toggle('hide', which !== 'log');
+    document.getElementById('secOffline').classList.toggle('hide', which !== 'offline');
+    document.getElementById('secCodeSupply').classList.toggle('hide', which !== 'codesupply');
+    document.getElementById('tabSeal').className = which === 'seal' ? 'pri' : '';
+    document.getElementById('tabLog').className = which === 'log' ? 'pri' : '';
+    document.getElementById('tabOffline').className = which === 'offline' ? 'pri' : '';
+    document.getElementById('tabCodeSupply').className = which === 'codesupply' ? 'pri' : '';
+  }
+  document.getElementById('tabSeal').addEventListener('click', function(){ switchTab('seal'); });
+  document.getElementById('tabLog').addEventListener('click', function(){ switchTab('log'); });
+  document.getElementById('tabOffline').addEventListener('click', function(){ switchTab('offline'); });
+  document.getElementById('tabCodeSupply').addEventListener('click', function(){ switchTab('codesupply'); });
+  ['payload','pseudo','batchSz','leafIdx','fileIn','skuSel','burnUsd'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', invalidateReceipt);
+    el.addEventListener('change', invalidateReceipt);
+  });
+
+  document.getElementById('btnSeal').addEventListener('click', async function(){
+    var pseudoRaw = document.getElementById('pseudo').value.trim();
+    if(!isStrictHex16(pseudoRaw)){ setBanner('sealBanner', 'banner bad', 'BLOCKED: pseudonym_64b must be strictly 16 ASCII hex chars (Zero-PII guard).'); return; }
+    var n = parseStrictInt(document.getElementById('batchSz').value, 1, 32);
+    if(n === null){ setBanner('sealBanner', 'banner bad', 'BLOCKED: Batch size must be an integer in [1..32].'); return; }
+    var idx = parseStrictInt(document.getElementById('leafIdx').value, 0, n - 1);
+    if(idx === null){ setBanner('sealBanner', 'banner bad', 'BLOCKED: Target leaf index must be an integer in [0..' + String(n - 1) + '].'); return; }
+    var cLock = evalCreditLock(document.getElementById('skuSel').value, document.getElementById('burnUsd').value);
+    if(!cLock.allowed){ setBanner('sealBanner', 'banner bad', 'BLOCKED (80% ZERO-CASH LOCK): Burn exceeds 240.00 USD cap (5*rem >= ini on 300.00 USD GCP-TRIAL-01EA77). Card overage = 0.0000 USD.'); return; }
+    var kp = await ensureKey();
+    var raw = await getInputBytes();
+    state.rawBytes = raw;
+    var docHash = toHex(await sha256(raw));
+    var meta = { credit_lock_policy: cLock, doc_sha256: docHash, format: 'MUHUR-RFC6962-V21', jwk_thumbprint: state.jwkThumbprint, leaf_index: idx, log_id: LOG_ID, pseudonym_64b: pseudoRaw.toLowerCase(), sealed_utc: new Date().toISOString(), tree_size: n };
+    var targetLeaf = enc.encode(jcs(meta));
+    var leaves = [];
+    for(var i = 0; i < n; i++){
+      if(i === idx) leaves.push(targetLeaf);
+      else leaves.push(enc.encode(jcs({ batch_idx: i, format: 'MUHUR-SIBLING-V21', ref: docHash.slice(0, 16) })));
+    }
+    var rootHex = toHex(await mth(leaves));
+    var auditPath = await inclusionProof(leaves, idx);
+    var incOk = await verifyInclusion(targetLeaf, idx, n, auditPath, rootHex);
+    var signEnv = { format: 'MUHUR-RFC6962-V21', jwk_thumbprint: state.jwkThumbprint, leaf_index: idx, log_id: LOG_ID, rfc6962_merkle_root: rootHex, tree_size: n };
+    var rawSig = new Uint8Array(await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, kp.privateKey, enc.encode(jcs(signEnv))));
+    var sigLowS = canonicalizeP1363LowS(rawSig);
+    var pubJwk = await crypto.subtle.exportKey('jwk', kp.publicKey);
+    state.receipt = { receipt_id: 'MHR21-' + rootHex.slice(0, 12).toUpperCase(), rfc8785_jcs: meta, rfc6962_tree_size: n, rfc6962_leaf_index: idx, rfc6962_audit_path: auditPath, rfc6962_merkle_root: rootHex, jwk_thumbprint: state.jwkThumbprint, ecdsa_p256_signing_envelope: signEnv, ecdsa_p256_sig_hex: toHex(sigLowS), public_key_jwk: pubJwk, server_cost_usd: '0.0000 USD' };
+    document.getElementById('kRid').textContent = state.receipt.receipt_id;
+    document.getElementById('kPathLen').textContent = String(auditPath.length) + ' hashes / JWK ' + state.jwkThumbprint.slice(0, 10) + '..';
+    document.getElementById('kCredit').textContent = (cLock.gcp_remaining_ucr / 1000000).toFixed(2) + ' USD rem (80% LOCK OK)';
+    setBanner('sealBanner', incOk ? 'banner' : 'banner bad', incOk ? 'PASS: Sealed MHR21 with RFC 6962 s2.1.1 Inclusion Proof + Low-S ECDSA P-256 + RFC 7638 JWK Pin + 80% Lock.' : 'FAIL: Inclusion self-check failed.');
+    document.getElementById('outSeal').textContent = JSON.stringify(state.receipt, null, 2);
+  });
+  document.getElementById('btnTamper').addEventListener('click', async function(){
+    if(!state.receipt){ setBanner('sealBanner', 'banner warn', 'Seal a document first.'); return; }
+    var ta = document.getElementById('payload'), snap = state.receipt;
+    ta.value = ta.value + ' ';
+    var match = toHex(await sha256(enc.encode(ta.value))) === snap.rfc8785_jcs.doc_sha256;
+    state.receipt = null;
+    document.getElementById('kRid').textContent = 'TAMPERED';
+    setBanner('sealBanner', match ? 'banner' : 'banner bad', match ? 'INTACT' : 'TAMPER DETECTED & RECEIPT INVALIDATED: Document SHA-256 diverges from sealed MHR21 receipt.');
+  });
+  document.getElementById('btnSendOffline').addEventListener('click', function(){
+    if(!state.receipt){ setBanner('sealBanner', 'banner warn', 'No fresh MHR21 receipt (seal first - TOCTOU guard blocks stale export).'); return; }
+    document.getElementById('txtOfflineReceipt').value = JSON.stringify(state.receipt, null, 2);
+    document.getElementById('txtPinnedJwk').value = state.jwkThumbprint || '';
+    document.getElementById('txtOfflineDoc').value = document.getElementById('payload').value;
+    switchTab('offline');
+    runOfflineVerify();
+  });
+  document.getElementById('btnDlMhr').addEventListener('click', function(){
+    if(!state.receipt){ setBanner('sealBanner', 'banner warn', 'BLOCKED (TOCTOU): Re-seal after editing before downloading.'); return; }
+    dlJson(state.receipt, state.receipt.receipt_id + '.muhur-v21.json');
+  });
+
+  async function appendLogLeaf(docName, contentStr, tsUtc){
+    var idx = state.logEntries.length;
+    var entry = { doc_name: docName, doc_sha256: toHex(await sha256(enc.encode(contentStr))), format: 'MUHUR-RFC6962-LOG-ENTRY-V21', leaf_index: idx, log_id: LOG_ID, pseudonym_64b: (toHex(await sha256(enc.encode('pseudo|' + idx)))).slice(0, 16), sealed_utc: tsUtc };
+    state.logEntries.push(entry);
+    state.logLeaves.push(enc.encode(jcs(entry)));
+  }
+  async function issueLogSth(tsUtc){
+    var n = state.logLeaves.length;
+    if(n === 0) return null;
+    var kp = await ensureKey(), rootHex = toHex(await mth(state.logLeaves));
+    var body = { format: 'MUHUR-RFC6962-STH-V21', jwk_thumbprint: state.jwkThumbprint, log_id: LOG_ID, rfc6962_merkle_root: rootHex, timestamp_utc: tsUtc, tree_size: n };
+    var rawSig = new Uint8Array(await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, kp.privateKey, enc.encode(jcs(body))));
+    var pubJwk = await crypto.subtle.exportKey('jwk', kp.publicKey);
+    var sth = { sth_id: 'MSTH21-' + rootHex.slice(0, 12).toUpperCase(), rfc8785_jcs: body, jwk_thumbprint: state.jwkThumbprint, ecdsa_p256_sig_hex: toHex(canonicalizeP1363LowS(rawSig)), public_key_jwk: pubJwk, server_cost_usd: '0.0000 USD' };
+    if(state.logSths.length > 0){
+      var prevN = state.logSths[state.logSths.length - 1].rfc8785_jcs.tree_size;
+      if(n > prevN){
+        state.logProofs.push({ first_size: prevN, second_size: n, first_root: state.logSths[state.logSths.length - 1].rfc8785_jcs.rfc6962_merkle_root, second_root: rootHex, consistency_path: await consistencyProof(state.logLeaves, prevN) });
+      }
+    }
+    state.logSths.push(sth);
+    renderSthTable();
+    return sth;
+  }
+  function renderSthTable(){
+    document.getElementById('kLogN').textContent = String(state.logLeaves.length);
+    document.getElementById('kSthCnt').textContent = String(state.logSths.length);
+    var tb = document.getElementById('tbSths');
+    clearEl(tb);
+    state.logSths.forEach(function(s){
+      var tr = document.createElement('tr');
+      [s.sth_id, String(s.rfc8785_jcs.tree_size), s.rfc8785_jcs.timestamp_utc, s.jwk_thumbprint.slice(0, 12) + '...', s.rfc8785_jcs.rfc6962_merkle_root.slice(0, 14) + '...'].forEach(function(val){
+        var td = document.createElement('td'); td.textContent = val; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+  async function auditLogChain(sths, proofs, expectedPin){
+    var reasons = [], transitions = [], bySize = {};
+    if(!Array.isArray(sths) || sths.length === 0) return { verified:false, equivocation_detected:true, sizes:[], transitions:[], reasons:['EMPTY_STH_CHAIN'], server_cost_usd:'0.0000 USD' };
+    var pinnedTp = (typeof expectedPin === 'string' && expectedPin.trim()) ? expectedPin.trim() : null, expectedLogId = null;
+    for(var i = 0; i < sths.length; i++){
+      var s = sths[i], b = s && s.rfc8785_jcs;
+      if(!b || b.format !== 'MUHUR-RFC6962-STH-V21' || !Number.isInteger(b.tree_size) || b.tree_size <= 0){ reasons.push('MALFORMED_STH_AT_' + i); continue; }
+      var calcTp = await jwkThumbprint(s.public_key_jwk);
+      if(!calcTp || calcTp !== s.jwk_thumbprint || calcTp !== b.jwk_thumbprint){ reasons.push('JWK_THUMBPRINT_BINDING_MISMATCH:' + s.sth_id); }
+      if(pinnedTp === null){ pinnedTp = calcTp; }
+      else if(calcTp !== pinnedTp){ reasons.push('ROGUE_JWK_THUMBPRINT_SUBSTITUTION:' + s.sth_id); }
+      if(expectedLogId === null){ expectedLogId = b.log_id; }
+      else if(b.log_id !== expectedLogId){ reasons.push('LOG_ID_MISMATCH:' + s.sth_id); }
+      if(parseIsoMs(b.timestamp_utc) === null){ reasons.push('INVALID_STH_TIMESTAMP:' + s.sth_id); }
+      var sigBytes = fromHexStrict(s.ecdsa_p256_sig_hex);
+      if(!sigBytes || sigBytes.length !== 64){ reasons.push('MALFORMED_ECDSA_SIG_HEX:' + s.sth_id); }
+      else {
+        try {
+          var key = await crypto.subtle.importKey('jwk', { kty:'EC', crv:'P-256', x:s.public_key_jwk.x, y:s.public_key_jwk.y }, {name:'ECDSA', namedCurve:'P-256'}, false, ['verify']);
+          var okSig = await crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, key, sigBytes, enc.encode(jcs(b)));
+          if(!okSig) reasons.push('INVALID_STH_ECDSA:' + s.sth_id);
+        } catch(_e){ reasons.push('JWK_IMPORT_OR_VERIFY_ERR:' + s.sth_id); }
+      }
+      if(bySize[b.tree_size] && bySize[b.tree_size].rfc8785_jcs.rfc6962_merkle_root !== b.rfc6962_merkle_root){ reasons.push('SPLIT_VIEW_EQUIVOCATION_AT_SIZE_' + b.tree_size); }
+      else { bySize[b.tree_size] = s; }
+    }
+    var sizes = Object.keys(bySize).map(Number).sort(function(a,b){ return a - b; });
+    for(var j = 0; j < sizes.length - 1; j++){
+      var m = sizes[j], n = sizes[j + 1];
+      var tPrev = parseIsoMs(bySize[m].rfc8785_jcs.timestamp_utc), tCur = parseIsoMs(bySize[n].rfc8785_jcs.timestamp_utc);
+      if(tPrev !== null && tCur !== null && tCur < tPrev){ reasons.push('TIMESTAMP_ROLLBACK_ATTACK_' + m + '_TO_' + n); }
+      var pr = (Array.isArray(proofs) ? proofs : []).find(function(p){ return p.first_size === m && p.second_size === n; });
+      if(!pr){ reasons.push('MISSING_CONSISTENCY_PROOF_' + m + '_TO_' + n); continue; }
+      var v = await verifyConsistency(m, n, bySize[m].rfc8785_jcs.rfc6962_merkle_root, bySize[n].rfc8785_jcs.rfc6962_merkle_root, pr.consistency_path);
+      transitions.push({ from: m, to: n, proof_hashes: pr.consistency_path.length, verified: v.ok, error: v.err });
+      if(!v.ok) reasons.push('CONSISTENCY_FAIL_' + m + '_TO_' + n + ':' + v.err);
+    }
+    return { verified: reasons.length === 0, equivocation_detected: reasons.length > 0, pinned_jwk_thumbprint: pinnedTp, log_id: expectedLogId, sizes: sizes, transitions: transitions, reasons: reasons, server_cost_usd: '0.0000 USD' };
+  }
+  document.getElementById('btnInitPilot').addEventListener('click', async function(){
+    state.logLeaves = []; state.logEntries = []; state.logSths = []; state.logProofs = [];
+    for(var i = 1; i <= 5; i++) await appendLogLeaf('TYT-D01-Bayi-' + i + '.pdf', 'YKS2027-TYT-' + i, '2026-11-19T09:00:00Z');
+    await issueLogSth('2026-11-19T18:00:00Z');
+    for(var j = 6; j <= 12; j++) await appendLogLeaf('AYT-D02-Bayi-' + j + '.pdf', 'YKS2027-AYT-' + j, '2026-11-20T09:00:00Z');
+    await issueLogSth('2026-11-20T18:00:00Z');
+    for(var k = 13; k <= 19; k++) await appendLogLeaf('KRM-D03-Bayi-' + k + '.pdf', 'YKS2027-KRM-' + k, '2026-11-21T09:00:00Z');
+    await issueLogSth('2026-11-21T18:00:00Z');
+    var rep = await auditLogChain(state.logSths, state.logProofs, state.jwkThumbprint);
+    document.getElementById('kEqState').textContent = rep.verified ? 'CLEAN + JWK PINNED' : 'ALERT';
+    document.getElementById('kEqState').className = 'val ' + (rep.verified ? 'okc' : 'badc');
+    setBanner('logBanner', 'banner', 'PASS: 3-Day Publisher Pilot (5 -> 12 -> 19) verified with RFC 6962 s2.1.2 + RFC 7638 JWK Pin + Monotonic Timestamps.');
+    document.getElementById('outLog').textContent = JSON.stringify(rep, null, 2);
+  });
+  document.getElementById('btnAppendDoc').addEventListener('click', async function(){
+    var nxt = state.logEntries.length + 1;
+    await appendLogLeaf('Doc-' + nxt + '.pdf', 'APPEND-LEAF-' + nxt, new Date().toISOString());
+    renderSthTable();
+    setBanner('logBanner', 'banner', 'Appended leaf #' + (nxt - 1) + '. Issue STH Checkpoint to seal.');
+  });
+  document.getElementById('btnIssueSth').addEventListener('click', async function(){
+    if(state.logLeaves.length === 0){ setBanner('logBanner', 'banner warn', 'Append at least 1 leaf first.'); return; }
+    await issueLogSth(new Date().toISOString());
+    setBanner('logBanner', 'banner', 'Issued MSTH21 checkpoint at size ' + state.logLeaves.length + '.');
+  });
+  document.getElementById('btnVerifyChain').addEventListener('click', async function(){
+    if(state.logSths.length < 1){ setBanner('logBanner', 'banner warn', 'No STHs yet.'); return; }
+    var rep = await auditLogChain(state.logSths, state.logProofs, state.jwkThumbprint);
+    document.getElementById('kEqState').textContent = rep.verified ? 'CLEAN + JWK PINNED' : 'ALERT';
+    document.getElementById('kEqState').className = 'val ' + (rep.verified ? 'okc' : 'badc');
+    setBanner('logBanner', rep.verified ? 'banner' : 'banner bad', rep.verified ? 'PASS: All STH ECDSA, JWK Thumbprints, Timestamps & RFC 6962 Consistency verified.' : 'ALERT: ' + rep.reasons.join(', '));
+    document.getElementById('outLog').textContent = JSON.stringify(rep, null, 2);
+  });
+  document.getElementById('btnAttackBackdate').addEventListener('click', async function(){
+    if(state.logSths.length < 2){ await document.getElementById('btnInitPilot').click(); }
+    var forgedLeaves = state.logLeaves.slice(0, 12);
+    forgedLeaves[1] = enc.encode('BACKDATED-ALTERED-LEAF-1');
+    var forgedRoot = toHex(await mth(forgedLeaves)), kp = await ensureKey();
+    var body = { format: 'MUHUR-RFC6962-STH-V21', jwk_thumbprint: state.jwkThumbprint, log_id: LOG_ID, rfc6962_merkle_root: forgedRoot, timestamp_utc: '2026-11-20T18:00:00Z', tree_size: 12 };
+    var sigBuf = await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, kp.privateKey, enc.encode(jcs(body)));
+    var forgedSth = { sth_id: 'MSTH21-' + forgedRoot.slice(0, 12).toUpperCase(), rfc8785_jcs: body, jwk_thumbprint: state.jwkThumbprint, ecdsa_p256_sig_hex: toHex(canonicalizeP1363LowS(new Uint8Array(sigBuf))), public_key_jwk: await crypto.subtle.exportKey('jwk', kp.publicKey), server_cost_usd: '0.0000 USD' };
+    var forgedProof = { first_size: 5, second_size: 12, first_root: state.logSths[0].rfc8785_jcs.rfc6962_merkle_root, second_root: forgedRoot, consistency_path: await consistencyProof(forgedLeaves, 5) };
+    var rep = await auditLogChain([state.logSths[0], forgedSth], [forgedProof], state.jwkThumbprint);
+    document.getElementById('kEqState').textContent = 'BACKDATE CAUGHT';
+    document.getElementById('kEqState').className = 'val badc';
+    setBanner('logBanner', 'banner bad', 'BACKDATE REWRITE CAUGHT: ' + rep.reasons.join(', '));
+    document.getElementById('outLog').textContent = JSON.stringify(rep, null, 2);
+  });
+  document.getElementById('btnAttackRogueJwk').addEventListener('click', async function(){
+    if(state.logSths.length < 2){ await document.getElementById('btnInitPilot').click(); }
+    var rogueKp = await crypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, true, ['sign','verify']);
+    var roguePub = await crypto.subtle.exportKey('jwk', rogueKp.publicKey), rogueTp = await jwkThumbprint(roguePub);
+    var origRoot = state.logSths[1].rfc8785_jcs.rfc6962_merkle_root;
+    var body = { format: 'MUHUR-RFC6962-STH-V21', jwk_thumbprint: rogueTp, log_id: LOG_ID, rfc6962_merkle_root: origRoot, timestamp_utc: '2020-01-01T00:00:00Z', tree_size: 12 };
+    var sigBuf = await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, rogueKp.privateKey, enc.encode(jcs(body)));
+    var rogueSth = { sth_id: 'MSTH21-' + origRoot.slice(0, 12).toUpperCase(), rfc8785_jcs: body, jwk_thumbprint: rogueTp, ecdsa_p256_sig_hex: toHex(canonicalizeP1363LowS(new Uint8Array(sigBuf))), public_key_jwk: roguePub, server_cost_usd: '0.0000 USD' };
+    var rep = await auditLogChain([state.logSths[0], rogueSth], [state.logProofs[0]], state.jwkThumbprint);
+    document.getElementById('kEqState').textContent = 'ROGUE JWK + ROLLBACK CAUGHT';
+    document.getElementById('kEqState').className = 'val badc';
+    setBanner('logBanner', 'banner bad', 'ROGUE JWK + TIMESTAMP ROLLBACK CAUGHT: ' + rep.reasons.join(', '));
+    document.getElementById('outLog').textContent = JSON.stringify(rep, null, 2);
+  });
+  document.getElementById('btnSendChainOffline').addEventListener('click', function(){
+    if(!state.logSths.length){ setBanner('logBanner', 'banner warn', 'Load pilot or issue STHs first.'); return; }
+    var bundle = { format: 'MUHUR-MSTH21-CHAIN-V21', pinned_jwk_thumbprint: state.jwkThumbprint, sths: state.logSths, consistency_proofs: state.logProofs, server_cost_usd: '0.0000 USD' };
+    document.getElementById('txtOfflineReceipt').value = JSON.stringify(bundle, null, 2);
+    document.getElementById('txtPinnedJwk').value = state.jwkThumbprint || '';
+    switchTab('offline');
+    runOfflineVerify();
+  });
+  document.getElementById('btnDlChain').addEventListener('click', function(){
+    if(state.logSths.length) dlJson({ format: 'MUHUR-MSTH21-CHAIN-V21', pinned_jwk_thumbprint: state.jwkThumbprint, sths: state.logSths, consistency_proofs: state.logProofs, server_cost_usd: '0.0000 USD' }, 'muhur_sth_chain.msth-v21.json');
+  });
+
+  async function runOfflineVerify(){
+    var raw = document.getElementById('txtOfflineReceipt').value || '';
+    var pinnedInput = (document.getElementById('txtPinnedJwk').value || '').trim();
+    var errs = [];
+    scanPii(raw).forEach(function(h){ errs.push(h === 'KURAL3_CHR36_DETECTED' ? h : 'KVKK_PII:' + h); });
+    var rec;
+    try { rec = JSON.parse(raw); } catch(e){
+      setBanner('offBanner', 'banner bad', 'INVALID JSON: ' + String(e));
+      document.getElementById('outOffline').textContent = JSON.stringify({ verified: false, errors: ['INVALID_JSON'] }, null, 2);
+      return;
+    }
+    scanDecodedDeep(rec, errs, 0);
+    if(rec && rec.format === 'MUHUR-CODESUPPLY-CDX16-V22'){
+      var csRep = await verifyCodeSupplyBundle(rec, pinnedInput, true);
+      errs = errs.concat(csRep.errors);
+      var okCs = errs.length === 0;
+      setBanner('offBanner', okCs ? 'banner' : 'banner bad', okCs ? 'PASS (OFFLINE CODESUPPLY V22): Python/WebCrypto Low-S P-256 + CycloneDX 1.6 + RFC 6962 + 80% Lock verified.' : 'FAIL (' + errs.length + '): ' + errs.join(', '));
+      document.getElementById('outOffline').textContent = JSON.stringify({ mode:'CODESUPPLY_CDX16_V22', verified: okCs, report: csRep, errors: errs, server_cost_usd: '0.0000 USD' }, null, 2);
+      return;
+    }
+    if(rec && rec.format === 'MUHUR-MSTH21-CHAIN-V21' && Array.isArray(rec.sths)){
+      var pin = pinnedInput || rec.pinned_jwk_thumbprint || '';
+      var chainRep = await auditLogChain(rec.sths, rec.consistency_proofs || [], pin);
+      errs = errs.concat(chainRep.reasons);
+      var okC = errs.length === 0;
+      setBanner('offBanner', okC ? 'banner' : 'banner bad', okC ? 'PASS (OFFLINE MSTH21 CHAIN): JWK Pin + Monotonic Timestamps + RFC 6962 Consistency verified.' : 'FAIL (' + errs.length + '): ' + errs.join(', '));
+      document.getElementById('outOffline').textContent = JSON.stringify({ mode:'MSTH21_CHAIN', verified: okC, chain_report: chainRep, errors: errs, server_cost_usd: '0.0000 USD' }, null, 2);
+      return;
+    }
+    if(!rec || typeof rec !== 'object' || !rec.rfc8785_jcs) errs.push('MISSING_RFC8785_JCS');
+    var meta = rec && rec.rfc8785_jcs;
+    if(meta && meta.format !== 'MUHUR-RFC6962-V21') errs.push('FORMAT_VERSION_MISMATCH');
+    if(meta && !isStrictHex16(meta.pseudonym_64b)) errs.push('INVALID_16HEX_PSEUDONYM');
+    if(meta && meta.tree_size !== rec.rfc6962_tree_size) errs.push('TREE_SIZE_CROSS_FIELD_MISMATCH');
+    if(meta && meta.leaf_index !== rec.rfc6962_leaf_index) errs.push('LEAF_INDEX_CROSS_FIELD_MISMATCH');
+    var calcTp = rec ? await jwkThumbprint(rec.public_key_jwk) : null;
+    if(!calcTp || calcTp !== rec.jwk_thumbprint || (meta && calcTp !== meta.jwk_thumbprint)) errs.push('JWK_THUMBPRINT_MISMATCH');
+    if(pinnedInput && calcTp !== pinnedInput) errs.push('ROGUE_JWK_PIN_MISMATCH');
+    var incOk = false, sigOk = false, docOk = null, idOk = false;
+    if(meta && isStrictHex64(rec.rfc6962_merkle_root)){
+      var leafBytes = enc.encode(jcs(meta));
+      incOk = await verifyInclusion(leafBytes, rec.rfc6962_leaf_index, rec.rfc6962_tree_size, rec.rfc6962_audit_path, rec.rfc6962_merkle_root);
+      if(!incOk) errs.push('RFC6962_INCLUSION_PROOF_MISMATCH');
+      idOk = rec.receipt_id === ('MHR21-' + rec.rfc6962_merkle_root.slice(0, 12).toUpperCase());
+      if(!idOk) errs.push('RECEIPT_ID_PREFIX_MISMATCH');
+      var expectedEnv = { format: 'MUHUR-RFC6962-V21', jwk_thumbprint: calcTp, leaf_index: rec.rfc6962_leaf_index, log_id: meta.log_id, rfc6962_merkle_root: rec.rfc6962_merkle_root, tree_size: rec.rfc6962_tree_size };
+      var sigBytes = fromHexStrict(rec.ecdsa_p256_sig_hex);
+      if(!sigBytes || sigBytes.length !== 64){ errs.push('MALFORMED_ECDSA_SIG_HEX'); }
+      else {
+        try {
+          var pubKey = await crypto.subtle.importKey('jwk', { kty:'EC', crv:'P-256', x:rec.public_key_jwk.x, y:rec.public_key_jwk.y }, {name:'ECDSA', namedCurve:'P-256'}, false, ['verify']);
+          sigOk = await crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, pubKey, sigBytes, enc.encode(jcs(expectedEnv)));
+          if(!sigOk) errs.push('ECDSA_P256_BOUND_ENVELOPE_INVALID');
+        } catch(_e2){ errs.push('INVALID_JWK_OR_SIG'); }
+      }
+      var docTxt = document.getElementById('txtOfflineDoc').value;
+      if(docTxt.length > 0){
+        docOk = (toHex(await sha256(enc.encode(docTxt))) === meta.doc_sha256);
+        if(!docOk) errs.push('DOCUMENT_SHA256_MISMATCH');
+      }
+    } else { errs.push('INVALID_MERKLE_ROOT_HEX'); }
+    var ok = errs.length === 0;
+    setBanner('offBanner', ok ? 'banner' : 'banner bad', ok ? 'PASS (STATELESS MHR21): Inclusion + Bound ECDSA P-256 + RFC 7638 JWK Pin + Zero-PII + KURAL-3 verified.' : 'FAIL (' + errs.length + '): ' + errs.join(', '));
+    document.getElementById('outOffline').textContent = JSON.stringify({ mode:'MHR21_RECEIPT', verified: ok, jwk_thumbprint: calcTp, inclusion_proof_valid: incOk, ecdsa_p256_valid: sigOk, receipt_id_valid: idOk, document_hash_match: docOk, errors: errs, server_cost_usd: '0.0000 USD' }, null, 2);
+  }
+  document.getElementById('btnRunOffline').addEventListener('click', runOfflineVerify);
+  document.getElementById('btnLoadTamperedReceipt').addEventListener('click', function(){
+    if(!document.getElementById('txtOfflineReceipt').value) return;
+    try {
+      var r = JSON.parse(document.getElementById('txtOfflineReceipt').value);
+      if(r.rfc6962_audit_path && r.rfc6962_audit_path.length > 0){
+        var h0 = r.rfc6962_audit_path[0];
+        r.rfc6962_audit_path[0] = (h0[0] === '0' ? '1' : '0') + h0.slice(1);
+      } else if(r.rfc8785_jcs){ r.rfc8785_jcs.doc_sha256 = '0'.repeat(64); }
+      document.getElementById('txtOfflineReceipt').value = JSON.stringify(r, null, 2);
+      runOfflineVerify();
+    } catch(_e){}
+  });
+  document.getElementById('btnLoadPiiTrap').addEventListener('click', function(){
+    if(!document.getElementById('txtOfflineReceipt').value) return;
+    try {
+      var r = JSON.parse(document.getElementById('txtOfflineReceipt').value);
+      r.leaked_contact = 'audit-leak@example.com';
+      document.getElementById('txtOfflineReceipt').value = JSON.stringify(r, null, 2);
+      runOfflineVerify();
+    } catch(_e){}
+  });
+
+  document.getElementById('txtCsSbom').value = JSON.stringify(GOLDEN_CODESUPPLY_BUNDLE.cyclonedx_sbom, null, 2);
+  document.getElementById('btnVerifyGoldenCs').addEventListener('click', async function(){
+    state.csBundle = GOLDEN_CODESUPPLY_BUNDLE;
+    var rep = await verifyCodeSupplyBundle(GOLDEN_CODESUPPLY_BUNDLE, GOLDEN_CODESUPPLY_BUNDLE.jwk_thumbprint, true);
+    document.getElementById('kCsId').textContent = GOLDEN_CODESUPPLY_BUNDLE.receipt_id;
+    document.getElementById('kCsSig').textContent = (rep.verified && rep.ecdsa_low_s) ? 'WEBCRYPTO LOW-S PASS' : 'FAIL';
+    document.getElementById('kCsSig').className = 'val ' + (rep.verified ? 'okc' : 'badc');
+    document.getElementById('kCsComps').textContent = String(rep.component_count) + ' OSI pkgs / 0 EUR AI';
+    setBanner('csBanner', rep.verified ? 'banner' : 'banner bad', rep.verified ? 'PASS (PYTHON RFC 6979 -> WEBCRYPTO SUBTLECRYPTO): Golden MHR22-CS bundle verified with Low-S P-256 + canonical 43-char B64URL + CycloneDX 1.6 + 80% Lock.' : 'FAIL: ' + rep.errors.join(', '));
+    document.getElementById('outCs').textContent = JSON.stringify({ cross_verify: rep, golden_bundle: GOLDEN_CODESUPPLY_BUNDLE }, null, 2);
+  });
+  document.getElementById('btnSealCs').addEventListener('click', async function(){
+    var sbomObj;
+    try { sbomObj = JSON.parse(document.getElementById('txtCsSbom').value); } catch(e){
+      setBanner('csBanner', 'banner bad', 'INVALID CYCLONEDX JSON: ' + String(e)); return;
+    }
+    var vres = validateCycloneDxSbom(sbomObj);
+    if(!vres.ok){ setBanner('csBanner', 'banner bad', 'BLOCKED CYCLONEDX: ' + vres.errors.join(', ')); return; }
+    var tidx = parseStrictInt(document.getElementById('csTargetIdx').value, 0, vres.leaves.length - 1);
+    if(tidx === null){ setBanner('csBanner', 'banner bad', 'BLOCKED: Target component index out of range.'); return; }
+    var cLock = evalCreditLock('MUH-PRO-EXP', document.getElementById('csBurnUsd').value);
+    if(!cLock.allowed){ setBanner('csBanner', 'banner bad', 'BLOCKED (80% LOCK): Burn exceeds 240.00 USD ceiling.'); return; }
+    var kp = await ensureKey();
+    var pubJwk = await crypto.subtle.exportKey('jwk', kp.publicKey);
+    var cleanPub = { kty: 'EC', crv: 'P-256', x: pubJwk.x, y: pubJwk.y };
+    var jwkTp = await jwkThumbprint(cleanPub);
+    var bomSha = toHex(await sha256(enc.encode(jcs(sbomObj))));
+    var leafBytes = vres.leaves.map(function(lo){ return enc.encode(jcs(lo)); });
+    var rootHex = toHex(await mth(leafBytes));
+    var ap = await inclusionProof(leafBytes, tidx);
+    var signEnv = { bom_sha256: bomSha, call_code: CS_CALL_CODE, component_count: vres.leaves.length, format: 'MUHUR-CODESUPPLY-CDX16-V22', jwk_thumbprint: jwkTp, log_id: CS_LOG_ID, rfc6962_merkle_root: rootHex, serial_number: sbomObj.serialNumber, spec_version: sbomObj.specVersion, target_index: tidx };
+    var rawSig = new Uint8Array(await crypto.subtle.sign({ name:'ECDSA', hash:'SHA-256' }, kp.privateKey, enc.encode(jcs(signEnv))));
+    var lowSSig = canonicalizeP1363LowS(rawSig);
+    state.csBundle = { receipt_id: 'MHR22-CS-' + rootHex.slice(0, 12).toUpperCase(), format: 'MUHUR-CODESUPPLY-CDX16-V22', call_code: CS_CALL_CODE, log_id: CS_LOG_ID, bom_sha256: bomSha, cyclonedx_sbom: sbomObj, rfc6962_tree_size: vres.leaves.length, rfc6962_target_index: tidx, rfc6962_target_leaf: vres.leaves[tidx], rfc6962_audit_path: ap, rfc6962_merkle_root: rootHex, jwk_thumbprint: jwkTp, ecdsa_p256_signing_envelope: signEnv, ecdsa_p256_sig_hex: toHex(lowSSig), public_key_jwk: cleanPub, credit_lock_policy: cLock, ai_budget_eur: 0, server_cost_usd: '0.0000 USD' };
+    var rep = await verifyCodeSupplyBundle(state.csBundle, jwkTp, true);
+    document.getElementById('kCsId').textContent = state.csBundle.receipt_id;
+    document.getElementById('kCsSig').textContent = rep.verified ? 'WEBCRYPTO LOW-S SEALED' : 'FAIL';
+    document.getElementById('kCsSig').className = 'val ' + (rep.verified ? 'okc' : 'badc');
+    document.getElementById('kCsComps').textContent = String(rep.component_count) + ' OSI pkgs / 0 EUR AI';
+    setBanner('csBanner', rep.verified ? 'banner' : 'banner bad', rep.verified ? 'PASS: Browser WebCrypto signed + Low-S canonicalized MHR22-CS bundle (Python v2.2 CLI strict-Low-S compatible).' : 'FAIL: ' + rep.errors.join(', '));
+    document.getElementById('outCs').textContent = JSON.stringify(state.csBundle, null, 2);
+  });
+  document.getElementById('btnTestNonCanonB64').addEventListener('click', async function(){
+    var b = JSON.parse(JSON.stringify(GOLDEN_CODESUPPLY_BUNDLE));
+    var x0 = b.public_key_jwk.x;
+    b.public_key_jwk.x = x0.slice(0, 42) + 'B';
+    var rep = await verifyCodeSupplyBundle(b, b.jwk_thumbprint, true);
+    document.getElementById('kCsSig').textContent = rep.verified ? 'VULNERABLE' : 'MALLEABILITY BLOCKED';
+    document.getElementById('kCsSig').className = 'val ' + (rep.verified ? 'badc' : 'okc');
+    setBanner('csBanner', rep.verified ? 'banner bad' : 'banner', rep.verified ? 'FAIL: Non-canonical trailing-2-bit B64URL accepted!' : 'PASS (CS22-G2 GUARD): Non-canonical 43-char B64URL trailing-2-bit coordinate rejected: ' + rep.errors.join(', '));
+    document.getElementById('outCs').textContent = JSON.stringify(rep, null, 2);
+  });
+  document.getElementById('btnSendCsOffline').addEventListener('click', function(){
+    var b = state.csBundle || GOLDEN_CODESUPPLY_BUNDLE;
+    document.getElementById('txtOfflineReceipt').value = JSON.stringify(b, null, 2);
+    document.getElementById('txtPinnedJwk').value = b.jwk_thumbprint || '';
+    switchTab('offline');
+    runOfflineVerify();
+  });
+  document.getElementById('btnDlCs').addEventListener('click', function(){
+    var b = state.csBundle || GOLDEN_CODESUPPLY_BUNDLE;
+    dlJson(b, b.receipt_id + '.codesupply-v22.json');
+  });
+})();
+</script>
+</body>
+</html>

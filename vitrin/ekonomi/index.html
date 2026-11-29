@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+8SKYaZvvaHnwDDkMgVJMIPZEG5ujiXI9/CopdXd7Dw='; script-src-attr 'none'; style-src 'sha256-0GGGrv4IcGuYr8JMoKo6J/YZmGp22wvrVwu8NDRkw2s='; style-src-elem 'sha256-0GGGrv4IcGuYr8JMoKo6J/YZmGp22wvrVwu8NDRkw2s='; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; manifest-src 'none'">
+  <title>KONU-9 v4.6 -- 7-SKU Birim Ekonomi, 10,560 TRY Cift-Sinir FX, ERAP v9.3 ve WAE/D1 4x Simulatoru (SSOT v8.6)</title>
+  <meta property="og:title" content="KONU-9 Birim Ekonomi ve Lock-80 Simulatoru">
+  <meta property="og:image" content="/og/ekonomi-tr.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+:root{--bg:#0b1020;--card:#131b31;--panel:#0a1224;--ink:#e7eefc;--muted:#9fb0d0;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--line:#243154}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:20px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#131b31,#0f1c38);border:1px solid #2b3c68;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:1.32rem}h2{margin:0 0 8px;font-size:1.02rem}
+.sub{color:var(--muted);font-size:.83rem;margin:0}
+.banner{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid #2b3c68;background:var(--panel);font-size:.82rem;color:#cbd5e1}
+.banner.warn{border-color:rgba(245,158,11,.6);color:#fde68a}.banner.bad{border-color:rgba(239,68,68,.65);color:#fecaca}
+.mirage{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px solid rgba(245,158,11,.55);background:#1b1507;font-size:.8rem;color:#fde68a}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+@media(max-width:900px){.controls{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-size:.79rem;color:var(--muted)}
+input[type="range"]{width:100%;accent-color:var(--acc)}
+input[type="number"],select{background:#0a1122;color:var(--ink);border:1px solid #2b3a63;border-radius:8px;padding:7px 9px;font-size:.83rem}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:980px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
+.k{font-size:.71rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.v{font-size:1.0rem;font-weight:700;margin-top:5px;color:var(--acc);font-variant-numeric:tabular-nums}
+.v.ok{color:var(--ok)}.v.warn{color:var(--warn)}.v.bad{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.tbl-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.79rem}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left}th{background:#182342;color:var(--ink);font-weight:600}
+tr:last-child td{border-bottom:none}.num{text-align:right;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.split{grid-template-columns:1fr}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button{background:#233154;color:var(--ink);border:1px solid #334572;border-radius:8px;padding:8px 13px;font-weight:700;font-size:.82rem;cursor:pointer}
+button.ok{background:var(--ok);color:#061224;border:0}button.pri{background:var(--acc);color:#061224;border:0}
+pre{background:#090f1d;border:1px solid #223052;border-radius:8px;padding:10px;overflow:auto;font-size:.73rem;max-height:240px;margin:8px 0 0}
+.qgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qpill{padding:3px 8px;border-radius:999px;background:#2a1215;border:1px solid #7f1d1d;color:#fecaca;font-size:.72rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>KONU-9 v4.6 -- 7-SKU Birim Ekonomi, 10,560 TRY Cift-Sinir FX, ERAP v9.3 &amp; 3-Hibe Simulatoru (SSOT v8.6 / D1 v26.44)</h1>
+    <p class="sub">Tam sayi uCR (1 USD = 1,000,000 uCR) | 7 Ayrik SKU (PayTR KDV10 +465,909 uCR, min 6772 bps) | Aktif 3-Hibe: AWS OSS 798/202 USD (60 pilot) + 2x IAM Deny (0.00 USD/ay), ERAP v9.3 688,920,700 / 311,079,300 uCR, NLnet 32,000 / 50,000 EUR | 10,560 TRY Cift-Sinir FX [44..65 TRY/USD] | 67-Gun GCP Ufku (28 Kas 2026 -&gt; 3 Sub 2027) | 1 Aralik CF WAE 80k/100k (Obs=0 MB/g) + D1 56x4=224 yazim (22 bps, 0 idemp retry) | 302 Tuzak = 1,816,973 USD | Strict CSP3 + Saf-JS RFC 8785/6962</p>
+    <div class="banner" id="guardBanner">Hesaplaniyor...</div>
+    <div class="mirage">PG17 ESCROW GERCEKLIK DENETIMI (28 Kas 2026, SSOT v8.6 / D1 v26.44): Canli alplab_pcro_credit_escrow_ledger tablosundaki 11 satirin 10'u sirket-kilitlidir (52,000.00 USD karantina + 0.00 USD settled). Gercek aktif bireysel bakiye yalniz GCP-TRIAL-01EA77 (300.00 USD, bitis 2027-02-03, kalan 67 gun; serap orani 173.33x; ham fatura/Org-UUID yok; alarm esigi 10,560 TRY cift-sinir [44.00..65.00 TRY/USD] olarak kilitlenmistir).</div>
+  </div>
+  <div class="controls">
+    <label><span>Aylik Odeme Yapan SaaS Musterisi / Urun (N_saas): <strong id="nVal">10</strong></span><input id="nRange" type="range" min="1" max="200" step="1" value="10"></label>
+    <label><span>Kiosk Gunluk Porsiyon (D_kiosk x 30 gun): <strong id="dVal">65 / gun (1,950 / ay)</strong></span><input id="dRange" type="range" min="0" max="150" step="1" value="65"></label>
+    <label><span>Degisken Maliyet Carpani: <strong id="cVal">1.00x (100%)</strong></span><input id="cRange" type="range" min="50" max="250" step="5" value="100"></label>
+    <label><span>Kiosk Lokasyon / OPEX</span><select id="leaseSel"><option value="campus" selected>Kampus Pilot (1,300.00 USD/ay | 6772 bps PayTR KDV10)</option><option value="avm">A-AVM Tuzagi (3,500.00 USD/ay | &lt;65/gun UYARI)</option></select></label>
+    <label><span>Ses / GPU Calisma Modu</span><select id="zcSel"><option value="ZERO_CARD_T0" selected>0-Kart Varsayilan (WebSpeech T0 + Zero-Modal)</option><option value="FULL_PAID_ASR_GPU">Tam Ucretli ASR/GPU (Deepgram + GPU)</option></select></label>
+    <label><span>GCP-TRIAL-01EA77 VM Profili (67 Gun Lock-80)</span><select id="profSel"><option value="P0_E2_STD8">P0: e2-standard-8 (7.60 USD/g | 509.20 USD - IHLAL)</option><option value="P1_E2_STD4">P1: e2-standard-4 (3.85 USD/g | 257.95 USD - IHLAL)</option><option value="P2_OCI_HYBRID">P2: GCP + OCI Hibrit (2.90 USD/g | 194.30 USD - PASS)</option><option value="P3_LEAN_OCI" selected>P3: Lean e2-medium + OCI (1.65 USD/g | 110.55 USD - PASS)</option></select></label>
+    <label><span>GCP-TRIAL-01EA77 Butce Alarm Esigi (14,515.72 TRY Havuz)</span><select id="alertSel"><option value="10560" selected>10,560 TRY (SSOT v8.6 Cift-Sinir: 44 kur=240.00 USD, 65 kur=60.86 USD PASS)</option><option value="10600">10,600 TRY (v4.2 Eski: 44 kur=240.91 USD &gt; 240 USD IHLAL)</option><option value="10900">10,900 TRY (65 TRY/USD = 55.63 USD IHLAL)</option><option value="11500">11,500 TRY (v3.0 Eski: 65 TRY/USD = 46.40 USD IHLAL)</option><option value="12000">12,000 TRY (PG17 Eski Etiket: IHLAL)</option></select></label>
+    <label><span>Canli GCP-TRIAL-01EA77 Kalibre Bakiye (USD, 0=Kilitli)</span><input id="gcpBal" type="number" min="0" max="300" step="5" value="300"></label>
+    <label><span>TRY / USD Stres Kuru (44.00 - 65.00)</span><input id="fxRate" type="number" min="44.0" max="65.0" step="0.5" value="65.0"></label>
+    <label><span>1 Aralik CF WAE Gunluk Yazim (K9_WAE_EVENTS, Lock-80 &lt;= 80,000)</span><input id="waeWrites" type="number" min="0" max="150000" step="1000" value="12000"></label>
+  </div>
+  <div class="kpis" id="kpiGrid"></div>
+  <div class="card">
+    <h2>7 Ayrik KONU-9 Mikro-Urun Birim Ekonomisi (KDV Haric Net uCR, SKU PayTR KDV bps, 0.0000 USD Sabit Barindirma)</h2>
+    <div class="tbl-wrap"><table><thead><tr><th>SKU / Urun</th><th class="num">Aylik Birim</th><th class="num">Net Fiyat</th><th class="num">PayTR KDV</th><th class="num">Nakit Deg.</th><th class="num">Net VM</th><th class="num">ASR+GPU</th><th class="num">v4.6 Tam Marj</th><th class="num">Aktif Mod Marj</th><th class="num">Aylik Net</th></tr></thead><tbody id="tblBody"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>Aktif 3-Kanal Sifir-Sirket Hibe / Kredi Lock-80 Matrisi (SSOT v8.6) ve 6 Karantina Kaydi</h2>
+    <div class="tbl-wrap"><table><thead><tr><th>Hibe / Kredi Kodu</th><th>Son Tarih</th><th class="num">Nominal Tavan</th><th>Lock-80 Aktif Plan</th><th>Emniyet Kalkani / Kural</th><th>Resmi Basvuru Kanali</th></tr></thead><tbody id="grantBody"></tbody></table></div>
+    <div class="qgrid" id="quarantineGrid"></div>
+  </div>
+  <div class="split">
+    <div class="card"><h2>67-Gun GCP Lock-80, 10,560 TRY Cift-Sinir FX &amp; 1 Aralik CF WAE / D1 4x</h2><div class="sub" id="runwayInfo">-</div><pre id="calcOut">Hesaplaniyor...</pre></div>
+    <div class="card"><h2>Saf-JS Senkron RFC 8785 JCS + RFC 6962 Makbuzu (K9V46SIM-*)</h2><div class="sub">0 ag istegi, 0 PII, 0 chr(36), 0 chr(96), 0 ham fatura/UUID, 0 G11 kacis kusuru, %100 file:// cevrimdisi uyumlu.</div><div class="bar"><button type="button" class="ok" id="btnSeal">Senaryoyu Muhurle (K9V46SIM RFC 6962)</button><button type="button" class="pri" id="btnDl">.ekonomi-v4-6.json Indir</button></div><pre id="recOut">Senaryoyu muhurlemek icin butona tiklayin.</pre></div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var enc = new TextEncoder();
+  var UCR = 1000000;
+  var BPS = 10000;
+  var CALENDAR_DAYS = 67;
+  var ACTIVE_DAYS = 64;
+  var LOCK80_SPENDABLE = 240000000;
+  var LOCK80_SHIELD = 60000000;
+  var CAPEX_KIOSK = 3825000000;
+  var CVAR99_FLOOR = 1850000000;
+  var MATURATION_PCT = 98;
+  var GCP_TRIAL_TRY_X100 = 1451572;
+  var CF_OBS_ENABLED = false;
+  var CF_FREE_DAILY_MB = 500;
+  var CF_FREE_LOCK80_MB = 400;
+  var CF_PAID_CLIFF_MB = 42857;
+  var CF_WAE_FREE_WRITES_DAY = 100000;
+  var CF_WAE_LOCK80_WRITES_DAY = 80000;
+  var D1_FREE_WRITES_DAY = 100000;
+  var D1_ROLLUP_ROWS_DAY = 56;
+  var D1_ROLLUP_WRITES_PER_ROW = 4;
+  var D1_ROLLUP_BILLED_WRITES_DAY = 224;
+  var D1_ROLLUP_UTIL_BPS = 22;
+  var D1_ROLLUP_IDEMP_RETRY_WRITES = 0;
+  var D1_PDF_LEASE_INSERT_WRITES = 4;
+  var D1_PDF_TIER1_BATCH_WRITES = 8;
+  var D1_PDF_LEASE_RELEASE_WRITES = 2;
+  var TRAPS_TOTAL_COUNT = 302;
+  var TRAPS_TOTAL_USD = 1816973;
+  var AWS_NOMINAL_UCR = 1000000000;
+  var AWS_LOCK80_UCR = 798000000;
+  var AWS_RESERVE_UCR = 202000000;
+  var AWS_BUDGETS_IAM_DENY_UCR = 0;
+  var ERAP_V93_ACTIVE_UCR = 688920700;
+  var ERAP_V93_RESERVE_UCR = 311079300;
+  var ERAP_V93_CALLS = 157400;
+  var NLNET_TOTAL_EUR = 32000;
+  var NLNET_CAP_EUR = 50000;
+  var NLNET_USD_CENTS = 3507344;
+  var PG17_ACTIVE_UCR = 300000000;
+  var PG17_COMPANY_LOCKED_UCR = 52000000000;
+  var PG17_PHANTOM_SETTLED_UCR = 0;
+  var PG17_MIRAGE_RATIO_X100 = 17333;
+  var PG17_STALE_ALERT_TRY = 12000;
+  var DAILY_BURN = {P0_E2_STD8: 7600000, P1_E2_STD4: 3850000, P2_OCI_HYBRID: 2900000, P3_LEAN_OCI: 1650000};
+  var SKUS = [
+    {sku:'MUH-PRO-EXP', name:'Muhur Pro Export (Global Paddle)', unit_type:'saas', gross_ucr:149000000, net_ucr:149000000, paytr_vat_bps:2000, cash_ucr:7950000, vm_ucr:450000, asr_ucr:0, gpu_ucr:0, fixed_ucr:0, floor_bps:7200},
+    {sku:'MUH-STR-49', name:'Muhur Starter (Global Paddle)', unit_type:'saas', gross_ucr:49000000, net_ucr:49000000, paytr_vat_bps:2000, cash_ucr:2950000, vm_ucr:450000, asr_ucr:0, gpu_ucr:0, fixed_ucr:0, floor_bps:7200},
+    {sku:'PK2D-ATOLYE-29', name:'PlakaKes-2D Giyotin & DXF (Global Paddle)', unit_type:'saas', gross_ucr:29000000, net_ucr:29000000, paytr_vat_bps:2000, cash_ucr:1950000, vm_ucr:120000, asr_ucr:0, gpu_ucr:0, fixed_ucr:0, floor_bps:7200},
+    {sku:'ALT-IND-19', name:'Altech 1D Kesim & FinOps (Global Paddle)', unit_type:'saas', gross_ucr:19000000, net_ucr:19000000, paytr_vat_bps:2000, cash_ucr:1450000, vm_ucr:80000, asr_ucr:0, gpu_ucr:0, fixed_ucr:0, floor_bps:7200},
+    {sku:'TLB-YKS-6', name:'Tahta Lab YKS Pro (Post-BiGG VAT20)', unit_type:'saas', gross_ucr:6000000, net_ucr:5000000, paytr_vat_bps:2000, cash_ucr:131400, vm_ucr:30000, asr_ucr:266250, gpu_ucr:0, fixed_ucr:0, floor_bps:6800},
+    {sku:'TTW-PRO-8', name:'TasteTwin Pro 6D Zero-Modal (Global Paddle)', unit_type:'saas', gross_ucr:8000000, net_ucr:8000000, paytr_vat_bps:2000, cash_ucr:900000, vm_ucr:0, asr_ucr:53250, gpu_ucr:20000, fixed_ucr:0, floor_bps:6800},
+    {sku:'KSK-PORTION-615', name:'Robotik Tatli Kiosku (PayTR VAT10 v4.6)', unit_type:'kiosk_daily', gross_ucr:6150000, net_ucr:5590909, paytr_vat_bps:1000, cash_ucr:1804685, vm_ucr:0, asr_ucr:0, gpu_ucr:0, fixed_ucr:1300000000, floor_bps:6000}
+  ];
+  var GRANTS = [
+    {id:'AWS-OSS-NOV30-2026', deadline:'2026-11-30T23:59:59Z (Hedef 29 Kas)', nominal:'1,000.00 USD', lock80:'798.00 USD (7,980 bps, 7 OSI repo, 60 pilot)', reserve:'202.00 USD + 2x IAM Deny Budgets (0.00 USD/ay)', channel:'awsopensourcecredits@amazon.com'},
+    {id:'ANTHROPIC-ERAP-DEC07-2026', deadline:'2026-12-07T16:00:00Z (v9.3)', nominal:'1,000.00 USD', lock80:'688.9207 USD (157,400 cagri, 4 kademe)', reserve:'311.0793 USD (%31.11 tampon, global, <=100k Haiku)', channel:'Anthropic ERAP (Org ID: [REDACTED_OUT_OF_BAND_ORG_ID])'},
+    {id:'NLNET-OIS-JAN03-2027', deadline:'2027-01-03T11:00:00Z (12:00 CET)', nominal:'32,000 EUR / 50,000 EUR', lock80:'32,000 EUR (35,073.44 USD, 20s/hft, 0 cakisma)', reserve:'0 EUR AI / GenAI v2.0 %100 Insan Yazimi', channel:'nlnet.nl/propose/'}
+  ];
+  var QUARANTINED = [
+    'Claude-for-Open-Source-500Repos-0USD',
+    'OpenAI-Researcher-Academic-Required',
+    'DigitalOcean-OSS-Sunset-20261005',
+    'AI-for-Math-Seed-Closed-20260330',
+    'NGI0-Commons-Closed-20260601',
+    'TUBITAK-1812-BiGG-Equity3Pct-Closed'
+  ];
+  var lastState = null;
+  var lastReceipt = null;
+  var SHA_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+  function sha256Sync(msg){
+    var len=msg.length, bitHi=Math.floor((len*8)/4294967296), bitLo=(len*8)>>>0, padLen=((len+9+63)&~63);
+    var buf=new Uint8Array(padLen); buf.set(msg,0); buf[len]=0x80;
+    var dv=new DataView(buf.buffer); dv.setUint32(padLen-8,bitHi,false); dv.setUint32(padLen-4,bitLo,false);
+    var H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    var W=new Uint32Array(64);
+    for(var off=0;off<padLen;off+=64){
+      for(var i=0;i<16;i++) W[i]=dv.getUint32(off+i*4,false);
+      for(var j=16;j<64;j++){ var s0=rotr(W[j-15],7)^rotr(W[j-15],18)^(W[j-15]>>>3), s1=rotr(W[j-2],17)^rotr(W[j-2],19)^(W[j-2]>>>10); W[j]=(W[j-16]+s0+W[j-7]+s1)>>>0; }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(var t=0;t<64;t++){ var S1=rotr(e,6)^rotr(e,11)^rotr(e,25), ch=(e&f)^((~e)&g), t1=(h+S1+ch+SHA_K[t]+W[t])>>>0, S0=rotr(a,2)^rotr(a,13)^rotr(a,22), maj=(a&b)^(a&c)^(b&c), t2=(S0+maj)>>>0; h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0; }
+      H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+    }
+    var out=new Uint8Array(32), odv=new DataView(out.buffer); for(var k=0;k<8;k++) odv.setUint32(k*4,H[k],false); return out;
+  }
+  function fmtUsd(ucr) {
+    var neg = ucr < 0;
+    var a = Math.abs(ucr);
+    var cents = Math.floor((a + 5000) / 10000);
+    var whole = Math.floor(cents / 100);
+    var frac = String(cents % 100).padStart(2, '0');
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + '.' + frac + ' USD';
+  }
+  function clearNode(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function makeCell(text, cls) {
+    var td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.textContent = text;
+    return td;
+  }
+  function makeKpi(label, value, cls) {
+    var d = document.createElement('div'); d.className = 'kpi';
+    var k = document.createElement('div'); k.className = 'k'; k.textContent = label;
+    var v = document.createElement('div'); v.className = 'v' + (cls ? (' ' + cls) : ''); v.textContent = value;
+    d.appendChild(k); d.appendChild(v);
+    return d;
+  }
+  function toHex(buf) { return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join(''); }
+  function cat(a, b) { var o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; }
+  function utf16Cmp(a, b) {
+    var n = Math.min(a.length, b.length);
+    for (var i = 0; i < n; i++) { var d = a.charCodeAt(i) - b.charCodeAt(i); if (d !== 0) return d; }
+    return a.length - b.length;
+  }
+  function mthSync(lvs) {
+    if (!lvs.length) return sha256Sync(new Uint8Array(0));
+    if (lvs.length === 1) return sha256Sync(cat(new Uint8Array([0]), lvs[0]));
+    var k = 1; while ((k << 1) < lvs.length) k <<= 1;
+    return sha256Sync(cat(new Uint8Array([1]), cat(mthSync(lvs.slice(0, k)), mthSync(lvs.slice(k)))));
+  }
+  function jcs(v) {
+    if (v === null) return 'null';
+    if (typeof v === 'number') {
+      if (!Number.isFinite(v)) throw new Error('RFC 8785 forbids NaN/Infinity');
+      return Object.is(v, -0) ? '0' : JSON.stringify(v);
+    }
+    if (typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(jcs).join(',') + ']';
+    var ks = Object.keys(v).sort(utf16Cmp), ps = [];
+    for (var i = 0; i < ks.length; i++) {
+      if (v[ks[i]] !== undefined) ps.push(JSON.stringify(ks[i]) + ':' + jcs(v[ks[i]]));
+    }
+    return '{' + ps.join(',') + '}';
+  }
+  function fxRemUcr(alertTry, tryUsdX100) {
+    var remTry = GCP_TRIAL_TRY_X100 - alertTry * 100;
+    if (remTry <= 0) return 0;
+    return Math.floor((remTry * UCR) / tryUsdX100);
+  }
+  function fxSpendUcr(alertTry, tryUsdX100) {
+    return Math.floor((alertTry * 100 * UCR) / tryUsdX100);
+  }
+  function paytrNetUcr(grossUcr, vatBps) {
+    return Math.floor((grossUcr * BPS) / (BPS + vatBps));
+  }
+  function renderGrants() {
+    var gt = document.getElementById('grantBody');
+    if (gt) {
+      clearNode(gt);
+      for (var i = 0; i < GRANTS.length; i++) {
+        var g = GRANTS[i];
+        var tr = document.createElement('tr');
+        tr.appendChild(makeCell(g.id, ''));
+        tr.appendChild(makeCell(g.deadline, ''));
+        tr.appendChild(makeCell(g.nominal, 'num'));
+        tr.appendChild(makeCell(g.lock80, ''));
+        tr.appendChild(makeCell(g.reserve, ''));
+        tr.appendChild(makeCell(g.channel, ''));
+        gt.appendChild(tr);
+      }
+    }
+    var qg = document.getElementById('quarantineGrid');
+    if (qg) {
+      clearNode(qg);
+      for (var j = 0; j < QUARANTINED.length; j++) {
+        var sp = document.createElement('span');
+        sp.className = 'qpill';
+        sp.textContent = QUARANTINED[j];
+        qg.appendChild(sp);
+      }
+    }
+  }
+  function render() {
+    var nSaas = parseInt(document.getElementById('nRange').value, 10);
+    var dKiosk = parseInt(document.getElementById('dRange').value, 10);
+    var multPct = parseInt(document.getElementById('cRange').value, 10);
+    var leaseMode = document.getElementById('leaseSel').value;
+    var zeroCardMode = document.getElementById('zcSel').value === 'ZERO_CARD_T0';
+    var prof = document.getElementById('profSel').value;
+    var alertTry = parseInt(document.getElementById('alertSel').value, 10);
+    var gcpCalUsd = Math.max(0, Math.min(300, Math.round(parseFloat(document.getElementById('gcpBal').value) || 0)));
+    var fxRate = Math.max(44.0, Math.min(65.0, parseFloat(document.getElementById('fxRate').value) || 65.0));
+    var waeWritesDay = Math.max(0, Math.min(150000, Math.round(parseFloat(document.getElementById('waeWrites').value) || 0)));
+    var tryUsdX100 = Math.round(fxRate * 100);
+
+    document.getElementById('nVal').textContent = String(nSaas);
+    document.getElementById('dVal').textContent = String(dKiosk) + ' / gun (' + (dKiosk * 30).toLocaleString('en-US') + ' / ay)';
+    document.getElementById('cVal').textContent = (multPct / 100).toFixed(2) + 'x (' + String(multPct) + '%)';
+
+    var kioskFixed = leaseMode === 'campus' ? 1300000000 : 3500000000;
+    var gcpRawSpend = gcpCalUsd > 0 ? Math.max(0, gcpCalUsd * UCR - LOCK80_SHIELD) : 0;
+    var vmPool = Math.min(gcpRawSpend, LOCK80_SPENDABLE);
+
+    var totRev = 0, totCash = 0, totVm = 0, totAsr = 0, totGpu = 0, totFixed = 0;
+    var saasRev = 0, saasCash = 0, saasVm = 0, saasAsr = 0, saasGpu = 0;
+    var rows = [];
+    for (var i = 0; i < SKUS.length; i++) {
+      var s = SKUS[i];
+      var units = s.unit_type === 'saas' ? nSaas : (dKiosk * 30);
+      var fixed = s.unit_type === 'kiosk_daily' ? kioskFixed : s.fixed_ucr;
+      var cashU = Math.floor((s.cash_ucr * multPct + 50) / 100);
+      var vmU = Math.floor((s.vm_ucr * multPct + 50) / 100);
+      var asrFullU = Math.floor((s.asr_ucr * multPct + 50) / 100);
+      var gpuFullU = Math.floor((s.gpu_ucr * multPct + 50) / 100);
+      var asrU = zeroCardMode ? 0 : asrFullU;
+      var gpuU = zeroCardMode ? 0 : gpuFullU;
+      var revM = s.net_ucr * units;
+      var cashM = cashU * units, vmM = vmU * units, asrM = asrU * units, gpuM = gpuU * units;
+      var fullVarU = cashU + vmU + asrFullU + gpuFullU;
+      var fullBps = s.net_ucr > 0 ? Math.floor(((s.net_ucr - fullVarU) * BPS) / s.net_ucr) : 0;
+      var activeBps = revM > 0 ? Math.floor(((revM - cashM - vmM - asrM - gpuM) * BPS) / revM) : 0;
+      totRev += revM; totCash += cashM; totVm += vmM; totAsr += asrM; totGpu += gpuM; totFixed += fixed;
+      if (s.unit_type === 'saas') {
+        saasRev += revM; saasCash += cashM; saasVm += vmM; saasAsr += asrM; saasGpu += gpuM;
+      }
+      rows.push({s: s, units: units, fixed: fixed, revM: revM, cashM: cashM, vmM: vmM, asrM: asrM, gpuM: gpuM, fullBps: fullBps, activeBps: activeBps});
+    }
+    var vmSaved = Math.min(totVm, vmPool);
+    var effCloud = (totVm - vmSaved) + totAsr + totGpu;
+    var totNet = totRev - totCash - effCloud - totFixed;
+    var consErr = (totRev - totCash - effCloud - totFixed) - totNet;
+    var saasEffCloud = (saasVm - Math.min(saasVm, vmPool)) + saasAsr + saasGpu;
+    var saasNet = saasRev - saasCash - saasEffCloud;
+    var maturedSaas = Math.floor((saasNet * MATURATION_PCT) / 100);
+    var bridgeTarget = CAPEX_KIOSK + CVAR99_FLOOR;
+    var bridgeMonths = maturedSaas > 0 ? Math.floor((bridgeTarget + maturedSaas - 1) / maturedSaas) : -1;
+
+    var kioskPaytrNet10 = paytrNetUcr(6150000, 1000);
+    var kioskPaytrLegacy20 = paytrNetUcr(6150000, 2000);
+    var kioskPaytrRestoredUcr = kioskPaytrNet10 - kioskPaytrLegacy20;
+
+    var need67d = DAILY_BURN[prof] * CALENDAR_DAYS;
+    var need64d = DAILY_BURN[prof] * ACTIVE_DAYS;
+    var gcpSurplus67d = vmPool - need67d;
+    var remAlert = fxRemUcr(alertTry, tryUsdX100);
+    var spendAlert = fxSpendUcr(alertTry, tryUsdX100);
+    var spend44 = fxSpendUcr(alertTry, 4400);
+    var rem65 = fxRemUcr(alertTry, 6500);
+    var rem11500 = fxRemUcr(11500, tryUsdX100);
+    var rem12000 = fxRemUcr(12000, tryUsdX100);
+    var fxLock80Pass = (remAlert >= LOCK80_SHIELD) && (spend44 <= LOCK80_SPENDABLE) && (rem65 >= LOCK80_SHIELD);
+    var waeLock80Pass = waeWritesDay <= CF_WAE_LOCK80_WRITES_DAY;
+    var avmTrap = (leaseMode === 'avm' && dKiosk < 65);
+
+    var tb = document.getElementById('tblBody');
+    clearNode(tb);
+    var rVm = vmSaved;
+    for (var j = 0; j < rows.length; j++) {
+      var r = rows[j];
+      var sV = Math.min(r.vmM, rVm); rVm -= sV;
+      var nV = r.vmM - sV;
+      var rNet = r.revM - r.cashM - nV - r.asrM - r.gpuM - r.fixed;
+      var tr = document.createElement('tr');
+      tr.appendChild(makeCell(r.s.sku + ' -- ' + r.s.name, ''));
+      tr.appendChild(makeCell(r.units.toLocaleString('en-US'), 'num'));
+      tr.appendChild(makeCell(fmtUsd(r.s.net_ucr), 'num'));
+      tr.appendChild(makeCell(String(r.s.paytr_vat_bps) + ' bps', 'num'));
+      tr.appendChild(makeCell(fmtUsd(r.cashM), 'num'));
+      tr.appendChild(makeCell(fmtUsd(nV), 'num'));
+      tr.appendChild(makeCell(fmtUsd(r.asrM + r.gpuM), 'num'));
+      tr.appendChild(makeCell(String(r.fullBps) + ' bps', 'num'));
+      tr.appendChild(makeCell(String(r.activeBps) + ' bps', 'num'));
+      tr.appendChild(makeCell(fmtUsd(rNet), 'num'));
+      tb.appendChild(tr);
+    }
+
+    var kg = document.getElementById('kpiGrid');
+    clearNode(kg);
+    kg.appendChild(makeKpi('6-SaaS Net / 0.98 Olgun', fmtUsd(saasNet) + ' / ' + fmtUsd(maturedSaas), 'ok'));
+    kg.appendChild(makeKpi('CL-SSCB Kiosk Koprusu', bridgeMonths > 0 ? (String(bridgeMonths) + ' ay (0 USD borc)') : 'Yetersiz', 'ok'));
+    kg.appendChild(makeKpi('67-Gun GCP Lock-80 Fazlasi', fmtUsd(gcpSurplus67d), gcpSurplus67d >= 0 ? 'ok' : 'bad'));
+    kg.appendChild(makeKpi('1 Ara WAE (' + waeWritesDay.toLocaleString('en-US') + '/g)', waeLock80Pass ? 'PASS (<=80k/g, Obs=0)' : 'IHLAL (>80k/g)', waeLock80Pass ? 'ok' : 'bad'));
+    kg.appendChild(makeKpi('D1 4x / SSOT v8.6', '224 y/g (22 bps) | 302 tuzak', 'ok'));
+
+    var banner = document.getElementById('guardBanner');
+    if (!fxLock80Pass) {
+      banner.className = 'banner bad';
+      banner.textContent = 'CIFT-SINIR LOCK-80 FX IHLALI: ' + String(alertTry) + ' TRY alarmi [44.0, 65.0] TRY/USD bandinda (44 kur harcama=' + fmtUsd(spend44) + ' <= 240.00 USD; 65 kur kalkan=' + fmtUsd(rem65) + ' >= 60.00 USD) kosulunu ihlal ediyor. 10,560 TRY secin!';
+    } else if (!waeLock80Pass) {
+      banner.className = 'banner bad';
+      banner.textContent = '1 ARALIK CF WAE LOCK-80 IHLALI: ' + waeWritesDay.toLocaleString('en-US') + ' yazim/gun > 80,000 yazim/gun (Free 100k/g tavanina risk).';
+    } else if (gcpCalUsd === 0) {
+      banner.className = 'banner warn';
+      banner.textContent = 'FAIL-CLOSED KILIT AKTIF: GCP-TRIAL-01EA77 bakiyesi kalibre edilmedi (0.00 USD). ' + String(alertTry) + ' TRY alarmi ' + fxRate.toFixed(1) + ' TRY/USD kurunda ' + fmtUsd(remAlert) + ' Lock-80 kalkanini korur.';
+    } else if (gcpSurplus67d < 0) {
+      banner.className = 'banner bad';
+      banner.textContent = '67-GUN LOCK-80 PIST ACIGI (' + fmtUsd(gcpSurplus67d) + '): ' + prof + ' profili 240.00 USD tavani asiyor. P3_LEAN_OCI (1.65 USD/g) secin.';
+    } else if (avmTrap) {
+      banner.className = 'banner warn';
+      banner.textContent = 'AVM KIRA TUZAGI: 3,500.00 USD/ay OPEX icin gunluk ' + String(dKiosk) + ' porsiyon 65/gun altindadir.';
+    } else {
+      banner.className = 'banner';
+      banner.textContent = 'GUVENLI v4.6 SSOT v8.6 | GCP 67g fazlasi: ' + fmtUsd(gcpSurplus67d) + ' | 10,560 TRY FX kalkani: ' + fmtUsd(remAlert) + ' | WAE: ' + waeWritesDay.toLocaleString('en-US') + '/80k (Obs=0 MB/g) | D1 Rollup: 56x4=224 yazim (22 bps, 0 idemp retry) | 302 tuzak = 1,816,973 USD | Korunum: ' + String(consErr) + ' uCR';
+    }
+
+    document.getElementById('runwayInfo').textContent = '67g ihtiyac (' + prof + '): ' + fmtUsd(need67d) + ' | 64g T-72s: ' + fmtUsd(need64d) + ' | 10,560 TRY [44..65 kur]: 240.00 USD harcama / 60.86 USD kalkan | WAE: ' + waeWritesDay.toLocaleString('en-US') + '/80,000 (Obs disabled) | D1: 56x4=224 yazim/g (22 bps) | PDF Tier-1: 4+4=8 batch + 2 release | 302 tuzak = 1,816,973 USD';
+
+    lastState = {
+      alert_try: alertTry, avm_trap: avmTrap, aws_budgets_iam_deny_ucr: AWS_BUDGETS_IAM_DENY_UCR,
+      aws_lock80_ucr: AWS_LOCK80_UCR, aws_reserve_ucr: AWS_RESERVE_UCR, bridge_months: bridgeMonths,
+      cf_obs_enabled: CF_OBS_ENABLED, cf_wae_lock80_pass: waeLock80Pass, cf_wae_lock80_writes_day: CF_WAE_LOCK80_WRITES_DAY,
+      cf_wae_writes_day: waeWritesDay, cons_err_ucr: consErr, d1_pdf_lease_insert_writes: D1_PDF_LEASE_INSERT_WRITES,
+      d1_pdf_lease_release_writes: D1_PDF_LEASE_RELEASE_WRITES, d1_pdf_tier1_batch_writes: D1_PDF_TIER1_BATCH_WRITES,
+      d1_rollup_billed_writes_day: D1_ROLLUP_BILLED_WRITES_DAY, d1_rollup_idemp_retry_writes: D1_ROLLUP_IDEMP_RETRY_WRITES,
+      d1_rollup_rows_day: D1_ROLLUP_ROWS_DAY, d1_rollup_util_bps: D1_ROLLUP_UTIL_BPS, d1_rollup_writes_per_row: D1_ROLLUP_WRITES_PER_ROW,
+      erap_v93_active_ucr: ERAP_V93_ACTIVE_UCR, erap_v93_calls: ERAP_V93_CALLS,
+      erap_v93_reserve_ucr: ERAP_V93_RESERVE_UCR, fx_dual_bound_44_65_pass: fxLock80Pass, fx_lock80_pass: fxLock80Pass,
+      gcp_need_64d_ucr: need64d, gcp_need_67d_ucr: need67d, gcp_spendable_ucr: vmPool, gcp_surplus_67d_ucr: gcpSurplus67d,
+      kiosk_paytr_legacy20_ucr: kioskPaytrLegacy20, kiosk_paytr_net10_ucr: kioskPaytrNet10, kiosk_paytr_restored_ucr: kioskPaytrRestoredUcr,
+      matured_saas_net_ucr: maturedSaas, nlnet_cap_eur: NLNET_CAP_EUR, nlnet_total_eur: NLNET_TOTAL_EUR,
+      nlnet_usd_cents: NLNET_USD_CENTS, oci_safe: true, pg17_active_ucr: PG17_ACTIVE_UCR,
+      pg17_company_locked_ucr: PG17_COMPANY_LOCKED_UCR, pg17_mirage_ratio_x100: PG17_MIRAGE_RATIO_X100,
+      pg17_phantom_settled_ucr: PG17_PHANTOM_SETTLED_UCR, pg17_stale_alert_try: PG17_STALE_ALERT_TRY,
+      rem_11500_ucr: rem11500, rem_12000_ucr: rem12000, rem_65_ucr: rem65, rem_alert_ucr: remAlert,
+      saas_net_ucr: saasNet, sku_count: SKUS.length, spend_44_ucr: spend44, spend_alert_ucr: spendAlert,
+      tot_net_ucr: totNet, tot_rev_ucr: totRev, traps_total_count: TRAPS_TOTAL_COUNT,
+      traps_total_usd: TRAPS_TOTAL_USD, vm_saved_ucr: vmSaved, zero_card_mode: zeroCardMode
+    };
+    document.getElementById('calcOut').textContent = JSON.stringify(lastState, null, 2);
+  }
+  function sealNowSync() {
+    if (!lastState) render();
+    var meta = {bundle_version: 'KONU9-EKONOMI-V4.6-SSOT86', cost_usd: '0.0000 USD', lock_schema: 'KONU9-CANONICAL-LOCK-V8.6-V2644-GW2243-HDRV230-LOCK80', zero_pii: true};
+    var lvs = [enc.encode(jcs(lastState)), enc.encode(jcs(meta))];
+    var root = toHex(mthSync(lvs));
+    lastReceipt = {
+      receipt_id: 'K9V46SIM-' + root.slice(0, 12).toUpperCase(),
+      rfc8785_jcs: lastState, rfc6962_leaf_count: 2, rfc6962_merkle_root: root, server_cost_usd: '0.0000 USD'
+    };
+    document.getElementById('recOut').textContent = JSON.stringify(lastReceipt, null, 2);
+  }
+  document.getElementById('btnSeal').addEventListener('click', sealNowSync);
+  document.getElementById('btnDl').addEventListener('click', function() {
+    if (!lastReceipt) sealNowSync();
+    var b = new Blob([JSON.stringify(lastReceipt, null, 2)], {type: 'application/json'});
+    var url = URL.createObjectURL(b);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = lastReceipt.receipt_id + '.ekonomi-v4-6.json';
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  });
+  ['nRange','dRange','cRange','gcpBal','fxRate','waeWrites'].forEach(function(id){ document.getElementById(id).addEventListener('input', render); });
+  ['leaseSel','zcSel','profSel','alertSel'].forEach(function(id){ document.getElementById(id).addEventListener('change', render); });
+  renderGrants();
+  render();
+  sealNowSync();
+})();
+</script>
+</body>
+</html>

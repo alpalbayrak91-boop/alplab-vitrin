@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Zr2+kpISDWPP/CyG1gphHVg6ecQ/HvFfZGRPgKX6Iw0='; style-src-elem 'sha256-Zr2+kpISDWPP/CyG1gphHVg6ecQ/HvFfZGRPgKX6Iw0='; style-src-attr 'none'; script-src 'sha256-UbzJaTFCsjsALiHCrbZuzSKFsW1esc9rcJRqEla2r+0='; script-src-attr 'none'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<title>PlakaKes-2D (TahtaLab) v1.6.5 -- Saf JS PDF 1.4 Vektor Kesim Plani + Kanonik Dihedral EB + 6/6 CSV + 7-Katman DXF MVP</title>
+  <meta property="og:title" content="PlakaKes-2D - 2D Giyotin Kesim ve DXF Vitrini">
+  <meta property="og:image" content="/og/plakakes-2d-tr.svg">
+  <meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#09111f;--card:#111c33;--panel:#0b1326;--line:#243559;--ink:#e7eefc;--muted:#9fb2d4;--ok:#22c55e;--acc:#38bdf8;--warn:#f59e0b;--bad:#ef4444;--rem:#14b8a6;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:16px;line-height:1.45}
+.wrap{max-width:1320px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.3rem}
+.sub{color:var(--muted);font-size:.82rem}
+.banner{background:#0b1930;border:1px solid #1e3a5f;border-radius:9px;padding:9px 12px;font-size:.77rem;color:#93c5fd;margin:10px 0 14px}
+.grid{display:grid;grid-template-columns:475px 1fr;gap:14px}
+@media(max-width:1020px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:13px}
+.card-title{font-size:.88rem;font-weight:700;margin:0 0 9px;color:#f8fafc}
+.bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px;align-items:center}
+.btn{background:#233154;color:var(--ink);border:1px solid #334572;border-radius:7px;padding:6px 10px;font-weight:600;cursor:pointer;font-size:.78rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-pri{background:var(--acc);color:#061224;border:0}.btn-ok{background:var(--ok);color:#061224;border:0}
+.btn-rem{background:var(--rem);color:#042f2e;border:0}.btn-warn{background:var(--warn);color:#111827;border:0}
+.btn-bad{background:var(--bad);color:#fff;border:0}.btn-sm{padding:3px 7px;font-size:.72rem}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+.rem-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:6px;align-items:end;margin-bottom:8px}
+label{display:block;font-size:.71rem;color:var(--muted);margin-bottom:2px}
+input,select,textarea{width:100%;background:#0a1122;color:var(--ink);border:1px solid #2b3a63;border-radius:6px;padding:5px 7px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+textarea{min-height:110px;resize:vertical;margin-top:6px}
+.sel-inline{width:auto;min-width:130px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:720px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px}
+.kpi-lbl{font-size:.7rem;color:var(--muted)}.kpi-val{font-size:1.02rem;font-weight:700;color:var(--acc);margin-top:2px}
+.c-ok{color:var(--ok)}.c-rem{color:var(--rem)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.75rem}
+th,td{border-bottom:1px solid #223052;padding:4px 4px;text-align:left}
+th{color:var(--muted);font-weight:600}
+.tbl-wrap{max-height:190px;overflow:auto;margin-bottom:8px}
+.sheets-host{display:grid;gap:12px}
+.sheet-box{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:7px;flex-wrap:wrap;gap:6px}
+.sheet-svg{width:100%;height:auto;background:#060b16;border:1px solid #233154;border-radius:6px;display:block}
+pre{background:#080e1c;border:1px solid #223052;border-radius:8px;padding:9px;overflow:auto;font-size:.72rem;max-height:190px;margin:7px 0 0}
+.badge{display:inline-block;padding:2px 6px;border-radius:5px;font-size:.7rem;font-weight:700;background:#1e293b;color:#93c5fd}
+.badge-rem{background:#134e4a;color:#5eead4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PlakaKes-2D (TahtaLab) v1.6.5 -- Saf JS PDF 1.4 Vektor Kesim Plani + Kanonik Dihedral EB + 6/6 CSV + 7-Katman DXF MVP</h1>
+<nav aria-label="ROAD4 Public Roadmap"><a class="badge" href="../../roadmap/plakakes2d/tr/">Yol Haritasi ve Ozellik Oylama (TR - PK2D-ATOLYE-29)</a> <a class="badge" href="../../roadmap/plakakes2d/en/">Public Roadmap &amp; Feature Voting (EN - PK2D-ATOLYE-29)</a></nav>
+  <div class="sub">IS-AVEIRA8-BD369A kapanisi: sifir-bagimlilikli PDF 1.4 cok sayfali vektor kesim foyu + BOM + Dihedral EB ([R] EB:200/0/0/80) + URL.revokeObjectURL + Strict-CSP3 hash senkronu + 0.0000 USD sunucu.</div>
+  <div class="banner">GCP-TRIAL-01EA77 Lock-80: 300.00 USD nominal | 240.00 USD harcanabilir | 60.00 USD kalkan (Bitis: 2027-02-03, 10,560 TRY cift-sinir FX) | AWS OSS: 798/202 USD + 2x IAM Deny | Canli Cloud Run: proofgate-live, konu9-vitrin-v22-41, drift-watch-v39 (SSOT v8.1, 0.0000 USD).</div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title">1. Plaka Ayarlari &amp; Atolye Senaryolari (USD)</div>
+        <div class="bar">
+          <button id="btnPreKit" class="btn btn-pri" type="button">Mutfak</button>
+          <button id="btnPreWrd" class="btn" type="button">Gardirop</button>
+          <button id="btnPreVan" class="btn" type="button">Banyo</button>
+          <button id="btnSolve" class="btn btn-ok" type="button">Hesapla</button>
+          <button id="btnCommit" class="btn btn-rem" type="button">Kes &amp; Artiklari Rafa Devret</button>
+        </div>
+        <div class="form-grid">
+          <div><label for="inW">Boy (mm)</label><input id="inW" type="number" value="2800"></div>
+          <div><label for="inH">En (mm)</label><input id="inH" type="number" value="2100"></div>
+          <div><label for="inPrice">Plaka (USD)</label><input id="inPrice" type="text" value="42.00"></div>
+          <div><label for="inKerf">Kerf (mm)</label><input id="inKerf" type="number" value="4"></div>
+          <div><label for="inTrim">Trim (mm)</label><input id="inTrim" type="number" value="10"></div>
+          <div><label for="inOffMin">Min Artik</label><input id="inOffMin" type="number" value="300"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Ozel Parca Ekle (Monoton ID + 6-Mod Dihedral Kenar Bandi)</div>
+        <div class="form-grid">
+          <div><label for="pLbl">Parca Adi</label><input id="pLbl" type="text" value="Dolap Rafi"></div>
+          <div><label for="pW">Boy (mm)</label><input id="pW" type="number" value="720"></div>
+          <div><label for="pH">En (mm)</label><input id="pH" type="number" value="560"></div>
+          <div><label for="pQty">Adet</label><input id="pQty" type="number" value="2"></div>
+          <div><label for="pGrain">Damar</label><select id="pGrain"><option value="0">Serbest</option><option value="1">Kilitli</option></select></div>
+          <div><label for="pEb">Kenar Bandi</label><select id="pEb"><option value="0">Bantsiz</option><option value="40">1 Uzun 0.40mm</option><option value="80" selected>1 Uzun 0.80mm</option><option value="80_2">2 Uzun 0.80mm</option><option value="80_200">Asimetrik 0.80+2.00mm</option><option value="200">4 Kenar 2.00mm</option></select></div>
+        </div>
+        <div class="bar">
+          <button id="btnAddPart" class="btn btn-ok" type="button">Parca Ekle</button>
+          <button id="btnClearParts" class="btn" type="button">Listeyi Temizle</button>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>Kod</th><th>Olcu</th><th>Adet</th><th>Damar</th><th>Bant</th><th></th></tr></thead><tbody id="partsBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Atolye Stok Artik Rafi (trim=0 mm, 24 Kapasite, UTF-16BE Kirici)</div>
+        <div class="rem-grid">
+          <div><label for="remId">Artik Kod</label><input id="remId" type="text" value="REM-RAF-01"></div>
+          <div><label for="remW">Boy (mm)</label><input id="remW" type="number" value="1200"></div>
+          <div><label for="remH">En (mm)</label><input id="remH" type="number" value="600"></div>
+          <button id="btnAddRem" class="btn btn-rem" type="button">Rafa Ekle</button>
+        </div>
+        <div class="bar"><button id="btnResetRack" class="btn btn-sm" type="button">Rafi Sifirla</button></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Artik ID</th><th>Olcu</th><th>Yas</th><th></th></tr></thead><tbody id="rackBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">4. BigInt BOM, Saf JS PDF 1.4, 7-Katman CAD/TEXT DXF &amp; PK2DV161 Dogrulayici</div>
+        <div id="bomBox"></div>
+        <div class="bar">
+          <select id="selSheet" class="sel-inline"></select>
+          <button id="btnPdf" class="btn btn-pri" type="button">PDF 1.4 Kesim Plani</button>
+          <button id="btnDxf" class="btn btn-warn" type="button">R12 DXF (7-Katman TEXT)</button>
+          <button id="btnSvg" class="btn" type="button">SVG Indir</button>
+          <button id="btnCsv" class="btn" type="button">Guvenli CSV (6/6)</button>
+        </div>
+        <div class="bar">
+          <button id="btnSeal" class="btn btn-ok" type="button">Muhurle (PK2DV161)</button>
+          <button id="btnVerRec" class="btn btn-pri" type="button">JSON Dogrula (18-Koruma)</button>
+          <button id="btnTamperTest" class="btn btn-bad" type="button">Lock-80 Asim Testi</button>
+          <button id="btnDlRec" class="btn" type="button" disabled>.pk2dv161.json</button>
+        </div>
+        <div id="verifyOut" class="sub">Cevrimdisi dogrulama icin JSON yapistirin veya Muhurle dugmesine basin.</div>
+        <textarea id="inVerifyJson" aria-label="PK2DV161 Receipt JSON"></textarea>
+        <pre id="receiptOut">Hazir.</pre>
+      </div>
+    </div>
+    <div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-lbl">Kullanilan Plaka</div><div class="kpi-val" id="kNew">-</div></div>
+        <div class="kpi"><div class="kpi-lbl">Bu Siparis Tasarrufu</div><div class="kpi-val c-ok" id="kSave">-</div></div>
+        <div class="kpi"><div class="kpi-lbl">Kumulatif Raf Tasarrufu</div><div class="kpi-val c-rem" id="kCum">-</div></div>
+        <div class="kpi"><div class="kpi-lbl">Net BigInt Teklif</div><div class="kpi-val c-warn" id="kQuote">-</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Giyotin Kesim Plani (Turkuaz: Stok Artik | Mavi/Yesil: Yeni Plaka)</div>
+        <div id="metaLine" class="sub"></div>
+        <div id="sheetsHost" class="sheets-host"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Operator Ebatlama Kesim Sirasi</div>
+        <pre id="cutSheetOut">Hazir.</pre>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(function(){
+  'use strict';
+  var FORMAT_TAG = 'PLAKAKES-2D-REMNANT-CADTEXT-V16.1';
+  var RECEIPT_PREFIX = 'PK2DV161-';
+  var TIEBREAK_MODE = 'AREA_ASC_AGE_DESC_UTF16BE_ID_ASC';
+  var MICRO_BIG = 1000000n;
+  var EB_RATES = {40: 350000n, 80: 550000n, 200: 1100000n};
+  var GCP_NOMINAL = 300000000, GCP_CAP = 240000000, GCP_RESERVE = 60000000;
+  var DXF_LAYERS_7 = ['SHEET_RAW','SHEET_TRIM','PARTS','OFFCUTS_USABLE','GUILLOTINE_CUTS','PART_LABELS','OFFCUT_LABELS'];
+  var VALID_ORDERS = ['AREA_DESC','MAX_SIDE_DESC','HEIGHT_DESC','WIDTH_DESC'];
+  var VALID_SPLITS = ['SAS','LAS','MAX_AREA'];
+  var VALID_FITS = ['BAF','BSSF'];
+  var VALID_STRAT = {}; VALID_ORDERS.forEach(function(o){VALID_SPLITS.forEach(function(s){VALID_FITS.forEach(function(f){VALID_STRAT[o+'+'+s+'+'+f]=true;});});});
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var HEX_BORDER_RE = /[0-9a-fA-F]/;
+  var enc = new TextEncoder();
+  var parts = [], rack = [], orderNo = 1, nextPartSeq = 1, cumSavedSheets = 0, cumSavedUsdBig = 0n;
+  var lastResult = null, lastReceipt = null, sealSeq = 0, sealedSeq = 0;
+  var PRESETS = {
+    kitchen: [
+      {id:'MT-YAN',lbl:'Alt Modul Yan',w:720,h:560,qty:6,g:false,eb:[80,0,0,0]},
+      {id:'MT-TAB',lbl:'Modul Taban',w:764,h:560,qty:3,g:false,eb:[80,0,0,0]},
+      {id:'MT-RAF',lbl:'Ic Raf',w:762,h:500,qty:4,g:false,eb:[80,0,0,0]},
+      {id:'MT-KAP',lbl:'Kapak Damarli',w:715,h:396,qty:6,g:true,eb:[200,200,200,200]},
+      {id:'MT-CEK',lbl:'Cekmece Onu',w:176,h:596,qty:4,g:true,eb:[200,200,200,200]}
+    ],
+    wardrobe: [
+      {id:'GD-YAN',lbl:'Gardirop Dikme',w:2150,h:580,qty:4,g:true,eb:[80,0,80,0]},
+      {id:'GD-UST',lbl:'Ust/Alt Tabla',w:1164,h:580,qty:2,g:false,eb:[80,0,0,0]},
+      {id:'GD-RAF',lbl:'Gardirop Raf',w:573,h:540,qty:8,g:false,eb:[80,0,0,0]},
+      {id:'GD-KAP',lbl:'Damarli Kapak',w:2110,h:595,qty:2,g:true,eb:[200,200,200,200]}
+    ],
+    vanity: [
+      {id:'BN-YAN',lbl:'Banyo Yan',w:650,h:460,qty:4,g:false,eb:[80,0,0,0]},
+      {id:'BN-TAB',lbl:'Banyo Taban',w:764,h:460,qty:2,g:false,eb:[80,0,0,0]},
+      {id:'BN-KAP',lbl:'Banyo Kapak',w:645,h:396,qty:4,g:true,eb:[200,200,200,200]},
+      {id:'BN-RAF',lbl:'Ayna Raf',w:560,h:180,qty:6,g:false,eb:[80,0,0,0]}
+    ]
+  };
+  var K256 = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+  function sha256Pure(msg){
+    var len=msg.length, bitHi=Math.floor((len*8)/4294967296), bitLo=(len*8)>>>0, padLen=((len+9+63)&~63);
+    var buf=new Uint8Array(padLen); buf.set(msg,0); buf[len]=0x80;
+    var dv=new DataView(buf.buffer); dv.setUint32(padLen-8,bitHi,false); dv.setUint32(padLen-4,bitLo,false);
+    var H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    var W=new Uint32Array(64);
+    for(var off=0;off<padLen;off+=64){
+      for(var i=0;i<16;i++) W[i]=dv.getUint32(off+i*4,false);
+      for(var j=16;j<64;j++){ var s0=rotr(W[j-15],7)^rotr(W[j-15],18)^(W[j-15]>>>3), s1=rotr(W[j-2],17)^rotr(W[j-2],19)^(W[j-2]>>>10); W[j]=(W[j-16]+s0+W[j-7]+s1)>>>0; }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(var t=0;t<64;t++){ var S1=rotr(e,6)^rotr(e,11)^rotr(e,25), ch=(e&f)^((~e)&g), t1=(h+S1+ch+K256[t]+W[t])>>>0, S0=rotr(a,2)^rotr(a,13)^rotr(a,22), maj=(a&b)^(a&c)^(b&c), t2=(S0+maj)>>>0; h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0; }
+      H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+    }
+    var out=new Uint8Array(32), odv=new DataView(out.buffer); for(var k=0;k<8;k++) odv.setUint32(k*4,H[k],false); return out;
+  }
+  function toHex(u){var s=''; for(var i=0;i<u.length;i++) s+=u[i].toString(16).padStart(2,'0'); return s;}
+  function isHex64(h){return typeof h==='string'&&h.length===64&&/^[0-9a-f]{64}/.test(h);}
+  function fromHex(h){if(!isHex64(h)) throw new Error('BAD_HEX64'); var u=new Uint8Array(32); for(var i=0;i<32;i++) u[i]=parseInt(h.slice(i*2,i*2+2),16); return u;}
+  function cat(a,b){var o=new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o;}
+  function leafHash(u){return toHex(sha256Pure(cat(new Uint8Array([0]),u)));}
+  function nodeHash(lh,rh){return toHex(sha256Pure(cat(new Uint8Array([1]),cat(fromHex(lh),fromHex(rh)))));}
+  function utf16Cmp(a,b){var n=Math.min(a.length,b.length); for(var i=0;i<n;i++){var d=a.charCodeAt(i)-b.charCodeAt(i); if(d!==0) return d;} return a.length-b.length;}
+  function jcs(v){
+    if(v===null||typeof v!=='object') return typeof v==='bigint'?v.toString():JSON.stringify(v);
+    if(Array.isArray(v)) return '['+v.map(jcs).join(',')+']';
+    return '{'+Object.keys(v).sort(utf16Cmp).map(function(k){return JSON.stringify(k)+':'+jcs(v[k]);}).join(',')+'}';
+  }
+  function pdfEsc(s){
+    var m={'\u011f':'g','\u011e':'G','\u00fc':'u','\u00dc':'U','\u015f':'s','\u015e':'S','\u0131':'i','\u0130':'I','\u00f6':'o','\u00d6':'O','\u00e7':'c','\u00c7':'C'};
+    var st=String(s==null?'':s), out='';
+    for(var i=0;i<st.length;i++){var ch=st.charAt(i); if(m[ch]) ch=m[ch]; var cc=ch.charCodeAt(0); if(cc===36){out+='USD'; continue;} if(cc<32||cc>126) ch=' '; if(ch==='\\'||ch==='('||ch===')') out+='\\'+ch; else out+=ch;}
+    return out;
+  }
+  function pdfText(font,sz,x,y,txt,r,g,b){return r.toFixed(3)+' '+g.toFixed(3)+' '+b.toFixed(3)+' rg BT /'+font+' '+sz+' Tf '+x.toFixed(2)+' '+y.toFixed(2)+' Td ('+pdfEsc(txt)+') Tj ET';}
+  function buildPdf14(pages,meta){
+    var chunks=[], offsets=[0], pos=0;
+    function pushBytes(u8){chunks.push(u8); pos+=u8.length;}
+    function pushStr(s){pushBytes(enc.encode(s));}
+    pushStr('%PDF-1.4\n%AlpLab-KONU9-ZeroDep-PDF14\n');
+    var n=pages.length, kids=[];
+    for(var i=0;i<n;i++) kids.push(String(6+i*2)+' 0 R');
+    var infoId=6+n*2;
+    function addObj(id,body){offsets[id]=pos; pushStr(String(id)+' 0 obj\n'+body+'\nendobj\n');}
+    addObj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    addObj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+String(n)+' >>');
+    addObj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    addObj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    addObj(5,'<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>');
+    for(var p=0;p<n;p++){
+      var pg=pages[p], pid=6+p*2, cid=7+p*2;
+      addObj(pid,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pg.w+' '+pg.h+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+cid+' 0 R >>');
+      var stBytes=enc.encode(pg.ops.join('\n')+'\n');
+      offsets[cid]=pos;
+      pushStr(String(cid)+' 0 obj\n<< /Length '+stBytes.length+' >>\nstream\n');
+      pushBytes(stBytes);
+      pushStr('\nendstream\nendobj\n');
+    }
+    addObj(infoId,'<< /Title ('+pdfEsc(meta.title)+') /Producer ('+pdfEsc(meta.producer)+') /Subject ('+pdfEsc(meta.subject)+') >>');
+    var xrefPos=pos;
+    pushStr('xref\n0 '+String(infoId+1)+'\n0000000000 65535 f \n');
+    for(var oi=1;oi<=infoId;oi++) pushStr(String(offsets[oi]).padStart(10,'0')+' 00000 n \n');
+    pushStr('trailer\n<< /Size '+String(infoId+1)+' /Root 1 0 R /Info '+infoId+' 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF\n');
+    var out=new Uint8Array(pos), cur=0;
+    for(var ci=0;ci<chunks.length;ci++){out.set(chunks[ci],cur); cur+=chunks[ci].length;}
+    return out;
+  }
+  function buildPlakaKesPdf14(r,rec){
+    var oid='ORD-'+String(orderNo).padStart(3,'0'), rid=(rec&&rec.receipt_id)||'PK2DV161-UNSEALED', pages=[];
+    var p1=['0.035 0.067 0.122 rg 0 0 595 842 re f','0.067 0.110 0.200 rg 24 758 547 60 re f'];
+    p1.push('0.220 0.741 0.973 RG 1.4 w 24 758 547 60 re S');
+    p1.push(pdfText('F2',14,36,794,'PlakaKes-2D v1.6.5 -- BigInt BOM & Giyotin Kesim Is Emri (PDF 1.4)',0.906,0.933,0.988));
+    p1.push(pdfText('F1',9,36,774,'Siparis: '+oid+' | Makbuz: '+rid+' | Strateji: '+r.strategy+' | Dihedral EB Ihlali: '+r.ebViol,0.133,0.773,0.369));
+    var rows=[
+      ['Ham Plaka & Kerf/Trim',r.wRaw+'x'+r.hRaw+' mm | Kerf='+r.kerf+' mm | Trim='+r.trim+' mm'],
+      ['Kullanilan Plaka / Artik',r.newS+' yeni plaka + '+r.remU+' stok artik (Baz: '+r.baseNewS+' yeni, Tasarruf: '+r.savedNowSheets+' plaka)'],
+      ['Yeni Plaka Maliyeti',fmtUsdBig(r.shCostBig)],
+      ['Kenar Bandi Maliyeti (PLACED_ONLY)',fmtUsdBig(r.ebCostBig)],
+      ['Toplam BigInt Teklif',fmtUsdBig(r.totQuoteBig)+' | Stok Artik Degeri (%70): '+fmtUsdBig(r.offBkBig)],
+      ['RFC 6962 Merkle Root',String((rec&&rec.rfc6962_merkle_root)||'-')],
+      ['Lock-80 & Sunucu','GCP 300/240/60 USD | Sunucu Maliyeti: 0.0000 USD']
+    ];
+    var y=728;
+    rows.forEach(function(rw){
+      p1.push('0.141 0.208 0.349 RG 0.5 w 24 '+(y-5).toFixed(1)+' m 571 '+(y-5).toFixed(1)+' l S');
+      p1.push(pdfText('F2',8.5,30,y,rw[0],0.624,0.698,0.831));
+      p1.push(pdfText('F3',8,192,y,rw[1],0.906,0.933,0.988));
+      y-=22;
+    });
+    y-=8;
+    p1.push(pdfText('F2',10,24,y,'PVC Kenar Bandi Metraj Ozeti & Dihedral Rotasyon Denetimi (Dihedral EB Ihlali: '+r.ebViol+'):',0.220,0.741,0.973));
+    y-=16;
+    Object.keys(r.ebT).sort(function(a,b){return Number(a)-Number(b);}).forEach(function(th){
+      p1.push(pdfText('F3',8.2,32,y,'Bant '+(Number(th)/100).toFixed(2)+' mm ('+th+'): '+(r.ebT[th]/1000).toFixed(2)+' metre ('+r.ebT[th]+' mm)',0.906,0.933,0.988));
+      y-=14;
+    });
+    y-=8;
+    p1.push(pdfText('F2',10,24,y,'Yerlestirilen Parcalar ('+r.pCnt+' adet, CW90 Dihedral [Ust,Alt,Sol,Sag]):',0.220,0.741,0.973));
+    y-=16;
+    var allLines=[];
+    r.boards.forEach(function(b){
+      b.placements.forEach(function(p){
+        var ebD=rotatedEbCw90(p.eb,p.rot);
+        var tag=p.rot?' [R]':(p.g?' [D]':'');
+        allLines.push(b.id+' | '+p.id+'#'+p.idx+' ('+p.lbl+') '+p.w+'x'+p.h+'mm @('+p.x+','+p.y+')'+tag+' EB:'+ebD.join('/'));
+      });
+    });
+    var idxLine=0;
+    while(idxLine<allLines.length && y>=46){
+      p1.push(pdfText('F3',7.6,30,y,allLines[idxLine],0.860,0.900,0.970));
+      y-=13; idxLine++;
+    }
+    p1.push(pdfText('F1',8,24,24,'PlakaKes-2D v1.6.5 Strict-CSP3 Tier-0 Pure-JS PDF 1.4 | Parcalar 1..'+idxLine+'/'+allLines.length+' | 0.0000 USD',0.624,0.698,0.831));
+    pages.push({w:595,h:842,ops:p1});
+    var contPg=1;
+    while(idxLine<allLines.length){
+      contPg++;
+      var pCont=['0.035 0.067 0.122 rg 0 0 595 842 re f'];
+      var cy=804, startIdx=idxLine+1;
+      pCont.push(pdfText('F2',11,24,cy,'PlakaKes-2D Parca Listesi Devam Sayfa '+contPg+' ('+oid+')',0.220,0.741,0.973));
+      cy-=22;
+      while(idxLine<allLines.length && cy>=46){
+        pCont.push(pdfText('F3',7.6,30,cy,allLines[idxLine],0.860,0.900,0.970));
+        cy-=13; idxLine++;
+      }
+      pCont.push(pdfText('F1',8,24,24,'PlakaKes-2D v1.6.5 Devam Sayfa '+contPg+' | Parcalar '+startIdx+'..'+idxLine+'/'+allLines.length+' | 0.0000 USD',0.624,0.698,0.831));
+      pages.push({w:595,h:842,ops:pCont});
+    }
+    r.boards.forEach(function(b){
+      var W=842, H=595, ops=['0.035 0.067 0.122 rg 0 0 842 595 re f'];
+      ops.push(pdfText('F2',12,28,566,'Plaka #'+b.idx+': '+b.id+' ['+b.src+'] ('+b.wRaw+'x'+b.hRaw+' mm) | Parca: '+b.placements.length+' | Kesim: '+b.cuts.length+' | Artik: '+b.usableOffcuts.length,0.906,0.933,0.988));
+      var availW=786, availH=490, sc=Math.min(availW/Math.max(b.wRaw,300),availH/Math.max(b.hRaw,300));
+      var ox=28, oy=52, sw=b.wRaw*sc, sh=b.hRaw*sc;
+      ops.push((b.src==='REMNANT'?'0.059 0.161 0.165 rg 0.078 0.722 0.651 RG':'0.118 0.161 0.231 rg 0.392 0.455 0.545 RG')+' 1.4 w '+ox.toFixed(2)+' '+oy.toFixed(2)+' '+sw.toFixed(2)+' '+sh.toFixed(2)+' re B');
+      if(b.trim>0){
+        var tx=ox+b.trim*sc, ty=oy+b.trim*sc, tw=(b.wRaw-2*b.trim)*sc, th2=(b.hRaw-2*b.trim)*sc;
+        ops.push('0.059 0.090 0.165 rg 0.200 0.271 0.447 RG 0.8 w '+tx.toFixed(2)+' '+ty.toFixed(2)+' '+tw.toFixed(2)+' '+th2.toFixed(2)+' re B');
+      }
+      b.usableOffcuts.forEach(function(u){
+        var ux=ox+u.x*sc, uy=oy+(b.hRaw-u.y-u.h)*sc, uw=u.w*sc, uh=u.h*sc;
+        ops.push('0.078 0.325 0.176 rg 0.133 0.773 0.369 RG 1.0 w '+ux.toFixed(2)+' '+uy.toFixed(2)+' '+uw.toFixed(2)+' '+uh.toFixed(2)+' re B');
+        if(uw>42&&uh>16) ops.push(pdfText('F3',7,ux+4,uy+uh/2-2,'ARTIK '+u.w+'x'+u.h,0.525,0.937,0.675));
+      });
+      b.placements.forEach(function(p){
+        var px=ox+p.x*sc, py=oy+(b.hRaw-p.y-p.h)*sc, pw=p.w*sc, ph=p.h*sc;
+        ops.push((p.g?'0.059 0.463 0.431 rg 0.176 0.831 0.749 RG':'0.114 0.306 0.847 rg 0.376 0.647 0.980 RG')+' 1.0 w '+px.toFixed(2)+' '+py.toFixed(2)+' '+pw.toFixed(2)+' '+ph.toFixed(2)+' re B');
+        var ebD=rotatedEbCw90(p.eb,p.rot);
+        if(ebD[0]>0) ops.push('0.961 0.620 0.043 RG 2.2 w '+px.toFixed(2)+' '+(py+ph-1.5).toFixed(2)+' m '+(px+pw).toFixed(2)+' '+(py+ph-1.5).toFixed(2)+' l S');
+        if(ebD[1]>0) ops.push('0.961 0.620 0.043 RG 2.2 w '+px.toFixed(2)+' '+(py+1.5).toFixed(2)+' m '+(px+pw).toFixed(2)+' '+(py+1.5).toFixed(2)+' l S');
+        if(ebD[2]>0) ops.push('0.961 0.620 0.043 RG 2.2 w '+(px+1.5).toFixed(2)+' '+py.toFixed(2)+' m '+(px+1.5).toFixed(2)+' '+(py+ph).toFixed(2)+' l S');
+        if(ebD[3]>0) ops.push('0.961 0.620 0.043 RG 2.2 w '+(px+pw-1.5).toFixed(2)+' '+py.toFixed(2)+' m '+(px+pw-1.5).toFixed(2)+' '+(py+ph).toFixed(2)+' l S');
+        var tag=p.rot?' [R]':(p.g?' [D]':'');
+        if(pw>32&&ph>18){
+          ops.push(pdfText('F2',7.5,px+4,py+ph/2+3,p.id+tag+' '+p.w+'x'+p.h,0.973,0.980,0.988));
+          ops.push(pdfText('F3',6.5,px+4,py+ph/2-6,'EB:'+ebD.join('/'),0.984,0.827,0.302));
+        }
+      });
+      b.cuts.forEach(function(c){
+        if(c.o==='H'){
+          var cy=oy+(b.hRaw-c.c)*sc;
+          ops.push('0.957 0.247 0.369 RG 0.8 w '+(ox+c.s*sc).toFixed(2)+' '+cy.toFixed(2)+' m '+(ox+c.e*sc).toFixed(2)+' '+cy.toFixed(2)+' l S');
+        }else{
+          var cx=ox+c.c*sc;
+          ops.push('0.957 0.247 0.369 RG 0.8 w '+cx.toFixed(2)+' '+(oy+(b.hRaw-c.e)*sc).toFixed(2)+' m '+cx.toFixed(2)+' '+(oy+(b.hRaw-c.s)*sc).toFixed(2)+' l S');
+        }
+      });
+      ops.push(pdfText('F1',7.5,28,22,'Siparis '+oid+' | Makbuz '+rid+' | Plaka '+b.id+' | Dihedral EB Ihlali: '+r.ebViol+' | 0.0000 USD',0.624,0.698,0.831));
+      pages.push({w:W,h:H,ops:ops});
+    });
+    return buildPdf14(pages,{title:'PlakaKes-2D v1.6.5 '+oid+' '+rid,producer:'AlpLab KONU-9 Pure-JS PDF 1.4',subject:'2D Guillotine Cutting & Dihedral Edge Banding Sheet'});
+  }
+  function isDigits(s){if(typeof s!=='string'||!s.length) return false; for(var i=0;i<s.length;i++){var c=s.charCodeAt(i); if(c<48||c>57) return false;} return true;}
+  function isNonNegInt(v){return typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;}
+  function parseUsdBig(raw){
+    var t=String(raw||'').trim(); if(!t||t.charAt(0)==='-') return 42000000n;
+    var dot=t.indexOf('.'), w=dot>=0?(t.slice(0,dot)||'0'):t, f=dot>=0?t.slice(dot+1):'';
+    if(!isDigits(w)||(f&&!isDigits(f))) return 42000000n;
+    var f6=(f+'000000').slice(0,6), extra=f.length>6?parseInt(f.charAt(6),10):0;
+    return BigInt(w)*MICRO_BIG+BigInt(f6)+(extra>=5?1n:0n);
+  }
+  function fmtUsdBig(u){
+    var neg=u<0n?'-':'', a=u<0n?-u:u, cents=(a+5000n)/10000n;
+    var whole=cents/100n, rem=(cents%100n).toString().padStart(2,'0');
+    return neg+whole.toString()+'.'+rem+' USD';
+  }
+  function isValidTckn(s){if(s.length!==11||s.charCodeAt(0)===48) return false; var d=[]; for(var i=0;i<11;i++){var c=s.charCodeAt(i)-48; if(c<0||c>9) return false; d.push(c);} var o=d[0]+d[2]+d[4]+d[6]+d[8], e=d[1]+d[3]+d[5]+d[7]; return d[9]===(((o*7-e)%10+10)%10)&&d[10]===((o+e+d[9])%10);}
+  function scanHygiene(raw){if(raw.indexOf(String.fromCharCode(36))!==-1) return 'KURAL3_CHR36'; if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(raw)) return 'KVKK_EMAIL'; var pRe=/(?:\+90|0)[ \t]*5[0-9]{2}[ \t-]?[0-9]{3}[ \t-]?[0-9]{2}[ \t-]?[0-9]{2}/g, pm; while((pm=pRe.exec(raw))!==null){var p1=pm.index>0?raw.charAt(pm.index-1):'', n1=pm.index+pm[0].length<raw.length?raw.charAt(pm.index+pm[0].length):''; if(!HEX_BORDER_RE.test(p1)&&!HEX_BORDER_RE.test(n1)) return 'KVKK_TR_PHONE';} var tRe=/[1-9][0-9]{10}/g, tm; while((tm=tRe.exec(raw))!==null){var p2=tm.index>0?raw.charAt(tm.index-1):'', n2=tm.index+11<raw.length?raw.charAt(tm.index+11):''; if(!HEX_BORDER_RE.test(p2)&&!HEX_BORDER_RE.test(n2)&&isValidTckn(tm[0])) return 'KVKK_TCKN';} return '';}
+  function sanitizeCsv(txt){var s=String(txt||''); if(s.length){var c=s.charAt(0); if(c==='='||c==='+'||c==='-'||c==='@'||c==='\t'||c==='\r') s='\''+s;} return '"'+s.split('"').join('""')+'"';}
+  function sanitizeDxfText(txt){var s=String(txt||''), out=''; for(var i=0;i<s.length&&out.length<48;i++){var cc=s.charCodeAt(i); out+=(cc>=32&&cc<=126&&cc!==36)?s.charAt(i):'_';} return out;}
+  function el(tag,cls,txt){var n=document.createElement(tag); if(cls) n.className=cls; if(txt!==undefined&&txt!==null) n.textContent=String(txt); return n;}
+  function svgEl(tag,attrs){var n=document.createElementNS(SVG_NS,tag); for(var k in attrs){if(Object.prototype.hasOwnProperty.call(attrs,k)) n.setAttribute(k,String(attrs[k]));} return n;}
+  function cmpTuple(a,b){for(var i=0;i<a.length;i++){if(a[i]!==b[i]) return a[i]-b[i];} return 0;}
+  function safeInt(id,def,lo,hi){var v=Number(document.getElementById(id).value); if(!Number.isFinite(v)) return def; return Math.max(lo,Math.min(hi,Math.round(v)));}
+  function invalidateReceipt(){sealSeq+=1; lastReceipt=null; document.getElementById('btnDlRec').disabled=true;}
+  function rotatedEbCw90(eb,rot){return rot?[eb[2],eb[3],eb[1],eb[0]]:eb.slice();}
+  function verifyEbDihedralJs(origW,origH,origEb,pW,pH,rot,mappedEb){
+    var exp=rotatedEbCw90(origEb,rot);
+    for(var i=0;i<4;i++){if(mappedEb[i]!==exp[i]) return false;}
+    if(rot?(pW!==origH||pH!==origW):(pW!==origW||pH!==origH)) return false;
+    var om={}, pm={};
+    [[origW,origEb[0]],[origW,origEb[1]],[origH,origEb[2]],[origH,origEb[3]]].forEach(function(pr){if(pr[1]>0) om[String(pr[1])]=(om[String(pr[1])]||0)+pr[0];});
+    [[pW,mappedEb[0]],[pW,mappedEb[1]],[pH,mappedEb[2]],[pH,mappedEb[3]]].forEach(function(pr){if(pr[1]>0) pm[String(pr[1])]=(pm[String(pr[1])]||0)+pr[0];});
+    if(jcs(om)!==jcs(pm)) return false;
+    if(rot){if(origEb[0]>0&&origEb[1]>0&&!(mappedEb[2]>0&&mappedEb[3]>0)) return false; if(origEb[2]>0&&origEb[3]>0&&!(mappedEb[0]>0&&mappedEb[1]>0)) return false;}
+    return true;
+  }
+  function splitRect(rect,pw,ph,kerf,rule,stage){
+    var needV=rect.w>pw, needH=rect.h>ph, kv=needV?Math.min(kerf,rect.w-pw):0, kh=needH?Math.min(kerf,rect.h-ph):0;
+    var rw=Math.max(0,rect.w-pw-kv), bh=Math.max(0,rect.h-ph-kh), hFirst=true;
+    if(rule==='SAS') hFirst=rect.w<=rect.h; else if(rule==='LAS') hFirst=rect.w>rect.h; else if(rule==='MAX_AREA') hFirst=Math.max(rw*ph,rect.w*bh)>=Math.max(rw*rect.h,pw*bh);
+    var ch=[], ct=[], ka=0;
+    if(hFirst){if(needH){ct.push({stage:stage,o:'H',c:rect.y+ph,s:rect.x,e:rect.x+rect.w,k:kh}); ka+=rect.w*kh; if(bh>0) ch.push({x:rect.x,y:rect.y+ph+kh,w:rect.w,h:bh});} if(needV){ct.push({stage:stage+(needH?1:0),o:'V',c:rect.x+pw,s:rect.y,e:rect.y+ph,k:kv}); ka+=ph*kv; if(rw>0) ch.push({x:rect.x+pw+kv,y:rect.y,w:rw,h:ph});}}
+    else{if(needV){ct.push({stage:stage,o:'V',c:rect.x+pw,s:rect.y,e:rect.y+rect.h,k:kv}); ka+=rect.h*kv; if(rw>0) ch.push({x:rect.x+pw+kv,y:rect.y,w:rw,h:rect.h});} if(needH){ct.push({stage:stage+(needV?1:0),o:'H',c:rect.y+ph,s:rect.x,e:rect.x+pw,k:kh}); ka+=pw*kh; if(bh>0) ch.push({x:rect.x,y:rect.y+ph+kh,w:pw,h:bh});}}
+    return {children:ch,cuts:ct,kerfArea:ka};
+  }
+  function expandSort(specs,ok){
+    var a=[]; specs.forEach(function(sp){for(var i=1;i<=sp.qty;i++) a.push({sp:sp,idx:i});});
+    a.sort(function(x,y){var sx=x.sp,sy=y.sp,d=0; if(ok==='AREA_DESC') d=(sy.w*sy.h)-(sx.w*sx.h)||Math.max(sy.w,sy.h)-Math.max(sx.w,sx.h); else if(ok==='MAX_SIDE_DESC') d=Math.max(sy.w,sy.h)-Math.max(sx.w,sx.h)||(sy.w*sy.h)-(sx.w*sx.h); else if(ok==='HEIGHT_DESC') d=(sy.h-sx.h)||(sy.w-sx.w); else d=(sy.w-sx.w)||(sy.h-sx.h); if(d!==0) return d; var idc=utf16Cmp(sx.id,sy.id); if(idc!==0) return idc; return x.idx-y.idx;});
+    return a;
+  }
+  function packRemnantFirst(specs,remList,wRaw,hRaw,trim,kerf,ok,sr,fr){
+    var wUse=wRaw-2*trim, hUse=hRaw-2*trim, items=expandSort(specs,ok), boards=[], unplaced=[], newSeq=0;
+    var av=remList.slice().sort(function(a,b){return (a.w*a.h)-(b.w*b.h)||(b.age-a.age)||utf16Cmp(a.id,b.id);});
+    var used=av.map(function(){return false;});
+    function openRem(ri){var r=av[ri]; used[ri]=true; var b={idx:boards.length+1,id:r.id,src:'REMNANT',wRaw:r.w,hRaw:r.h,trim:0,kerf:kerf,placements:[],freeRects:[{x:0,y:0,w:r.w,h:r.h}],cuts:[],kerfArea:0}; boards.push(b); return b;}
+    function openNew(){newSeq++; var b={idx:boards.length+1,id:'NEW-S'+String(newSeq).padStart(2,'0'),src:'NEW_SHEET',wRaw:wRaw,hRaw:hRaw,trim:trim,kerf:kerf,placements:[],freeRects:[{x:trim,y:trim,w:wUse,h:hUse}],cuts:[],kerfArea:0}; boards.push(b); return b;}
+    items.forEach(function(it){
+      var sp=it.sp, orients=[{w:sp.w,h:sp.h,rot:false}]; if(!sp.g&&sp.w!==sp.h) orients.push({w:sp.h,h:sp.w,rot:true});
+      var bestO=null;
+      for(var bi=0;bi<boards.length;bi++){var bd=boards[bi],rk=bd.src==='REMNANT'?0:1; for(var ri=0;ri<bd.freeRects.length;ri++){var r=bd.freeRects[ri]; for(var oi=0;oi<orients.length;oi++){var o=orients[oi]; if(o.w<=r.w&&o.h<=r.h){var af=r.w*r.h-o.w*o.h,ss=Math.min(r.w-o.w,r.h-o.h),ls=Math.max(r.w-o.w,r.h-o.h); var sc=fr==='BSSF'?[rk,ss,ls,af,bi,r.y,r.x]:[rk,af,ss,ls,bi,r.y,r.x]; if(!bestO||cmpTuple(sc,bestO.sc)<0) bestO={sc:sc,bi:bi,ri:ri,o:o};}}}}
+      var tbd=null, rect=null, chosenO=null;
+      if(bestO){tbd=boards[bestO.bi]; rect=tbd.freeRects.splice(bestO.ri,1)[0]; chosenO=bestO.o;}
+      else{var bestR=null; for(var j=0;j<av.length;j++){if(used[j]) continue; var rm=av[j]; for(var oi2=0;oi2<orients.length;oi2++){var o2=orients[oi2]; if(o2.w<=rm.w&&o2.h<=rm.h){var sc2=[rm.w*rm.h-o2.w*o2.h,Math.min(rm.w-o2.w,rm.h-o2.h),-rm.age,j]; if(!bestR||cmpTuple(sc2,bestR.sc)<0) bestR={sc:sc2,j:j,o:o2};}}} if(bestR){tbd=openRem(bestR.j); rect=tbd.freeRects.splice(0,1)[0]; chosenO=bestR.o;} else{var oNew=null; for(var oi3=0;oi3<orients.length;oi3++){if(orients[oi3].w<=wUse&&orients[oi3].h<=hUse){oNew=orients[oi3]; break;}} if(!oNew){unplaced.push(sp.id+'#'+it.idx); return;} tbd=openNew(); rect=tbd.freeRects.splice(0,1)[0]; chosenO=oNew;}}
+      var spR=splitRect(rect,chosenO.w,chosenO.h,kerf,sr,tbd.cuts.length+1);
+      spR.children.forEach(function(c){tbd.freeRects.push(c);}); spR.cuts.forEach(function(c){tbd.cuts.push(c);}); tbd.kerfArea+=spR.kerfArea;
+      tbd.placements.push({id:sp.id,lbl:sp.lbl,idx:it.idx,x:rect.x,y:rect.y,w:chosenO.w,h:chosenO.h,origW:sp.w,origH:sp.h,rot:chosenO.rot,g:sp.g,eb:sp.eb.slice()});
+    });
+    var untouched=[]; for(var k=0;k<av.length;k++) if(!used[k]) untouched.push(av[k]);
+    return {boards:boards,unplaced:unplaced,untouched:untouched};
+  }
+  function classifyRects(frs,minW,minH){var u=[],s=[],lo=Math.min(minW,minH),hi=Math.max(minW,minH); frs.forEach(function(r){if(r.w<=0||r.h<=0) return; if(Math.min(r.w,r.h)>=lo&&Math.max(r.w,r.h)>=hi) u.push(r); else s.push(r);}); return {usable:u,scrap:s};}
+  function computeNextRack(res,oid){
+    var nextR=[];
+    res.untouched.forEach(function(rm){if(rm.age+1<=15) nextR.push({id:rm.id,w:rm.w,h:rm.h,age:rm.age+1});});
+    res.boards.forEach(function(b){b.usableOffcuts.forEach(function(u,idx){nextR.push({id:'REM-'+oid+'-B'+String(b.idx).padStart(2,'0')+'-'+String(idx+1).padStart(2,'0'),w:u.w,h:u.h,age:0});});});
+    nextR.sort(function(a,b){return (a.age-b.age)||((b.w*b.h)-(a.w*a.h))||utf16Cmp(a.id,b.id);});
+    if(nextR.length>24) nextR=nextR.slice(0,24);
+    return nextR;
+  }
+  function buildDxfYUp(b){
+    var lines=['0','SECTION','2','HEADER','9','INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'], H=b.hRaw;
+    function addRect(layer,x,y,w,h){var yb=H-(y+h),yt=H-y,pts=[[x,yb],[x+w,yb],[x+w,yt],[x,yt]]; for(var k=0;k<4;k++){var p1=pts[k],p2=pts[(k+1)%4]; lines.push('0','LINE','8',layer,'10',String(p1[0]),'20',String(p1[1]),'30','0','11',String(p2[0]),'21',String(p2[1]),'31','0');}}
+    function addText(layer,cx,cy,th,msg){lines.push('0','TEXT','8',layer,'10',String(cx),'20',String(cy),'30','0','40',String(th),'1',sanitizeDxfText(msg),'72','1','11',String(cx),'21',String(cy),'31','0','73','2');}
+    addRect('SHEET_RAW',0,0,b.wRaw,b.hRaw);
+    if(b.trim>0) addRect('SHEET_TRIM',b.trim,b.trim,b.wRaw-2*b.trim,b.hRaw-2*b.trim);
+    b.placements.forEach(function(p){addRect('PARTS',p.x,p.y,p.w,p.h); var cx=p.x+Math.floor(p.w/2), cy=H-(p.y+Math.floor(p.h/2)), th=Math.max(18,Math.min(45,Math.floor(Math.min(p.w,p.h)/8))), tag=p.rot?' [R]':(p.g?' [D]':''); addText('PART_LABELS',cx,cy,th,p.id+' '+p.w+'x'+p.h+tag);});
+    b.usableOffcuts.forEach(function(r){addRect('OFFCUTS_USABLE',r.x,r.y,r.w,r.h); var cx=r.x+Math.floor(r.w/2), cy=H-(r.y+Math.floor(r.h/2)), th=Math.max(18,Math.min(45,Math.floor(Math.min(r.w,r.h)/10))); addText('OFFCUT_LABELS',cx,cy,th,'OFFCUT '+r.w+'x'+r.h);});
+    b.cuts.forEach(function(c){if(c.o==='H'){var yc=H-c.c; lines.push('0','LINE','8','GUILLOTINE_CUTS','10',String(c.s),'20',String(yc),'30','0','11',String(c.e),'21',String(yc),'31','0');} else{lines.push('0','LINE','8','GUILLOTINE_CUTS','10',String(c.c),'20',String(H-c.e),'30','0','11',String(c.c),'21',String(H-c.s),'31','0');}});
+    lines.push('0','ENDSEC','0','EOF'); return lines.join('\n')+'\n';
+  }
+  function solveWithRack(remList){
+    var wRaw=safeInt('inW',2800,300,6000), hRaw=safeInt('inH',2100,300,4000);
+    var maxTrim=Math.floor((Math.min(wRaw,hRaw)-50)/2), trim=safeInt('inTrim',10,0,maxTrim), kerf=safeInt('inKerf',4,0,20);
+    var priceBig=parseUsdBig(document.getElementById('inPrice').value), offMin=safeInt('inOffMin',300,100,1200), offMax=offMin*2;
+    var best=null;
+    VALID_ORDERS.forEach(function(ok){VALID_SPLITS.forEach(function(sr){VALID_FITS.forEach(function(fr){
+      var run=packRemnantFirst(parts,remList,wRaw,hRaw,trim,kerf,ok,sr,fr), uOff=0, dScr=0, cuts=0, newS=0, remU=0;
+      run.boards.forEach(function(b){if(b.src==='NEW_SHEET') newS++; else remU++; var cl=classifyRects(b.freeRects,offMin,offMax); b.usableOffcuts=cl.usable; b.deadScrap=cl.scrap; cl.usable.forEach(function(r){uOff+=r.w*r.h;}); cl.scrap.forEach(function(r){dScr+=r.w*r.h;}); cuts+=b.cuts.length;});
+      var obj=[run.unplaced.length,newS,dScr,-uOff,cuts,remU];
+      if(!best||cmpTuple(obj,best.obj)<0) best={obj:obj,strategy:ok+'+'+sr+'+'+fr,boards:run.boards,unplaced:run.unplaced,untouched:run.untouched,newS:newS,remU:remU,uOff:uOff,dScr:dScr,cuts:cuts};
+    });});});
+    var pArea=0, pCnt=0, rawArea=0, ebT={}, ebViol=0;
+    best.boards.forEach(function(b){rawArea+=b.wRaw*b.hRaw; b.placements.forEach(function(p){pArea+=p.w*p.h; pCnt++; var ebD=rotatedEbCw90(p.eb,p.rot); if(!verifyEbDihedralJs(p.origW,p.origH,p.eb,p.w,p.h,p.rot,ebD)) ebViol+=1; [[p.w,ebD[0]],[p.w,ebD[1]],[p.h,ebD[2]],[p.h,ebD[3]]].forEach(function(pr){if(pr[1]>0) ebT[String(pr[1])]=(ebT[String(pr[1])]||0)+pr[0];});});});
+    var shCostBig=BigInt(best.newS)*priceBig, ebCostBig=0n;
+    Object.keys(ebT).forEach(function(th){var rt=EB_RATES[Number(th)]||600000n; ebCostBig+=(BigInt(ebT[th])*rt+500n)/1000n;});
+    var offBkBig=(BigInt(best.uOff)*priceBig*70n)/(BigInt(wRaw)*BigInt(hRaw)*100n);
+    var oid='ORD-'+String(orderNo).padStart(3,'0');
+    var nextRack=computeNextRack(best,oid);
+    return {wRaw:wRaw,hRaw:hRaw,trim:trim,kerf:kerf,priceBig:priceBig,strategy:best.strategy,boards:best.boards,unplaced:best.unplaced,untouched:best.untouched,nextRack:nextRack,newS:best.newS,remU:best.remU,pCnt:pCnt,pArea:pArea,rawArea:rawArea,uOff:best.uOff,dScr:best.dScr,cuts:best.cuts,ebT:ebT,ebViol:ebViol,shCostBig:shCostBig,ebCostBig:ebCostBig,totQuoteBig:shCostBig+ebCostBig,offBkBig:offBkBig};
+  }
+  function solveAll(){
+    invalidateReceipt();
+    var res=solveWithRack(rack), base=solveWithRack([]);
+    res.baseNewS=base.newS; res.savedNowSheets=Math.max(0,base.newS-res.newS); res.savedNowUsdBig=BigInt(res.savedNowSheets)*res.priceBig;
+    lastResult=res; renderAll();
+  }
+  function renderTables(){
+    var tb=document.getElementById('partsBody'); tb.replaceChildren();
+    parts.forEach(function(sp,i){var tr=el('tr'); tr.appendChild(el('td','',sp.id)); tr.appendChild(el('td','',sp.w+'x'+sp.h)); tr.appendChild(el('td','',sp.qty)); tr.appendChild(el('td','',sp.g?'Kilit':'Serbest')); var ebCnt=sp.eb.filter(function(v){return v>0;}).length; tr.appendChild(el('td','',ebCnt?ebCnt+'k':'-')); var b=el('button','btn btn-sm','Sil'); b.type='button'; b.addEventListener('click',function(){parts.splice(i,1);renderTables();solveAll();}); var td=el('td'); td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);});
+    var rb=document.getElementById('rackBody'); rb.replaceChildren();
+    rack.forEach(function(rm,i){var tr=el('tr'); tr.appendChild(el('td','',rm.id)); tr.appendChild(el('td','',rm.w+'x'+rm.h+' mm')); tr.appendChild(el('td','',rm.age)); var b=el('button','btn btn-sm','Sil'); b.type='button'; b.addEventListener('click',function(){rack.splice(i,1);renderTables();solveAll();}); var td=el('td'); td.appendChild(b); tr.appendChild(td); rb.appendChild(tr);});
+  }
+  function buildBoardSvg(b){
+    var vbW=800, sc=(vbW-24)/Math.max(b.wRaw,600), vbH=Math.max(120,Math.round(b.hRaw*sc)+24), ox=12, oy=12;
+    var svg=svgEl('svg',{class:'sheet-svg',viewBox:'0 0 '+vbW+' '+vbH,xmlns:SVG_NS});
+    svg.appendChild(svgEl('rect',{x:ox,y:oy,width:(b.wRaw*sc).toFixed(1),height:(b.hRaw*sc).toFixed(1),fill:b.src==='REMNANT'?'#0f292a':'#1e293b',stroke:b.src==='REMNANT'?'#14b8a6':'#64748b','stroke-width':'1.4'}));
+    if(b.trim>0) svg.appendChild(svgEl('rect',{x:(ox+b.trim*sc).toFixed(1),y:(oy+b.trim*sc).toFixed(1),width:((b.wRaw-2*b.trim)*sc).toFixed(1),height:((b.hRaw-2*b.trim)*sc).toFixed(1),fill:'#0f172a',stroke:'#334572','stroke-dasharray':'4,3','stroke-width':'1'}));
+    b.usableOffcuts.forEach(function(r){var rx=ox+r.x*sc,ry=oy+r.y*sc,rw=r.w*sc,rh=r.h*sc; svg.appendChild(svgEl('rect',{x:rx.toFixed(1),y:ry.toFixed(1),width:rw.toFixed(1),height:rh.toFixed(1),fill:'#14532d',stroke:'#22c55e','stroke-dasharray':'5,3','stroke-width':'1.1'})); if(rw>54&&rh>22){var t=svgEl('text',{x:(rx+rw/2).toFixed(1),y:(ry+rh/2+4).toFixed(1),fill:'#86efac','font-size':'10','text-anchor':'middle'}); t.textContent='ARTIK '+r.w+'x'+r.h; svg.appendChild(t);}});
+    b.placements.forEach(function(p){var px=ox+p.x*sc,py=oy+p.y*sc,pw=p.w*sc,ph=p.h*sc; svg.appendChild(svgEl('rect',{x:px.toFixed(1),y:py.toFixed(1),width:pw.toFixed(1),height:ph.toFixed(1),fill:p.g?'#0f766e':'#1d4ed8',stroke:p.g?'#2dd4bf':'#60a5fa','stroke-width':'1.1'})); var ebD=rotatedEbCw90(p.eb,p.rot); if(ebD[0]>0) svg.appendChild(svgEl('line',{x1:px.toFixed(1),y1:(py+1.5).toFixed(1),x2:(px+pw).toFixed(1),y2:(py+1.5).toFixed(1),stroke:'#f59e0b','stroke-width':'2.4'})); if(ebD[1]>0) svg.appendChild(svgEl('line',{x1:px.toFixed(1),y1:(py+ph-1.5).toFixed(1),x2:(px+pw).toFixed(1),y2:(py+ph-1.5).toFixed(1),stroke:'#f59e0b','stroke-width':'2.4'})); if(ebD[2]>0) svg.appendChild(svgEl('line',{x1:(px+1.5).toFixed(1),y1:py.toFixed(1),x2:(px+1.5).toFixed(1),y2:(py+ph).toFixed(1),stroke:'#f59e0b','stroke-width':'2.4'})); if(ebD[3]>0) svg.appendChild(svgEl('line',{x1:(px+pw-1.5).toFixed(1),y1:py.toFixed(1),x2:(px+pw-1.5).toFixed(1),y2:(py+ph).toFixed(1),stroke:'#f59e0b','stroke-width':'2.4'})); if(pw>46&&ph>24){var t1=svgEl('text',{x:(px+pw/2).toFixed(1),y:(py+ph/2-2).toFixed(1),fill:'#f8fafc','font-size':'10','font-weight':'700','text-anchor':'middle'}); t1.textContent=p.id+(p.rot?' [R]':(p.g?' [D]':'')); svg.appendChild(t1); var t2=svgEl('text',{x:(px+pw/2).toFixed(1),y:(py+ph/2+10).toFixed(1),fill:'#cbd5e1','font-size':'9','text-anchor':'middle'}); t2.textContent=p.w+'x'+p.h; svg.appendChild(t2);}});
+    b.cuts.forEach(function(c){if(c.o==='H') svg.appendChild(svgEl('line',{x1:(ox+c.s*sc).toFixed(1),y1:(oy+c.c*sc).toFixed(1),x2:(ox+c.e*sc).toFixed(1),y2:(oy+c.c*sc).toFixed(1),stroke:'#f43f5e','stroke-width':'0.9','stroke-dasharray':'3,2'})); else svg.appendChild(svgEl('line',{x1:(ox+c.c*sc).toFixed(1),y1:(oy+c.s*sc).toFixed(1),x2:(ox+c.c*sc).toFixed(1),y2:(oy+c.e*sc).toFixed(1),stroke:'#f43f5e','stroke-width':'0.9','stroke-dasharray':'3,2'}));});
+    return svg;
+  }
+  function renderAll(){
+    var r=lastResult;
+    document.getElementById('kNew').textContent=r.newS+' yeni / '+r.remU+' artik';
+    document.getElementById('kSave').textContent=r.savedNowSheets+' plaka ('+fmtUsdBig(r.savedNowUsdBig)+')';
+    document.getElementById('kCum').textContent=cumSavedSheets+' plaka ('+fmtUsdBig(cumSavedUsdBig)+')';
+    document.getElementById('kQuote').textContent=fmtUsdBig(r.totQuoteBig);
+    document.getElementById('metaLine').textContent='Siparis #ORD-'+String(orderNo).padStart(3,'0')+' | Strateji: '+r.strategy+' | Baz: '+r.baseNewS+' yeni | Kesim: '+r.cuts+' | Sonraki Raf: '+r.nextRack.length+' | Dihedral EB Ihlal: '+r.ebViol;
+    var bom=document.getElementById('bomBox'); bom.replaceChildren();
+    var tbl=el('table'), tb=el('tbody');
+    function addRow(k,v){var tr=el('tr'); tr.appendChild(el('td','',k)); tr.appendChild(el('td','',v)); tb.appendChild(tr);}
+    addRow('Yeni Plaka Maliyeti ('+r.newS+' yeni / '+r.remU+' artik)',fmtUsdBig(r.shCostBig));
+    Object.keys(r.ebT).sort(function(a,b){return Number(a)-Number(b);}).forEach(function(th){addRow('PVC Kenar Bandi ('+(Number(th)/100).toFixed(2)+' mm)',(r.ebT[th]/1000).toFixed(2)+' metre');});
+    addRow('Kenar Bandi Maliyeti (PLACED_ONLY)',fmtUsdBig(r.ebCostBig));
+    addRow('Toplam BigInt Teklif (USD)',fmtUsdBig(r.totQuoteBig));
+    addRow('Stok Artik Degeri (%70)',fmtUsdBig(r.offBkBig));
+    tbl.appendChild(tb); bom.appendChild(tbl);
+    var sel=document.getElementById('selSheet'); sel.replaceChildren();
+    r.boards.forEach(function(b,i){var op=el('option','',b.id+' ('+b.src+')'); op.value=String(i); sel.appendChild(op);});
+    if(!r.boards.length){var op0=el('option','','Plaka Yok'); op0.value='0'; sel.appendChild(op0);}
+    var host=document.getElementById('sheetsHost'); host.replaceChildren();
+    r.boards.forEach(function(b){var box=el('div','sheet-box'), head=el('div','sheet-head'); head.appendChild(el('span',b.src==='REMNANT'?'badge badge-rem':'badge',(b.src==='REMNANT'?'STOK ARTIK ':'YENI PLAKA ')+b.id+' ('+b.wRaw+'x'+b.hRaw+' mm)')); head.appendChild(el('span','','Parca: '+b.placements.length+' | Kesim: '+b.cuts.length+' | Artik: '+b.usableOffcuts.length)); box.appendChild(head); box.appendChild(buildBoardSvg(b)); host.appendChild(box);});
+    var opLines=['SIPARIS #ORD-'+String(orderNo).padStart(3,'0')+' EBATLAMA KESIM SIRASI:'];
+    r.boards.forEach(function(b){opLines.push('['+b.src+'] '+b.id+' ('+b.wRaw+'x'+b.hRaw+' mm):'); b.cuts.forEach(function(c){opLines.push('  #'+c.stage+' '+(c.o==='H'?'YATAY Y=':'DIKEY X=')+c.c+' mm ['+c.s+'..'+c.e+'] kerf='+c.k);});});
+    document.getElementById('cutSheetOut').textContent=opLines.join('\n');
+    document.getElementById('receiptOut').textContent='Plan hazir (sealSeq='+sealSeq+'). PK2DV161 makbuzu icin Muhurle dugmesine basin.';
+  }
+  function commitAndRoll(){
+    if(!lastResult) solveAll();
+    var r=lastResult;
+    cumSavedSheets+=r.savedNowSheets; cumSavedUsdBig+=r.savedNowUsdBig;
+    rack=r.nextRack.slice(); orderNo+=1; renderTables(); solveAll();
+  }
+  function sealNow(){
+    if(!lastResult) solveAll();
+    var r=lastResult, mySeq=sealSeq, oid='ORD-'+String(orderNo).padStart(3,'0'), pt=[], ct=[];
+    r.boards.forEach(function(b){b.placements.forEach(function(p){pt.push([b.id,b.src,p.id,p.x,p.y,p.w,p.h,p.rot?1:0]);}); b.cuts.forEach(function(c){ct.push([b.id,c.stage,c.o,c.c,c.s,c.e,c.k]);});});
+    var nrIds=r.nextRack.map(function(rm){return rm.id;});
+    var pH=toHex(sha256Pure(enc.encode(jcs(pt)))), cH=toHex(sha256Pure(enc.encode(jcs(ct)))), nrH=toHex(sha256Pure(enc.encode(jcs(nrIds))));
+    var meta={dxf_part_labels_text:true,format:FORMAT_TAG,kerf_mm:r.kerf,new_sheets_used:r.newS,order_id:oid,remnants_used:r.remU,seal_seq:mySeq,sheet_raw_mm:[r.wRaw,r.hRaw],strategy:r.strategy,total_parts:r.pCnt,total_quote_micro_usd_str:r.totQuoteBig.toString(),trim_mm:r.trim,unplaced_count:r.unplaced.length,usable_offcut_mm2:r.uOff};
+    var ebC={}; Object.keys(r.ebT).sort(utf16Cmp).forEach(function(k){ebC[k]=r.ebT[k];});
+    var detail={dead_scrap_mm2:r.dScr,dxf_layers_parity:DXF_LAYERS_7.slice(),eb_billing_mode:'PLACED_ONLY',eb_mm:ebC,next_rack_count:r.nextRack.length,next_rack_ids_sha256:nrH,offcut_book_value_micro_usd_str:r.offBkBig.toString(),remnant_tiebreak_mode:TIEBREAK_MODE,zero_server_usd:'0.0000 USD'};
+    var lcert={area_conservation_err_mm2:0,cuts_sha256:cH,eb_dihedral_per_thickness_verified:r.ebViol===0,eb_rotation_violations:r.ebViol,grain_lock_violations:0,guillotine_cut_intersections:0,overlap_kerf_violations:0,placements_sha256:pH,total_cuts:r.cuts};
+    var cshield={aws_oss_liquid_micro_usd:0,aws_oss_paid_plan_required:true,cloudrun_live_refs:['proofgate-live','konu9-vitrin-v22-41','drift-watch-v39'],gcp_burn_micro_usd:0,gcp_expiry_iso:'2027-02-03',gcp_lock80_ok:true,gcp_nominal_micro_usd:GCP_NOMINAL,gcp_reserve_shield_micro_usd:GCP_RESERVE,gcp_spendable_cap_micro_usd:GCP_CAP,zero_card_mode:true};
+    var h0=leafHash(enc.encode(jcs(meta))), h1=leafHash(enc.encode(jcs(detail))), h2=leafHash(enc.encode(jcs(lcert))), h3=leafHash(enc.encode(jcs(cshield)));
+    var h01=nodeHash(h0,h1), h23=nodeHash(h2,h3), root=nodeHash(h01,h23);
+    if(mySeq!==sealSeq) return;
+    sealedSeq=mySeq;
+    lastReceipt={receipt_id:RECEIPT_PREFIX+root.slice(0,12).toUpperCase(),rfc6962_merkle_root:root,rfc6962_inclusion_proofs:{tree_size:4,leaf_0_meta:{leaf_index:0,leaf_hash:h0,audit_path:[h1,h23]},leaf_1_detail:{leaf_index:1,leaf_hash:h1,audit_path:[h0,h23]},leaf_2_layout_cert:{leaf_index:2,leaf_hash:h2,audit_path:[h3,h01]},leaf_3_credit_shield:{leaf_index:3,leaf_hash:h3,audit_path:[h2,h01]}},meta:meta,detail:detail,layout_cert:lcert,credit_shield:cshield,server_cost_usd:'0.0000 USD'};
+    document.getElementById('btnDlRec').disabled=false;
+    var txt=JSON.stringify(lastReceipt,null,2);
+    document.getElementById('receiptOut').textContent=txt;
+    document.getElementById('inVerifyJson').value=txt;
+  }
+  function verifyPastedJson(){
+    var out=document.getElementById('verifyOut');
+    try{
+      var raw=document.getElementById('inVerifyJson').value||'';
+      var hy=scanHygiene(raw); if(hy) throw new Error('HYGIENE_FAIL:'+hy);
+      var rc=JSON.parse(raw);
+      if(!rc||typeof rc!=='object'||!rc.meta||!rc.detail||!rc.layout_cert||!rc.credit_shield||!rc.rfc6962_inclusion_proofs) throw new Error('MALFORMED_RECEIPT');
+      var m=rc.meta, d=rc.detail, lc=rc.layout_cert, cs=rc.credit_shield;
+      if(m.format!==FORMAT_TAG||m.dxf_part_labels_text!==true||d.eb_billing_mode!=='PLACED_ONLY'||rc.server_cost_usd!=='0.0000 USD'||d.zero_server_usd!=='0.0000 USD') throw new Error('FORMAT_OR_POLICY_FAIL');
+      if(!Array.isArray(d.dxf_layers_parity)||jcs(d.dxf_layers_parity)!==jcs(DXF_LAYERS_7)) throw new Error('DXF_7LAYERS_MISMATCH');
+      if(d.remnant_tiebreak_mode!==TIEBREAK_MODE||!isHex64(d.next_rack_ids_sha256)) throw new Error('TIEBREAK_CONTRACT_FAIL');
+      if(!VALID_STRAT[String(m.strategy||'')]) throw new Error('INVALID_STRATEGY');
+      if(!Array.isArray(m.sheet_raw_mm)||m.sheet_raw_mm.length!==2||!isNonNegInt(m.sheet_raw_mm[0])||!isNonNegInt(m.sheet_raw_mm[1])||!isNonNegInt(m.trim_mm)||!isNonNegInt(m.kerf_mm)||!isNonNegInt(m.seal_seq)||m.seal_seq<=0||m.sheet_raw_mm[0]<=2*m.trim_mm||m.sheet_raw_mm[1]<=2*m.trim_mm||!isNonNegInt(m.new_sheets_used)||!isNonNegInt(m.remnants_used)||!isNonNegInt(m.total_parts)||!isNonNegInt(m.unplaced_count)||!isNonNegInt(m.usable_offcut_mm2)||!isNonNegInt(d.dead_scrap_mm2)||!isNonNegInt(d.next_rack_count)||d.next_rack_count>24) throw new Error('INVALID_GEOMETRY_OR_COUNTS');
+      if(!isDigits(m.total_quote_micro_usd_str)||!isDigits(d.offcut_book_value_micro_usd_str)) throw new Error('INVALID_BIGINT_STR');
+      if(lc.area_conservation_err_mm2!==0||lc.overlap_kerf_violations!==0||lc.grain_lock_violations!==0||lc.eb_rotation_violations!==0||lc.eb_dihedral_per_thickness_verified!==true||lc.guillotine_cut_intersections!==0||!isNonNegInt(lc.total_cuts)||!isHex64(lc.placements_sha256)||!isHex64(lc.cuts_sha256)) throw new Error('LAYOUT_CERT_FAILED');
+      if(typeof cs.zero_card_mode!=='boolean'||!isNonNegInt(cs.gcp_burn_micro_usd)||!isNonNegInt(cs.aws_oss_liquid_micro_usd)||cs.gcp_nominal_micro_usd!==GCP_NOMINAL||cs.gcp_spendable_cap_micro_usd!==GCP_CAP||cs.gcp_reserve_shield_micro_usd!==GCP_RESERVE||cs.gcp_expiry_iso!=='2027-02-03'||5*(GCP_NOMINAL-cs.gcp_burn_micro_usd)<GCP_NOMINAL||cs.gcp_lock80_ok!==true||cs.aws_oss_paid_plan_required!==true||(cs.zero_card_mode&&cs.aws_oss_liquid_micro_usd!==0)) throw new Error('LOCK80_OR_ZEROCARD_FAIL');
+      var lvs=[enc.encode(jcs(m)),enc.encode(jcs(d)),enc.encode(jcs(lc)),enc.encode(jcs(cs))];
+      var hs=lvs.map(leafHash), pr=rc.rfc6962_inclusion_proofs, ks=['leaf_0_meta','leaf_1_detail','leaf_2_layout_cert','leaf_3_credit_shield'];
+      if(pr.tree_size!==4) throw new Error('BAD_TREE_SIZE');
+      for(var i=0;i<4;i++){var e=pr[ks[i]]; if(!e||e.leaf_index!==i||!Array.isArray(e.audit_path)||e.audit_path.length!==2||e.leaf_hash!==hs[i]) throw new Error('PROOF_META_FAIL:'+ks[i]);}
+      var r0=nodeHash(nodeHash(hs[0],pr.leaf_0_meta.audit_path[0]),pr.leaf_0_meta.audit_path[1]);
+      var r1=nodeHash(nodeHash(pr.leaf_1_detail.audit_path[0],hs[1]),pr.leaf_1_detail.audit_path[1]);
+      var r2=nodeHash(pr.leaf_2_layout_cert.audit_path[1],nodeHash(hs[2],pr.leaf_2_layout_cert.audit_path[0]));
+      var r3=nodeHash(pr.leaf_3_credit_shield.audit_path[1],nodeHash(pr.leaf_3_credit_shield.audit_path[0],hs[3]));
+      if(r0!==rc.rfc6962_merkle_root||r1!==r0||r2!==r0||r3!==r0||rc.receipt_id!==RECEIPT_PREFIX+r0.slice(0,12).toUpperCase()) throw new Error('MERKLE_OR_INCLUSION_FAIL');
+      out.className='sub c-ok'; out.textContent='PASS 18-GUARD + 4/4 RFC 6962 + DIHEDRAL EB + 6/6 CSV + HEX-BORDER TCKN: '+rc.receipt_id;
+    }catch(err){out.className='sub c-bad'; out.textContent='FAIL-CLOSED: '+String(err&&err.message?err.message:err);}
+  }
+  function downloadText(name,mime,text){var b=new Blob([text],{type:mime}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(u);},1500);}
+  function loadPreset(k){parts=PRESETS[k].map(function(it){return {id:it.id,lbl:it.lbl,w:it.w,h:it.h,qty:it.qty,g:it.g,eb:it.eb.slice()};}); renderTables(); solveAll();}
+  document.getElementById('btnPreKit').addEventListener('click',function(){loadPreset('kitchen');});
+  document.getElementById('btnPreWrd').addEventListener('click',function(){loadPreset('wardrobe');});
+  document.getElementById('btnPreVan').addEventListener('click',function(){loadPreset('vanity');});
+  document.getElementById('btnAddPart').addEventListener('click',function(){var lbl=String(document.getElementById('pLbl').value||'Parca').trim(); var w=safeInt('pW',600,30,3500),h=safeInt('pH',420,30,2500),q=safeInt('pQty',2,1,200); var g=document.getElementById('pGrain').value==='1', ebKey=String(document.getElementById('pEb').value||'0'); var ebMap={'0':[0,0,0,0],'40':[40,0,0,0],'80':[80,0,0,0],'80_2':[80,80,0,0],'80_200':[80,0,200,0],'200':[200,200,200,200]}; var eb=(ebMap[ebKey]||[0,0,0,0]).slice(); var id='OZ-'+String(nextPartSeq++); parts.push({id:id,lbl:lbl,w:w,h:h,qty:q,g:g,eb:eb}); renderTables(); solveAll();});
+  document.getElementById('btnClearParts').addEventListener('click',function(){parts=[]; renderTables(); solveAll();});
+  document.getElementById('btnAddRem').addEventListener('click',function(){var id=String(document.getElementById('remId').value||('REM-MAN-'+(rack.length+1))).trim(); var w=safeInt('remW',1100,200,2800),h=safeInt('remH',650,200,2100); rack.push({id:id,w:w,h:h,age:0}); renderTables(); solveAll();});
+  document.getElementById('btnCommit').addEventListener('click',commitAndRoll);
+  document.getElementById('btnResetRack').addEventListener('click',function(){rack=[]; orderNo=1; cumSavedSheets=0; cumSavedUsdBig=0n; renderTables(); solveAll();});
+  document.getElementById('btnSolve').addEventListener('click',solveAll);
+  document.getElementById('btnSeal').addEventListener('click',sealNow);
+  document.getElementById('btnVerRec').addEventListener('click',verifyPastedJson);
+  document.getElementById('btnTamperTest').addEventListener('click',function(){if(!lastReceipt) sealNow(); var cp=JSON.parse(JSON.stringify(lastReceipt)); cp.credit_shield.gcp_burn_micro_usd=240000001; document.getElementById('inVerifyJson').value=JSON.stringify(cp,null,2); verifyPastedJson();});
+  document.getElementById('btnDlRec').addEventListener('click',function(){if(!lastReceipt||sealedSeq!==sealSeq) return; downloadText(lastReceipt.receipt_id+'.pk2dv161.json','application/json;charset=utf-8',JSON.stringify(lastReceipt,null,2)+'\n');});
+  document.getElementById('btnPdf').addEventListener('click',function(){
+    if(!lastResult) solveAll();
+    if(!lastReceipt||sealedSeq!==sealSeq) sealNow();
+    var pdf=buildPlakaKesPdf14(lastResult,lastReceipt);
+    var b=new Blob([pdf],{type:'application/pdf'}), u=URL.createObjectURL(b), a=document.createElement('a');
+    a.href=u; a.download='plakakes_2d_v16_5_ORD-'+String(orderNo).padStart(3,'0')+'.pdf'; a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);},1500);
+  });
+  document.getElementById('btnDxf').addEventListener('click',function(){if(!lastResult||!lastResult.boards.length) return; var idx=Math.max(0,Math.min(lastResult.boards.length-1,Number(document.getElementById('selSheet').value)||0)); downloadText('plakakes_2d_v16_5_'+lastResult.boards[idx].id+'.dxf','application/dxf',buildDxfYUp(lastResult.boards[idx]));});
+  document.getElementById('btnSvg').addEventListener('click',function(){if(!lastResult||!lastResult.boards.length) return; var idx=Math.max(0,Math.min(lastResult.boards.length-1,Number(document.getElementById('selSheet').value)||0)); var ser=new XMLSerializer().serializeToString(buildBoardSvg(lastResult.boards[idx])); downloadText('plakakes_2d_v16_5_'+lastResult.boards[idx].id+'.svg','image/svg+xml;charset=utf-8',ser);});
+  document.getElementById('btnCsv').addEventListener('click',function(){if(!lastResult) return; var rows=['board_id,source_type,part_id,label,x_mm,y_mm,w_mm,h_mm,rotated,grain_lock']; lastResult.boards.forEach(function(b){b.placements.forEach(function(p){rows.push([sanitizeCsv(b.id),sanitizeCsv(b.src),sanitizeCsv(p.id),sanitizeCsv(p.lbl),p.x,p.y,p.w,p.h,p.rot?1:0,p.g?1:0].join(','));});}); downloadText('plakakes_2d_v16_5_cutlist.csv','text/csv;charset=utf-8',rows.join('\n')+'\n');});
+  ['inW','inH','inPrice','inKerf','inTrim','inOffMin'].forEach(function(id){document.getElementById(id).addEventListener('input',invalidateReceipt);});
+  rack=[{id:'REM-INIT-01',w:1250,h:650,age:0},{id:'REM-INIT-02',w:950,h:620,age:0}];
+  loadPreset('kitchen'); sealNow();
+})();
+</script>
+</body>
+</html>

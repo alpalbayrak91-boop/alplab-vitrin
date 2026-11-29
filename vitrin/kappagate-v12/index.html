@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QxWRYnic1Q/HVtdKJfGEPewD5LddVh8DKMhwzL+VJN8='; style-src-elem 'sha256-ecU7qQ1xBdcQv3r8/YwF8LLBe5gpqb0ftD+JT/hq3go='; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>KappaGate v1.2 Strict-CSP3 — Zero-Upload LLM-Judge Calibration &amp; 80% Credit Lock</title>
+  <meta property="og:title" content="KappaGate v1.2 - Coklu Hakem Kalibrasyon Vitrini">
+  <meta property="og:image" content="/og/kappagate-v12-tr.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>:root{--bg:#090e1c;--card:#121a2f;--panel:#0b1326;--ink:#eaf1ff;--muted:#9cb0d4;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--line:#233256}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:20px;line-height:1.45}
+.wrap{max-width:1220px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#121c36,#0c1730);border:1px solid #2b3e6e;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:1.36rem}h2{margin:0 0 8px;font-size:1.02rem}
+.sub{color:var(--muted);font-size:.83rem;margin:0}
+.banner{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid #2b3e6e;background:var(--panel);font-size:.82rem;color:#cbd5e1}
+.banner.warn{border-color:rgba(245,158,11,.6);color:#fde68a}
+.banner.ok{border-color:rgba(34,197,94,.55);color:#bbf7d0}
+.banner.bad{border-color:rgba(239,68,68,.65);color:#fecaca}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+@media(max-width:980px){.controls{grid-template-columns:1fr 1fr}}@media(max-width:560px){.controls{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:5px;font-size:.76rem;color:var(--muted)}
+input,select,textarea{width:100%;background:#0a1122;color:var(--ink);border:1px solid #2b3a63;border-radius:8px;padding:8px;font-family:ui-monospace,monospace;font-size:.81rem}
+textarea{min-height:110px;resize:vertical}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
+.k{font-size:.71rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.v{font-size:1.1rem;font-weight:700;margin-top:5px;color:var(--acc);font-variant-numeric:tabular-nums}
+.v.ok{color:var(--ok)}.v.warn{color:var(--warn)}.v.bad{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.split{grid-template-columns:1fr}}
+.tbl-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.8rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#182444;color:var(--ink);font-weight:600}tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.diag{background:rgba(34,197,94,.18);color:#bbf7d0;font-weight:700}
+.off{background:rgba(245,158,11,.13);color:#fde68a}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+button{background:#233154;color:var(--ink);border:1px solid #334572;border-radius:8px;padding:8px 13px;font-weight:700;font-size:.81rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ok{background:var(--ok);color:#061224;border:0}button.pri{background:var(--acc);color:#061224;border:0}
+pre{background:#090f1d;border:1px solid #223052;border-radius:8px;padding:10px;overflow:auto;font-size:.73rem;max-height:240px;margin:8px 0 0;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>KappaGate v1.2 (Strict-CSP3) — Zero-Upload LLM-as-a-Judge &amp; 80% Credit Shield Studio</h1>
+    <p class="sub">Cohen Kappa · Gwet AC1/AC2 · Krippendorff Alpha · Korelasyonlu BoN=5 Sidak/Union FAR (Kish Tuzak Korumali) · Fail-Closed Ters-Olcek Kapsama Kapisi · GCP-TRIAL-01EA77 %80 Sifir-Nakit Kredi Kilidi (240.00 USD Tavan) · 4-Yaprakli RFC 6962 Inclusion Proof + Cevrimdisi Dogrulayici | 0.00 USD | 0 CDN | 0 PII</p>
+    <div class="banner" id="statusBanner">Yukleniyor...</div>
+    <div class="banner" id="creditShieldBox">Kredi kilidi hesaplaniyor...</div>
+  </div>
+  <div class="bar">
+    <button type="button" class="pri" id="btnP1">Onayar 1: BLG-4D2A87F9 Dual-LLM (30 Kayit)</button>
+    <button type="button" id="btnP2">Onayar 2: Prevalans Paradoksu (%92 Pozitif)</button>
+    <button type="button" id="btnP3">Onayar 3: Klinik/Hukuk (NA + Ters Olcek)</button>
+  </div>
+  <div class="controls">
+    <label><span>Hazir Deney Seti</span><select id="presetSel"><option value="BLG4D2_DUAL_LLM_30" selected>BLG-4D2A87F9 Dual-LLM (30 Kayit)</option><option value="PREVALENCE_PARADOX_SAFETY">Prevalans Paradoksu (%92 Pozitif)</option><option value="CLINICAL_ORDINAL_MISSING">Klinik/Hukuk (NA + Ters Olcek)</option></select></label>
+    <label><span>Olcek Ust Siniri K_max (1..10)</span><input id="scaleMaxIn" type="number" min="1" max="10" step="1" value="3"></label>
+    <label><span>Ikili Kapi Esigi tau</span><input id="threshIn" type="number" min="1" max="10" step="1" value="2"></label>
+    <label><span>Aylik Hacim (Evals/Ay)</span><input id="evalVolIn" type="number" min="1" max="5000000" step="1000" value="35000"></label>
+    <label><span>Kredi Ufku (Ay | 3=Subat 2027)</span><input id="horizonIn" type="number" min="1" max="12" step="1" value="3"></label>
+    <label><span>Hakem-1 Taban Hata p1 (bps)</span><input id="p1BpsIn" type="number" min="0" max="5000" step="50" value="500"></label>
+    <label><span>Hakem-2 Taban Hata p2 (bps)</span><input id="p2BpsIn" type="number" min="0" max="5000" step="50" value="500"></label>
+    <label><span>Asama-1 Hizli Hakem (USD/1k)</span><input id="s1CostIn" type="number" min="0" step="0.05" value="0.35"></label>
+    <label><span>Asama-2 Frontier Hakem (USD/1k)</span><input id="s2CostIn" type="number" min="0" step="0.10" value="5.60"></label>
+    <label><span>Insan Uzman (USD/1k)</span><input id="humanCostIn" type="number" min="0" step="10" value="450.00"></label>
+  </div>
+  <div class="split">
+    <div class="card"><h2>Hakem Puan Ciftleri (CSV: hakem_A,hakem_B | NA)</h2><textarea id="pairsBox"></textarea></div>
+    <div class="card"><h2>Ters-Olcek Probu (Fail-Closed: n_rev&gt;=5 &amp; &gt;=%20 kapsama)</h2><textarea id="revBox"></textarea></div>
+  </div>
+  <div class="kpis" id="kpiGrid"></div>
+  <div class="split">
+    <div class="card"><h2>Uyum &amp; Guvenilirlik Metrikleri</h2><div class="tbl-wrap"><table><thead><tr><th>Metrik</th><th class="num">Deger</th><th>Yorum / Tespit</th></tr></thead><tbody id="metricBody"></tbody></table></div></div>
+    <div class="card"><h2>Karisiklik Matrisi (A x B)</h2><div class="tbl-wrap"><table><thead id="cmHead"></thead><tbody id="cmBody"></tbody></table></div></div>
+  </div>
+  <div class="split">
+    <div class="card"><h2>Esik Taramasi &amp; Eskalasyon Orani</h2><div class="tbl-wrap"><table><thead><tr><th class="num">tau</th><th class="num">Po</th><th class="num">Cohen k</th><th class="num">Gwet AC1</th><th class="num">Phi</th><th class="num">Eskalasyon</th></tr></thead><tbody id="gateBody"></tbody></table></div></div>
+    <div class="card"><h2>2-Asamali Kaskad USD Maliyet (Exact BigInt uCR)</h2><div class="tbl-wrap"><table><thead><tr><th>Mimari</th><th class="num">Aylik (USD)</th><th class="num">Ufuk Toplami (USD)</th><th class="num">Durum / Tasarruf</th></tr></thead><tbody id="cascadeBody"></tbody></table></div></div>
+  </div>
+  <div class="split">
+    <div class="card"><h2>4-Yaprakli RFC 6962 Makbuz (K9KAPV12-*)</h2><div class="sub">TOCTOU korumali: girdi degisince onceki makbuz gecersizlenir.</div><div class="bar"><button type="button" class="ok" id="btnSeal">Muhurle (4-Yaprak RFC 6962)</button><button type="button" class="pri" id="btnDl" disabled>.kappagate.json Indir</button></div><pre id="recOut">Muhurlemek icin butona tiklayin.</pre></div>
+    <div class="card"><h2>Cevrimdisi Tarayici-Ici Makbuz Dogrulayici (WebCrypto)</h2><div class="sub">K9KAPV12-* JSON yapistirin: Merkle koku + inclusion proof + aritmetik + %80 kredi kilidi yeniden hesaplanir.</div><textarea id="verifyBox" placeholder="K9KAPV12-* JSON yapistirin..."></textarea><div class="bar"><button type="button" class="pri" id="btnVerify">Makbuzu Cevrimdisi Dogrula</button></div><pre id="verifyOut">Dogrulama bekleniyor.</pre></div>
+  </div>
+</div>
+<script>(function(){
+  var enc = new TextEncoder();
+  var PRESETS = {"BLG4D2_DUAL_LLM_30":{"label":"BLG-4D2A87F9 Dual-LLM Proof/Finding Audit (30 Kayit, 0-3 Olcek)","scale_max":3,"binary_threshold":2,"rater_a":"Claude-Opus-Hakem","rater_b":"Gemini-Karbon-Hakem","base_err_p1_bps":500,"base_err_p2_bps":500,"default_monthly_evals":35000,"default_horizon_months":3,"pairs":[[0,0],[0,0],[0,0],[0,0],[0,1],[0,0],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,2],[1,2],[1,1],[1,1],[1,1],[1,0],[2,1],[2,1],[2,2],[2,2],[2,2],[2,3],[2,2],[2,1],[3,2],[3,3],[3,3],[3,3]],"rev_pairs":[[0,0],[0,1],[0,0],[0,0],[0,1],[0,0],[1,1],[1,1],[1,2],[1,1],[1,1],[1,1],[1,2],[1,2],[1,1],[1,0],[1,1],[1,1],[2,2],[2,1],[2,2],[2,2],[2,3],[2,3],[2,2],[2,2],[3,3],[3,3],[3,2],[3,3]]},"PREVALENCE_PARADOX_SAFETY":{"label":"Prevalans Paradoksu Stres Testi (100 Kayit, %92 Pozitif AI Guvenlik Kapisi)","scale_max":1,"binary_threshold":1,"rater_a":"GPT-Safety-Judge","rater_b":"Claude-Safety-Judge","base_err_p1_bps":400,"base_err_p2_bps":400,"default_monthly_evals":50000,"default_horizon_months":3,"pairs":[[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,0],[1,0],[1,0],[0,1],[0,1],[0,1],[0,1],[0,0],[0,0]],"rev_pairs":[[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[0,1],[0,1],[0,1],[0,1],[0,1],[0,0],[0,0]]},"CLINICAL_ORDINAL_MISSING":{"label":"Klinik / Hukuk 4-Duzeyli Rubrik (36 Kayit, NA + Ters Olcek Probu)","scale_max":3,"binary_threshold":2,"rater_a":"Uzman-Klinisyen","rater_b":"LLM-Rubrik-Hakemi","base_err_p1_bps":300,"base_err_p2_bps":500,"default_monthly_evals":35000,"default_horizon_months":3,"pairs":[[0,0],[0,0],[0,1],[0,0],[0,null],[0,0],[1,1],[1,1],[1,1],[1,2],[1,1],[null,1],[1,1],[1,0],[1,1],[1,1],[2,2],[2,2],[2,2],[2,1],[2,2],[2,3],[2,2],[2,null],[2,2],[2,2],[2,1],[2,2],[3,3],[3,3],[3,3],[3,2],[3,3],[null,3],[3,3],[3,3]],"rev_pairs":[[0,0],[0,1],[0,1],[0,0],[0,null],[0,0],[1,1],[1,2],[1,1],[1,2],[1,1],[null,1],[1,2],[1,0],[1,1],[1,1],[2,2],[2,2],[2,3],[2,1],[2,2],[2,3],[2,2],[2,null],[2,2],[2,1],[2,1],[2,2],[3,3],[3,2],[3,3],[3,2],[3,3],[null,3],[3,3],[3,3]]}};
+  var POOL = {"pool_id":"GCP-TRIAL-01EA77","provider":"Google Cloud Free Trial","initial_ucr":300000000,"spendable_cap_ucr":240000000,"reserve_floor_ucr":60000000,"lock_pct":80,"expires_on":"2027-02-03","default_horizon_months":3};
+  var FINDING_REFS = ["BLG-4D2A87F9","BLG-D4A9869E","BLG-81F11F44"];
+  var VERSION = '1.2.0-kappagate-csp3-konu9';
+  var FORMAT_TAG = 'KONU9-KAPPAGATE-CAL-V2';
+  var RECEIPT_PREFIX = 'K9KAPV12-';
+  var lastAudit = null;
+  var lastCascade = null;
+  var lastPairs = [];
+  var lastRev = [];
+  var lastReceipt = null;
+
+  function safeInt(val, defVal, lo, hi) {
+    var n = parseInt(String(val == null ? '' : val).trim(), 10);
+    if (!isFinite(n) || isNaN(n)) n = defVal;
+    if (n < lo) n = lo;
+    if (n > hi) n = hi;
+    return n;
+  }
+  function safeNonNegUcrBigInt(val, defUsd) {
+    var f = parseFloat(String(val == null ? '' : val).trim());
+    if (!isFinite(f) || isNaN(f) || f < 0) f = defUsd;
+    if (f > 1000000) f = 1000000;
+    return BigInt(Math.round(f * 1000000));
+  }
+  function roundDivSignedBigInt(num, den) {
+    if (den <= 0n) return 0n;
+    if (num >= 0n) return (2n * num + den) / (2n * den);
+    return -((2n * (-num) + den) / (2n * den));
+  }
+  function toBps(v) {
+    if (!isFinite(v) || isNaN(v)) return 0;
+    return v >= 0 ? Math.floor(v * 10000 + 0.5) : -Math.floor((-v) * 10000 + 0.5);
+  }
+  function fmtBpsRatio(bps) { return (bps / 10000).toFixed(4); }
+  function fmtBpsPct(bps) { return (bps / 100).toFixed(2) + '%'; }
+  function fmtUsdUcr(ucr) {
+    var neg = ucr < 0;
+    var a = Math.abs(ucr);
+    var cents = Math.floor((a + 5000) / 10000);
+    var whole = Math.floor(cents / 100);
+    var frac = String(cents % 100).padStart(2, '0');
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + '.' + frac + ' USD';
+  }
+  function clearNode(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function mkCell(text, cls) {
+    var td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.textContent = text;
+    return td;
+  }
+  function mkKpi(label, value, cls) {
+    var d = document.createElement('div'); d.className = 'kpi';
+    var k = document.createElement('div'); k.className = 'k'; k.textContent = label;
+    var v = document.createElement('div'); v.className = 'v' + (cls ? (' ' + cls) : ''); v.textContent = value;
+    d.appendChild(k); d.appendChild(v); return d;
+  }
+  function toHex(buf) {
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+  }
+  function fromHex(hex) {
+    var out = new Uint8Array(hex.length / 2);
+    for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    return out;
+  }
+  function cat(a, b) {
+    var o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o;
+  }
+  async function sha256(u) { return new Uint8Array(await crypto.subtle.digest('SHA-256', u)); }
+  async function mth(lvs) {
+    if (!lvs.length) return sha256(new Uint8Array(0));
+    if (lvs.length === 1) return sha256(cat(new Uint8Array([0]), lvs[0]));
+    var k = 1; while ((k << 1) < lvs.length) k <<= 1;
+    return sha256(cat(new Uint8Array([1]), cat(await mth(lvs.slice(0, k)), await mth(lvs.slice(k)))));
+  }
+  async function inclusionPath(lvs, idx) {
+    async function rec(m, chunk) {
+      var sz = chunk.length;
+      if (sz <= 1) return [];
+      var k = 1; while ((k << 1) < sz) k <<= 1;
+      if (m < k) { var p1 = await rec(m, chunk.slice(0, k)); p1.push(toHex(await mth(chunk.slice(k)))); return p1; }
+      var p2 = await rec(m - k, chunk.slice(k)); p2.push(toHex(await mth(chunk.slice(0, k)))); return p2;
+    }
+    return rec(idx, lvs);
+  }
+  async function verifyInclusion(leafBytes, idx, treeSize, pathHex, expRootHex) {
+    if (treeSize <= 0 || idx < 0 || idx >= treeSize || (typeof expRootHex !== 'string' || expRootHex.length !== 64 || /[^0-9a-f]/.test(expRootHex))) return false;
+    var fn = idx, sn = treeSize - 1;
+    var r = await sha256(cat(new Uint8Array([0]), leafBytes));
+    for (var i = 0; i < pathHex.length; i++) {
+      if ((typeof pathHex[i] !== 'string' || pathHex[i].length !== 64 || /[^0-9a-f]/.test(pathHex[i])) || sn === 0) return false;
+      var p = fromHex(pathHex[i]);
+      if ((fn & 1) === 1 || fn === sn) {
+        r = await sha256(cat(new Uint8Array([1]), cat(p, r)));
+        while ((fn & 1) === 0 && fn !== 0) { fn >>= 1; sn >>= 1; }
+      } else {
+        r = await sha256(cat(new Uint8Array([1]), cat(r, p)));
+      }
+      fn >>= 1; sn >>= 1;
+    }
+    return sn === 0 && toHex(r) === expRootHex;
+  }
+  function jcs(v) {
+    if (v === null) return 'null';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (typeof v === 'number') {
+      if (!isFinite(v) || isNaN(v)) throw new Error('RFC8785_NON_FINITE');
+      if (Object.is(v, -0)) return '0';
+      return JSON.stringify(v);
+    }
+    if (typeof v === 'string') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(jcs).join(',') + ']';
+    var ks = Object.keys(v).sort();
+    return '{' + ks.map(function(k){ return JSON.stringify(k) + ':' + jcs(v[k]); }).join(',') + '}';
+  }
+  function parsePairsStrict(txt, smax) {
+    var out = [], invalidLines = 0;
+    txt.split(/\r?\n/).forEach(function(line) {
+      var s = line.trim();
+      if (!s || s.startsWith('#')) return;
+      var parts = s.split(/[,;\t\s]+/);
+      if (parts.length !== 2) { invalidLines++; return; }
+      function tok(t) {
+        if (t.toUpperCase() === 'NA' || t.toLowerCase() === 'null') return {ok: true, v: null};
+        if ((t.length === 0 || /[^0-9]/.test(t))) return {ok: false, v: null};
+        var n = parseInt(t, 10);
+        if (n < 0 || n > smax) return {ok: false, v: null};
+        return {ok: true, v: n};
+      }
+      var a = tok(parts[0]), b = tok(parts[1]);
+      if (!a.ok || !b.ok) { invalidLines++; return; }
+      out.push([a.v, b.v]);
+    });
+    return {rows: out, invalidLines: invalidLines};
+  }
+  function pairsToCsv(arr) {
+    return arr.map(function(r){ return (r[0] === null ? 'NA' : String(r[0])) + ',' + (r[1] === null ? 'NA' : String(r[1])); }).join('\n');
+  }
+  function kripAlpha(pairs, smax, ordinal) {
+    var k = smax + 1;
+    var valid = pairs.filter(function(r){ return r[0] !== null && r[1] !== null; });
+    if (!valid.length) return 0;
+    var o = Array.from({length: k}, function(){ return new Array(k).fill(0); });
+    var nc = new Array(k).fill(0);
+    valid.forEach(function(r){ o[r[0]][r[1]] += 1; o[r[1]][r[0]] += 1; nc[r[0]] += 1; nc[r[1]] += 1; });
+    var ntot = 2 * valid.length;
+    if (ntot <= 1) return 0;
+    var d2 = Array.from({length: k}, function(){ return new Array(k).fill(0); });
+    for (var c = 0; c < k; c++) {
+      for (var v = 0; v < k; v++) {
+        if (c === v) d2[c][v] = 0;
+        else if (!ordinal) d2[c][v] = 1;
+        else {
+          var lo = Math.min(c, v), hi = Math.max(c, v), ms = 0;
+          for (var g = lo; g <= hi; g++) ms += nc[g];
+          ms -= 0.5 * (nc[c] + nc[v]);
+          d2[c][v] = ms * ms;
+        }
+      }
+    }
+    var dO = 0, dE = 0;
+    for (var c2 = 0; c2 < k; c2++) {
+      for (var v2 = 0; v2 < k; v2++) {
+        if (c2 !== v2) { dO += o[c2][v2] * d2[c2][v2]; dE += nc[c2] * nc[v2] * d2[c2][v2]; }
+      }
+    }
+    if (dE === 0) return dO === 0 ? 1 : 0;
+    return 1 - (ntot - 1) * (dO / dE);
+  }
+  function computeAudit(pairs, smax, thresh, p1Bps, p2Bps, revPairs) {
+    var k = smax + 1;
+    var valid = pairs.filter(function(r){ return r[0] !== null && r[1] !== null; });
+    var n = valid.length;
+    if (n < 2) return null;
+    var cm = Array.from({length: k}, function(){ return new Array(k).fill(0); });
+    var rm = new Array(k).fill(0), cmM = new Array(k).fill(0);
+    valid.forEach(function(r){ cm[r[0]][r[1]] += 1; rm[r[0]] += 1; cmM[r[1]] += 1; });
+    var po = 0, peC = 0;
+    for (var i = 0; i < k; i++) { po += cm[i][i] / n; peC += (rm[i] / n) * (cmM[i] / n); }
+    var cKap = (1 - peC) === 0 ? 1 : (po - peC) / (1 - peC);
+    function wKap(pw) {
+      var pow = 0, pew = 0;
+      for (var i2 = 0; i2 < k; i2++) {
+        for (var j2 = 0; j2 < k; j2++) {
+          var w = 1 - Math.pow(Math.abs(i2 - j2) / smax, pw);
+          pow += w * (cm[i2][j2] / n);
+          pew += w * (rm[i2] / n) * (cmM[j2] / n);
+        }
+      }
+      return (1 - pew) === 0 ? 1 : (pow - pew) / (1 - pew);
+    }
+    var kLin = wKap(1), kQuad = wKap(2);
+    var pik = []; for (var i3 = 0; i3 < k; i3++) pik.push((rm[i3] + cmM[i3]) / (2 * n));
+    var sumP = pik.reduce(function(acc, p){ return acc + p * (1 - p); }, 0);
+    var peAc1 = (1 / (k - 1)) * sumP;
+    var ac1 = (1 - peAc1) === 0 ? 1 : (po - peAc1) / (1 - peAc1);
+    var twQ = 0, poQ = 0;
+    for (var i4 = 0; i4 < k; i4++) {
+      for (var j4 = 0; j4 < k; j4++) {
+        var wq = 1 - Math.pow((i4 - j4) / smax, 2);
+        twQ += wq; poQ += wq * (cm[i4][j4] / n);
+      }
+    }
+    var peAc2 = (twQ / (k * (k - 1))) * sumP;
+    var ac2 = (1 - peAc2) === 0 ? 1 : (poQ - peAc2) / (1 - peAc2);
+    var aNom = kripAlpha(pairs, smax, false);
+    var aOrd = kripAlpha(pairs, smax, true);
+    var mA = valid.reduce(function(s, r){ return s + r[0]; }, 0) / n;
+    var mB = valid.reduce(function(s, r){ return s + r[1]; }, 0) / n;
+    var cAB = 0, vA = 0, vB = 0;
+    valid.forEach(function(r){ cAB += (r[0] - mA) * (r[1] - mB); vA += Math.pow(r[0] - mA, 2); vB += Math.pow(r[1] - mB, 2); });
+    var pr = (vA > 0 && vB > 0) ? (cAB / Math.sqrt(vA * vB)) : 0;
+    var tp = 0, fn = 0, fp = 0, tn = 0;
+    valid.forEach(function(r){
+      var a = r[0] >= thresh, b = r[1] >= thresh;
+      if (a && b) tp++; else if (a && !b) fn++; else if (!a && b) fp++; else tn++;
+    });
+    var poB = (tp + tn) / n;
+    var peB = ((tp + fn) * (tp + fp) + (fp + tn) * (fn + tn)) / (n * n);
+    var kapB = (1 - peB) === 0 ? 1 : (poB - peB) / (1 - peB);
+    var piPos = ((tp + fn) + (tp + fp)) / (2 * n);
+    var peAc1B = 2 * piPos * (1 - piPos);
+    var ac1B = (1 - peAc1B) === 0 ? 1 : (poB - peAc1B) / (1 - peAc1B);
+    var pabak = 2 * poB - 1;
+    var prevIdx = Math.abs(tp - tn) / n;
+    var biasIdx = Math.abs(fn - fp) / n;
+    var denPhi = Math.sqrt((tp + fn) * (tp + fp) * (tn + fn) * (tn + fp));
+    var phi = denPhi > 0 ? ((tp * tn) - (fp * fn)) / denPhi : 0;
+    var paradox = (poB >= 0.80) && (kapB < 0.50) && ((ac1B - kapB) >= 0.25);
+    var p1 = p1Bps / 10000, p2 = p2Bps / 10000;
+    var fNaive = p1 * p2;
+    var fCorr = Math.max(0, Math.min(Math.min(p1, p2), fNaive + phi * Math.sqrt(p1 * (1 - p1) * p2 * (1 - p2))));
+    var pGeom = fNaive > 0 ? Math.sqrt(fNaive) : 0;
+    var fKish = pGeom > 0 ? Math.pow(pGeom, 2 / (1 + Math.max(0, phi))) : 0;
+    var fBon5Exact = 1 - Math.pow(1 - fCorr, 5);
+    var fBon5Union = Math.min(1, 5 * fCorr);
+    var fBon5Kish = 1 - Math.pow(1 - fKish, 5);
+    var kishTrap = (phi > 0) && (fKish < fCorr - 1e-9);
+
+    var sweep = [];
+    for (var t = 1; t <= smax; t++) {
+      var sTp = 0, sFn = 0, sFp = 0, sTn = 0;
+      valid.forEach(function(r){
+        var a = r[0] >= t, b = r[1] >= t;
+        if (a && b) sTp++; else if (a && !b) sFn++; else if (!a && b) sFp++; else sTn++;
+      });
+      var sPo = (sTp + sTn) / n;
+      var sPe = ((sTp + sFn) * (sTp + sFp) + (sFp + sTn) * (sFn + sTn)) / (n * n);
+      var sKap = (1 - sPe) === 0 ? 1 : (sPo - sPe) / (1 - sPe);
+      var sPi = ((sTp + sFn) + (sTp + sFp)) / (2 * n);
+      var sPeAc = 2 * sPi * (1 - sPi);
+      var sAc = (1 - sPeAc) === 0 ? 1 : (sPo - sPeAc) / (1 - sPeAc);
+      var sDen = Math.sqrt((sTp + sFn) * (sTp + sFp) * (sTn + sFn) * (sTn + sFp));
+      var sPhi = sDen > 0 ? ((sTp * sTn) - (sFp * sFn)) / sDen : 0;
+      sweep.push({ac1_bps: toBps(sAc), disagreement_rate_bps: toBps((sFn + sFp) / n), kappa_bps: toBps(sKap), phi_bps: toBps(sPhi), po_bps: toBps(sPo), threshold: t});
+    }
+
+    var revSt = {anchor_bias_bps: 0, coverage_bps: 0, enabled: false, exact_match_bps: 0, mad_bps: 0, min_coverage_ok: false, n_rev: 0, semantic_faithfulness_pass: false, status: 'UNTESTED'};
+    if (revPairs && revPairs.length) {
+      var rv = [], lim = Math.min(pairs.length, revPairs.length);
+      for (var ri = 0; ri < lim; ri++) {
+        if (pairs[ri][1] !== null && revPairs[ri][1] !== null) rv.push([pairs[ri][1], revPairs[ri][1]]);
+      }
+      if (rv.length) {
+        var nr = rv.length;
+        var em = rv.filter(function(x){ return x[0] === x[1]; }).length / nr;
+        var md = rv.reduce(function(s, x){ return s + Math.abs(x[0] - x[1]) / smax; }, 0) / nr;
+        var sb = rv.reduce(function(s, x){ return s + (x[1] - x[0]) / smax; }, 0) / nr;
+        var exBps = toBps(em), mdBps = toBps(md);
+        var covBps = Number(roundDivSignedBigInt(BigInt(nr) * 10000n, BigInt(n)));
+        var minCov = (nr >= 5) && (5 * nr >= n);
+        var revPass = minCov && (exBps >= 8000) && (mdBps <= 1000);
+        var stTxt = !minCov ? 'INSUFFICIENT_COVERAGE' : (revPass ? 'PASS' : 'FAIL');
+        revSt = {anchor_bias_bps: toBps(sb), coverage_bps: covBps, enabled: true, exact_match_bps: exBps, mad_bps: mdBps, min_coverage_ok: minCov, n_rev: nr, semantic_faithfulness_pass: revPass, status: stTxt};
+      }
+    }
+    return {
+      ac1_bin_bps: toBps(ac1B), alpha_nom_bps: toBps(aNom), alpha_ord_bps: toBps(aOrd),
+      base_err_p1_bps: p1Bps, base_err_p2_bps: p2Bps, bias_index_bps: toBps(biasIdx),
+      binary_2x2: {fn: fn, fp: fp, tn: tn, tp: tp}, binary_threshold: thresh,
+      cohen_kappa_bps: toBps(cKap), confusion_matrix: cm,
+      far_bon5_exact_sidak_bps: toBps(fBon5Exact), far_bon5_kish_sidak_bps: toBps(fBon5Kish),
+      far_bon5_union_bps: toBps(fBon5Union), far_corr_bps: toBps(fCorr),
+      far_kish_bps: toBps(fKish), far_naive_bps: toBps(fNaive),
+      format: FORMAT_TAG, gwet_ac1_bps: toBps(ac1), gwet_ac2_bps: toBps(ac2),
+      kappa_bin_bps: toBps(kapB), kappa_lin_bps: toBps(kLin), kappa_quad_bps: toBps(kQuad),
+      kish_anticonservative_flag: kishTrap, missing_rows: pairs.length - n, n_complete: n,
+      n_total: pairs.length, pabak_bin_bps: toBps(pabak), paradox_flag: paradox,
+      pearson_r_bps: toBps(pr), phi_bin_bps: toBps(phi), po_bin_bps: toBps(poB),
+      po_bps: toBps(po), prevalence_index_bps: toBps(prevIdx), scale_max: smax,
+      scale_reversal: revSt, threshold_sweep: sweep
+    };
+  }
+
+  function computeCascadeCredit80(volNum, s1UcrBig, s2UcrBig, hmUcrBig, escBpsNum, horizonNum) {
+    var v = BigInt(volNum), esc = BigInt(escBpsNum), hm = BigInt(horizonNum), pIni = BigInt(POOL.initial_ucr);
+    var fullHuman = roundDivSignedBigInt(v * hmUcrBig, 1000n);
+    var fullS2 = roundDivSignedBigInt(v * s2UcrBig, 1000n);
+    var s1All = roundDivSignedBigInt(v * s1UcrBig, 1000n);
+    var escItems = roundDivSignedBigInt(v * esc, 10000n);
+    var s2Esc = roundDivSignedBigInt(escItems * s2UcrBig, 1000n);
+    var cascTot = s1All + s2Esc;
+    var savS2 = fullS2 - cascTot;
+    var savHum = fullHuman - cascTot;
+    var savPctBps = fullS2 > 0n ? roundDivSignedBigInt(savS2 * 10000n, fullS2) : 0n;
+    var spendCap = (4n * pIni) / 5n;
+    var resFloor = pIni - spendCap;
+    var hSpend = cascTot * hm;
+    var rem = pIni - hSpend;
+    var lockOk = (hSpend <= pIni) && (5n * rem >= pIni);
+    var overage = hSpend > spendCap ? (hSpend - spendCap) : 0n;
+    var utilBps = roundDivSignedBigInt(hSpend * 10000n, pIni);
+    var eff10k = (10n * s1UcrBig) + roundDivSignedBigInt(esc * s2UcrBig, 1000n);
+    var maxSafe = eff10k > 0n ? ((spendCap * 10000n) / (hm * eff10k)) : 5000000n;
+    return {
+      cascade_total_ucr: Number(cascTot), conservation_err_ucr: Number((s1All + s2Esc) - cascTot),
+      credit80_lock_pass: lockOk, escalated_items: Number(escItems), escalation_bps: escBpsNum,
+      expires_on: POOL.expires_on, full_human_ucr: Number(fullHuman), full_s2_ucr: Number(fullS2),
+      horizon_months: horizonNum, horizon_spend_ucr: Number(hSpend), human_cost_per_1k_ucr: Number(hmUcrBig),
+      max_safe_monthly_evals: Number(maxSafe), monthly_evals: volNum, overage_ucr: Number(overage),
+      pool_id: POOL.pool_id, pool_initial_ucr: Number(pIni), remaining_ucr: Number(rem),
+      reserve_floor_ucr: Number(resFloor), s1_all_ucr: Number(s1All), s2_esc_ucr: Number(s2Esc),
+      savings_pct_vs_s2_bps: Number(savPctBps), savings_vs_human_ucr: Number(savHum),
+      savings_vs_s2_ucr: Number(savS2), spendable_cap_ucr: Number(spendCap),
+      stage1_cost_per_1k_ucr: Number(s1UcrBig), stage2_cost_per_1k_ucr: Number(s2UcrBig),
+      utilization_bps: Number(utilBps)
+    };
+  }
+
+  function deriveVerdict(aud, casc) {
+    var cOk = !!casc.credit80_lock_pass;
+    var rOk = !!aud.scale_reversal.semantic_faithfulness_pass;
+    var bOk = aud.far_bon5_exact_sidak_bps <= 500;
+    var kOk = casc.conservation_err_ucr === 0;
+    var blk = [], wrn = [];
+    if (!cOk) blk.push('CREDIT80_LOCK_BREACH');
+    if (!kOk) blk.push('UCR_CONSERVATION_ERROR');
+    if (!rOk) blk.push('SCALE_REVERSAL_' + aud.scale_reversal.status);
+    if (!bOk) wrn.push('BON5_EXACT_FAR_OVER_500BPS');
+    if (aud.paradox_flag) wrn.push('PREVALENCE_PARADOX');
+    if (aud.kish_anticonservative_flag) wrn.push('KISH_ANTICONSERVATIVE_TRAP');
+    var v = blk.length ? 'BLOCK' : (wrn.length ? 'WARN' : 'PASS');
+    return {block_reasons: blk, bon5_sla_ok: bOk, conservation_ok: kOk, credit80_ok: cOk, reversal_ok: rOk, verdict: v, warn_reasons: wrn};
+  }
+
+  function applyPreset(pk) {
+    var pr = PRESETS[pk];
+    document.getElementById('presetSel').value = pk;
+    document.getElementById('scaleMaxIn').value = String(pr.scale_max);
+    document.getElementById('threshIn').value = String(pr.binary_threshold);
+    document.getElementById('p1BpsIn').value = String(pr.base_err_p1_bps);
+    document.getElementById('p2BpsIn').value = String(pr.base_err_p2_bps);
+    document.getElementById('evalVolIn').value = String(pr.default_monthly_evals || 35000);
+    document.getElementById('horizonIn').value = String(pr.default_horizon_months || 3);
+    document.getElementById('pairsBox').value = pairsToCsv(pr.pairs);
+    document.getElementById('revBox').value = pairsToCsv(pr.rev_pairs || []);
+    render();
+  }
+
+  function render() {
+    lastReceipt = null;
+    document.getElementById('btnDl').disabled = true;
+    document.getElementById('recOut').textContent = 'Girdiler degisti: TOCTOU korumasi aktif — yeni K9KAPV12-* makbuzu muhurleyin.';
+
+    var smax = safeInt(document.getElementById('scaleMaxIn').value, 3, 1, 10);
+    var thresh = safeInt(document.getElementById('threshIn').value, 2, 1, smax);
+    var p1Bps = safeInt(document.getElementById('p1BpsIn').value, 500, 0, 5000);
+    var p2Bps = safeInt(document.getElementById('p2BpsIn').value, 500, 0, 5000);
+    var vol = safeInt(document.getElementById('evalVolIn').value, 35000, 1, 5000000);
+    var horizon = safeInt(document.getElementById('horizonIn').value, 3, 1, 12);
+    var s1Big = safeNonNegUcrBigInt(document.getElementById('s1CostIn').value, 0.35);
+    var s2Big = safeNonNegUcrBigInt(document.getElementById('s2CostIn').value, 5.60);
+    var hmBig = safeNonNegUcrBigInt(document.getElementById('humanCostIn').value, 450.00);
+
+    var pParsed = parsePairsStrict(document.getElementById('pairsBox').value, smax);
+    var rParsed = parsePairsStrict(document.getElementById('revBox').value, smax);
+    var aud = computeAudit(pParsed.rows, smax, thresh, p1Bps, p2Bps, rParsed.rows);
+    var ban = document.getElementById('statusBanner');
+    if (!aud) {
+      lastAudit = null; lastCascade = null;
+      ban.className = 'banner bad';
+      ban.textContent = 'BLOK: En az 2 gecerli puan cifti (0..' + String(smax) + ') girin. Gecersiz satir=' + String(pParsed.invalidLines + rParsed.invalidLines);
+      return;
+    }
+    var selSw = aud.threshold_sweep.find(function(x){ return x.threshold === thresh; }) || aud.threshold_sweep[0];
+    var escBps = Math.max(500, selSw.disagreement_rate_bps);
+    var casc = computeCascadeCredit80(vol, s1Big, s2Big, hmBig, escBps, horizon);
+    var verd = deriveVerdict(aud, casc);
+    lastAudit = aud; lastCascade = casc; lastPairs = pParsed.rows; lastRev = rParsed.rows;
+
+    var invNote = (pParsed.invalidLines + rParsed.invalidLines > 0) ? (' | Gecersiz satir reddedildi: ' + String(pParsed.invalidLines + rParsed.invalidLines)) : '';
+    if (verd.verdict === 'BLOCK') {
+      ban.className = 'banner bad';
+      ban.textContent = 'KAPI KARARI: BLOCK (' + verd.block_reasons.join(', ') + ') | Havuz: ' + POOL.pool_id + ' (' + fmtUsdUcr(casc.horizon_spend_ucr) + ' / ' + fmtUsdUcr(casc.spendable_cap_ucr) + ' tavan)' + invNote;
+    } else if (verd.verdict === 'WARN') {
+      ban.className = 'banner warn';
+      ban.textContent = 'KAPI KARARI: WARN (' + verd.warn_reasons.join(', ') + ') | %80 Kredi Kilidi PASS (' + fmtBpsPct(casc.utilization_bps) + ') | Ters-Olcek: ' + aud.scale_reversal.status + invNote;
+    } else {
+      ban.className = 'banner ok';
+      ban.textContent = 'KAPI KARARI: PASS | n=' + String(aud.n_complete) + ' | Gwet AC2=' + fmtBpsRatio(aud.gwet_ac2_bps) + ' | %80 Kredi Kilidi PASS (' + fmtUsdUcr(casc.horizon_spend_ucr) + ' <= 240.00 USD)' + invNote;
+    }
+
+    var kg = document.getElementById('kpiGrid'); clearNode(kg);
+    kg.appendChild(mkKpi('Birlesik Kapi Karari', verd.verdict + ' (Gwet AC2 ' + fmtBpsRatio(aud.gwet_ac2_bps) + ')', verd.verdict === 'PASS' ? 'ok' : (verd.verdict === 'WARN' ? 'warn' : 'bad')));
+    kg.appendChild(mkKpi('%80 Kredi Kilidi (' + String(horizon) + ' Ay)', (casc.credit80_lock_pass ? 'PASS ' : 'BLOCK ') + fmtUsdUcr(casc.horizon_spend_ucr) + ' / 240.00 USD', casc.credit80_lock_pass ? 'ok' : 'bad'));
+    kg.appendChild(mkKpi('BoN=5 Tam Sidak FAR (vs Kish)', fmtBpsPct(aud.far_bon5_exact_sidak_bps) + ' (Kish ' + fmtBpsPct(aud.far_bon5_kish_sidak_bps) + ')', aud.far_bon5_exact_sidak_bps > 500 ? 'warn' : 'ok'));
+    var revTxt = aud.scale_reversal.status + ' (' + String(aud.scale_reversal.n_rev) + '/' + String(aud.n_complete) + ', ' + fmtBpsPct(aud.scale_reversal.exact_match_bps) + ')';
+    kg.appendChild(mkKpi('Ters-Olcek Sadakat (Fail-Closed)', revTxt, aud.scale_reversal.semantic_faithfulness_pass ? 'ok' : 'bad'));
+
+    var csb = document.getElementById('creditShieldBox');
+    csb.className = 'banner ' + (casc.credit80_lock_pass ? 'ok' : 'bad');
+    csb.textContent = 'AKTIF SIFIR-NAKIT HAVUZU: ' + POOL.pool_id + ' (300.00 USD, bitis ' + POOL.expires_on + ') | %80 Harcanabilir Tavan: 240.00 USD | Korunan Rezerv Tabani: 60.00 USD | ' + String(horizon) + ' Aylik Kaskad Harcamasi: ' + fmtUsdUcr(casc.horizon_spend_ucr) + ' | Kalan: ' + fmtUsdUcr(casc.remaining_ucr) + ' | 5*rem>=ini: ' + (casc.credit80_lock_pass ? 'PASS' : 'BLOCK (+' + fmtUsdUcr(casc.overage_ucr) + ' asim)') + ' | Guvenli Maks Aylik Eval: ' + casc.max_safe_monthly_evals.toLocaleString('en-US');
+
+    var mb = document.getElementById('metricBody'); clearNode(mb);
+    [
+      ['Gozlenen Tam Uyum (Po)', fmtBpsPct(aud.po_bps), 'Tam eslesen puan orani (' + String(aud.n_complete) + '/' + String(aud.n_total) + ')'],
+      ['Unweighted / Quad Cohen Kappa', fmtBpsRatio(aud.cohen_kappa_bps) + ' / ' + fmtBpsRatio(aud.kappa_quad_bps), 'Nominal & sirali (ordinal) Cohen Kappa'],
+      ['Gwet AC1 / AC2 (Paradoks Korumali)', fmtBpsRatio(aud.gwet_ac1_bps) + ' / ' + fmtBpsRatio(aud.gwet_ac2_bps), aud.paradox_flag ? 'Prevalans paradoksu aktif — AC1/AC2 birincil' : 'Dengeli marjinal dagilim'],
+      ['Krippendorff Alpha (Nom / Ord)', fmtBpsRatio(aud.alpha_nom_bps) + ' / ' + fmtBpsRatio(aud.alpha_ord_bps), 'Eksik (NA=' + String(aud.missing_rows) + ') degerlendirme destekli'],
+      ['Ikili Kapi (tau>=' + String(thresh) + ') Kappa / PABAK / Phi', fmtBpsRatio(aud.kappa_bin_bps) + ' / ' + fmtBpsRatio(aud.pabak_bin_bps) + ' / ' + fmtBpsRatio(aud.phi_bin_bps), 'PI=' + fmtBpsRatio(aud.prevalence_index_bps) + ', BI=' + fmtBpsRatio(aud.bias_index_bps)],
+      ['Tekil Cift-Hakem FAR (Tam / Kish / Naif)', fmtBpsPct(aud.far_corr_bps) + ' / ' + fmtBpsPct(aud.far_kish_bps) + ' / ' + fmtBpsPct(aud.far_naive_bps), aud.kish_anticonservative_flag ? 'DEADEND-K3: Kish anti-muhafazakar; Tam FAR zorunlu' : 'Korelasyonlu sinir'],
+      ['Best-of-5 FAR (Sidak / Union / Kish)', fmtBpsPct(aud.far_bon5_exact_sidak_bps) + ' / ' + fmtBpsPct(aud.far_bon5_union_bps) + ' / ' + fmtBpsPct(aud.far_bon5_kish_sidak_bps), 'Sidak <= Union (Lean 4 ispatli)'],
+      ['Ters-Olcek Probu (Kapsama / Uyum / MAD)', fmtBpsPct(aud.scale_reversal.coverage_bps) + ' / ' + fmtBpsPct(aud.scale_reversal.exact_match_bps) + ' / ' + fmtBpsPct(aud.scale_reversal.mad_bps), 'Fail-Closed: n_rev>=5 ve >=%20 kapsama zorunlu (' + aud.scale_reversal.status + ')']
+    ].forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.appendChild(mkCell(r[0], '')); tr.appendChild(mkCell(r[1], 'num')); tr.appendChild(mkCell(r[2], ''));
+      mb.appendChild(tr);
+    });
+
+    var cmH = document.getElementById('cmHead'); clearNode(cmH);
+    var htr = document.createElement('tr'); htr.appendChild(mkCell('A \ B', ''));
+    for (var c = 0; c <= smax; c++) htr.appendChild(mkCell('B=' + String(c), 'num'));
+    cmH.appendChild(htr);
+    var cmB = document.getElementById('cmBody'); clearNode(cmB);
+    for (var r = 0; r <= smax; r++) {
+      var tr2 = document.createElement('tr'); tr2.appendChild(mkCell('A=' + String(r), ''));
+      for (var c2 = 0; c2 <= smax; c2++) {
+        var val = aud.confusion_matrix[r][c2];
+        tr2.appendChild(mkCell(String(val), 'num' + (r === c2 ? ' diag' : (val > 0 ? ' off' : ''))));
+      }
+      cmB.appendChild(tr2);
+    }
+
+    var gb = document.getElementById('gateBody'); clearNode(gb);
+    aud.threshold_sweep.forEach(function(s){
+      var tr3 = document.createElement('tr');
+      tr3.appendChild(mkCell((s.threshold === thresh ? '[SECILI] ' : '') + String(s.threshold), 'num'));
+      tr3.appendChild(mkCell(fmtBpsPct(s.po_bps), 'num'));
+      tr3.appendChild(mkCell(fmtBpsRatio(s.kappa_bps), 'num'));
+      tr3.appendChild(mkCell(fmtBpsRatio(s.ac1_bps), 'num'));
+      tr3.appendChild(mkCell(fmtBpsRatio(s.phi_bps), 'num'));
+      tr3.appendChild(mkCell(fmtBpsPct(s.disagreement_rate_bps), 'num'));
+      gb.appendChild(tr3);
+    });
+
+    var cb = document.getElementById('cascadeBody'); clearNode(cb);
+    [
+      ['Tam Insan Uzman Degerlendirme', fmtUsdUcr(casc.full_human_ucr), fmtUsdUcr(casc.full_human_ucr * horizon), 'Referans'],
+      ['Tekil Frontier LLM Hakem (100%)', fmtUsdUcr(casc.full_s2_ucr), fmtUsdUcr(casc.full_s2_ucr * horizon), 'Standart'],
+      ['KappaGate 2-Asamali Kaskad (' + fmtBpsPct(casc.escalation_bps) + ')', fmtUsdUcr(casc.cascade_total_ucr), fmtUsdUcr(casc.horizon_spend_ucr), fmtBpsPct(casc.savings_pct_vs_s2_bps) + ' tasarruf (' + (casc.credit80_lock_pass ? '80% PASS' : '80% BLOCK') + ')']
+    ].forEach(function(r){
+      var tr4 = document.createElement('tr');
+      tr4.appendChild(mkCell(r[0], '')); tr4.appendChild(mkCell(r[1], 'num')); tr4.appendChild(mkCell(r[2], 'num')); tr4.appendChild(mkCell(r[3], 'num'));
+      cb.appendChild(tr4);
+    });
+  }
+
+  document.getElementById('btnP1').addEventListener('click', function(){ applyPreset('BLG4D2_DUAL_LLM_30'); });
+  document.getElementById('btnP2').addEventListener('click', function(){ applyPreset('PREVALENCE_PARADOX_SAFETY'); });
+  document.getElementById('btnP3').addEventListener('click', function(){ applyPreset('CLINICAL_ORDINAL_MISSING'); });
+  document.getElementById('presetSel').addEventListener('change', function(e){ applyPreset(e.target.value); });
+  ['scaleMaxIn','threshIn','p1BpsIn','p2BpsIn','evalVolIn','horizonIn','s1CostIn','s2CostIn','humanCostIn','pairsBox','revBox'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', render);
+  });
+
+  document.getElementById('btnSeal').addEventListener('click', async function(){
+    if (!lastAudit || !lastCascade) return;
+    var verd = deriveVerdict(lastAudit, lastCascade);
+    var prov = {cost_usd: '0.00 USD', finding_refs: FINDING_REFS, pool_id: POOL.pool_id, tool_version: VERSION, zero_pii: true};
+    var l0 = enc.encode(jcs({audit: lastAudit, gate_verdict: verd}));
+    var l1 = enc.encode(jcs({pairs: lastPairs, rev_pairs: lastRev}));
+    var l2 = enc.encode(jcs({cascade_and_credit_shield: lastCascade}));
+    var l3 = enc.encode(jcs(prov));
+    var lvs = [l0, l1, l2, l3];
+    var root = toHex(await mth(lvs));
+    lastReceipt = {
+      inclusion_proofs: {leaf0_audit_path: await inclusionPath(lvs, 0), leaf2_credit_path: await inclusionPath(lvs, 2)},
+      receipt_id: RECEIPT_PREFIX + root.slice(0, 12).toUpperCase(),
+      rfc6962_leaf_count: 4,
+      rfc6962_merkle_root: root,
+      rfc8785_jcs: {audit: lastAudit, cascade_and_credit_shield: lastCascade, gate_verdict: verd, pairs: lastPairs, provenance: prov, rev_pairs: lastRev},
+      server_cost_usd: '0.00 USD'
+    };
+    document.getElementById('btnDl').disabled = false;
+    var txt = JSON.stringify(lastReceipt, null, 2);
+    document.getElementById('recOut').textContent = txt;
+    document.getElementById('verifyBox').value = txt;
+  });
+
+  document.getElementById('btnDl').addEventListener('click', function(){
+    if (!lastReceipt) return;
+    var b = new Blob([JSON.stringify(lastReceipt, null, 2)], {type: 'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = lastReceipt.receipt_id + '.kappagate.json';
+    a.click();
+  });
+
+  document.getElementById('btnVerify').addEventListener('click', async function(){
+    var outEl = document.getElementById('verifyOut');
+    try {
+      var raw = document.getElementById('verifyBox').value.trim();
+      if (!raw) { outEl.textContent = 'HATA: Dogrulanacak K9KAPV12-* JSON yapistirin.'; return; }
+      if (raw.indexOf(String.fromCharCode(36)) !== -1) { outEl.textContent = 'FAIL: KURAL3_CHR36_DETECTED'; return; }
+      var rc = JSON.parse(raw);
+      var m = rc.rfc8785_jcs;
+      if (!rc.receipt_id || !rc.receipt_id.startsWith(RECEIPT_PREFIX) || rc.rfc6962_leaf_count !== 4 || rc.server_cost_usd !== '0.00 USD' || !m || !m.audit || !m.cascade_and_credit_shield) {
+        outEl.textContent = 'FAIL: MALFORMED_K9KAPV12_RECEIPT'; return;
+      }
+      var prov = {cost_usd: '0.00 USD', finding_refs: FINDING_REFS, pool_id: POOL.pool_id, tool_version: VERSION, zero_pii: true};
+      var l0 = enc.encode(jcs({audit: m.audit, gate_verdict: m.gate_verdict}));
+      var l1 = enc.encode(jcs({pairs: m.pairs, rev_pairs: m.rev_pairs}));
+      var l2 = enc.encode(jcs({cascade_and_credit_shield: m.cascade_and_credit_shield}));
+      var l3 = enc.encode(jcs(prov));
+      var root = toHex(await mth([l0, l1, l2, l3]));
+      var inc0 = await verifyInclusion(l0, 0, 4, rc.inclusion_proofs.leaf0_audit_path || [], rc.rfc6962_merkle_root);
+      var inc2 = await verifyInclusion(l2, 2, 4, rc.inclusion_proofs.leaf2_credit_path || [], rc.rfc6962_merkle_root);
+      var reAud = computeAudit(m.pairs, m.audit.scale_max, m.audit.binary_threshold, m.audit.base_err_p1_bps, m.audit.base_err_p2_bps, m.rev_pairs);
+      var sw = reAud.threshold_sweep.find(function(x){ return x.threshold === m.audit.binary_threshold; });
+      var reCasc = computeCascadeCredit80(m.cascade_and_credit_shield.monthly_evals, BigInt(m.cascade_and_credit_shield.stage1_cost_per_1k_ucr), BigInt(m.cascade_and_credit_shield.stage2_cost_per_1k_ucr), BigInt(m.cascade_and_credit_shield.human_cost_per_1k_ucr), Math.max(500, sw.disagreement_rate_bps), m.cascade_and_credit_shield.horizon_months);
+      var reVerd = deriveVerdict(reAud, reCasc);
+      var reasons = [];
+      if (root !== rc.rfc6962_merkle_root) reasons.push('RFC6962_MERKLE_ROOT_MISMATCH');
+      if (RECEIPT_PREFIX + root.slice(0, 12).toUpperCase() !== rc.receipt_id) reasons.push('RECEIPT_ID_PREFIX_MISMATCH');
+      if (!inc0) reasons.push('LEAF0_INCLUSION_PROOF_INVALID');
+      if (!inc2) reasons.push('LEAF2_INCLUSION_PROOF_INVALID');
+      if (jcs(reAud) !== jcs(m.audit)) reasons.push('AUDIT_RECOMPUTE_MISMATCH');
+      if (jcs(reCasc) !== jcs(m.cascade_and_credit_shield)) reasons.push('CASCADE_CREDIT_RECOMPUTE_MISMATCH');
+      if (jcs(reVerd) !== jcs(m.gate_verdict)) reasons.push('GATE_VERDICT_MISMATCH');
+      outEl.textContent = JSON.stringify({verified: reasons.length === 0, receipt_id: rc.receipt_id, verdict: reVerd.verdict, credit80_lock_pass: reCasc.credit80_lock_pass, leaf0_inclusion_ok: inc0, leaf2_inclusion_ok: inc2, computed_root: root, reasons: reasons}, null, 2);
+    } catch (err) {
+      outEl.textContent = 'FAIL: ' + String(err);
+    }
+  });
+
+  applyPreset('BLG4D2_DUAL_LLM_30');
+})();</script>
+</body>
+</html>

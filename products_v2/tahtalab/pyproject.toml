@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tahtalab-eudr-dds"
+version = "1.3.2"
+description = "EU Deforestation Regulation (EUDR 2023/1115, 2025/2650 & 2025/1093) TRACES NT DDS + Art. 4a Simplified Declaration Exporter, RFC 7946 Validator, Multi-Lot Geodesic Overlap & Sustainable Yield Auditor, Chain-of-Custody Mass-Balance Lineage Ledger, and SARIF 2.1.0 CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+tahtalab-eudr-cli = "tahtalab_eudr_dds_exporter:main"
+tahtalab-eudr-2025-cli = "tahtalab_eudr_2025_2650_engine:main"
+tahtalab-eudr-batch-cli = "tahtalab_eudr_batch_yield_overlap_auditor:main"
+tahtalab-eudr-coc-cli = "tahtalab_eudr_coc_lineage_ledger:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "tahtalab_eudr_2025_2650_engine",
+    "tahtalab_eudr_batch_yield_overlap_auditor",
+    "tahtalab_eudr_coc_lineage_ledger",
+    "tahtalab_eudr_dds_exporter",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

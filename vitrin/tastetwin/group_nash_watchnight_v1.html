@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-HSf81wZPorfPV5i5vH9jkSksRxLOqMmVPn8/nxBmu0c='; style-src-elem 'sha256-HSf81wZPorfPV5i5vH9jkSksRxLOqMmVPn8/nxBmu0c='; style-src-attr 'none'; script-src 'sha256-C/EyhTk2sl3q9dR+y9Zznjrr4gcvUGGGC1QJ5xRKakw='; script-src-elem 'sha256-C/EyhTk2sl3q9dR+y9Zznjrr4gcvUGGGC1QJ5xRKakw='; script-src-attr 'none'; img-src 'self' data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+  <title>TasteTwin Grup Film Gecesi ve EU-14 Alerjen-Guvenli Grup Tadim Nash Secici Vitrini (v1.0)</title>
+  <style>:root {
+  --bg: #070d19;
+  --panel: #0f182b;
+  --panel-alt: #0a1222;
+  --ink: #e6eefc;
+  --muted: #94a3b8;
+  --line: #223255;
+  --acc: #38bdf8;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.45;
+}
+.wrap { max-width: 1260px; margin: 0 auto; }
+header {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--acc);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.badge-ok {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--ok);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.badge-violet {
+  background: rgba(167, 139, 250, 0.15);
+  color: var(--violet);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+h1 { margin: 0 0 6px; font-size: 1.28rem; }
+h2 { margin: 0 0 10px; font-size: 1.02rem; color: #cbd5e1; }
+h3 { margin: 0 0 6px; font-size: 0.9rem; color: var(--acc); }
+.sub { margin: 0; color: var(--muted); font-size: 0.83rem; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+button {
+  background: #1a2742;
+  color: var(--ink);
+  border: 1px solid #334875;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+button:hover { border-color: var(--acc); }
+button.pri { background: var(--acc); color: #041224; border-color: var(--acc); }
+button.ok { background: var(--ok); color: #042115; border-color: var(--ok); }
+button.warn { background: var(--warn); color: #241402; border-color: var(--warn); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 14px;
+}
+.grid-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.grid-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.grid-guests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 12px;
+}
+.guest-card {
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.guest-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.kpi {
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.kpi-lbl { font-size: 0.72rem; color: var(--muted); }
+.kpi-val {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--acc);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.ok-txt { color: var(--ok); }
+.warn-txt { color: var(--warn); }
+.bad-txt { color: var(--bad); }
+label {
+  display: block;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  margin: 5px 0 2px;
+  font-weight: 600;
+}
+input[type="text"], select {
+  width: 100%;
+  background: #070e1c;
+  color: var(--ink);
+  border: 1px solid #2b3e68;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+}
+input[type="range"] { width: 100%; margin: 2px 0; }
+.axis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.chip-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid #27385e;
+  background: #081020;
+  font-size: 0.71rem;
+  font-weight: 500;
+  margin: 0;
+  cursor: pointer;
+}
+.alert {
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 0.81rem;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  background: var(--panel-alt);
+}
+.alert-ok {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.11);
+  color: #bbf7d0;
+}
+.alert-warn {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+}
+.alert-bad {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.77rem;
+  margin-top: 6px;
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 6px;
+  text-align: left;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+th { color: var(--muted); font-weight: 600; background: #0a1222; }
+tr.row-win { background: rgba(16, 185, 129, 0.09); }
+tr.row-trap { background: rgba(245, 158, 11, 0.08); }
+tr.row-veto { opacity: 0.68; }
+.pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+.pill-win { background: rgba(16, 185, 129, 0.2); color: var(--ok); }
+.pill-trap { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
+.pill-ok { background: rgba(56, 189, 248, 0.16); color: var(--acc); }
+.pill-veto { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+meter { width: 84px; height: 12px; vertical-align: middle; margin-right: 5px; }
+pre {
+  background: #060b15;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px;
+  overflow: auto;
+  font-size: 0.74rem;
+  max-height: 320px;
+  color: #dbeafe;
+  margin: 8px 0 0;
+}
+footer {
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badges">
+        <span class="badge">TasteTwin Grup Nash v1.0 (alplab-vitrin Hazir)</span>
+        <span class="badge badge-ok">2..6 Konuk + EU-14 Birlesim Vetosu + TT007 Vendi</span>
+        <span class="badge badge-violet">BigInt Tamsayi Nash vs Aritmetik Ortalama + Rawlsian Leximin</span>
+        <span class="badge badge-ok">Strict-CSP3 SHA-256 + WebCrypto Makbuz | 0.0000 USD</span>
+      </div>
+      <h1>TasteTwin Grup Film Gecesi &amp; Alerjen-Guvenli Grup Tadim Nash Secici Vitrini</h1>
+      <p class="sub">Canli TasteTwin watch-together.ts yalniz 2 kisilik iken, bu tek-dosya cevrimdisi vitrin 2..6 arkadas/konuk icin izlenen film, sure tavani, kisi basi USD butce ve EU 1169/2011 14-alerjen kati birlesim vetosu altinda Tamsayi Nash Pazarlik Carpimi, Aritmetik Ortalama sapma analizi ve Rawlsian Leximin yedek kuralini calistirir (yalniz createElement + textContent Guvenli DOM).</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. Hazir Grup Senaryolari, Konuk Sayisi (2..6) ve Birlesim Veto Kisitlari</h2>
+        <div class="bar">
+          <button type="button" id="btnScenario1" class="pri">Senaryo 1: Kutupsal Tuzak (Nash != Ortalama)</button>
+          <button type="button" id="btnScenario2" class="warn">Senaryo 2: Sifir Fazla (Rawlsian Leximin Devrede)</button>
+          <button type="button" id="btnScenario3">Senaryo 3: 5 Konuk + Coklu EU-14 &amp; Izlenen Vetosu</button>
+          <button type="button" id="btnAddGuest" class="ok">+ Konuk Ekle (Maks 6)</button>
+          <button type="button" id="btnRemGuest">- Son Konugu Cikar (Min 2)</button>
+        </div>
+        <div class="grid-controls">
+          <div>
+            <label for="slRuntime">Film Sure Tavani: <span id="spRuntime">135 dk</span></label>
+            <input type="range" id="slRuntime" min="95" max="175" step="5" value="135">
+          </div>
+          <div>
+            <label for="slBudget">Kisi Basi Tadim Butce Tavani: <span id="spBudget">12.00 USD</span></label>
+            <input type="range" id="slBudget" min="600" max="1600" step="25" value="1200">
+          </div>
+          <div>
+            <label class="chip-lbl" for="cbWatchedVeto">
+              <input type="checkbox" id="cbWatchedVeto" checked>
+              Izlenen Film Birlesim Vetosu (Herhangi Biri Izlediyse Ele)
+            </label>
+          </div>
+          <div>
+            <label class="chip-lbl" for="cbEu14Strict">
+              <input type="checkbox" id="cbEu14Strict" checked>
+              EU-14 Kati Veto (may_contain Iz Bulasma + TT005 Beyansiz Reddi)
+            </label>
+          </div>
+        </div>
+        <div id="unionSummary" class="alert">Yukleniyor...</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Grup Karar Ozeti: Tamsayi Nash Pazarlik Carpimi vs Aritmetik Ortalama &amp; Leximin</h2>
+        <div class="grid-kpis">
+          <div class="kpi">
+            <div class="kpi-lbl">Aktif Grup &amp; Aday Havuzu</div>
+            <div class="kpi-val" id="kpiGuests">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Aktif Karar Kurali</div>
+            <div class="kpi-val ok-txt" id="kpiRule">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Secilen Film + Tadim Paketi</div>
+            <div class="kpi-val ok-txt" id="kpiWinner">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Nash vs Aritmetik Ortalama</div>
+            <div class="kpi-val" id="kpiDivergence">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Uygun Havuz Vendi Cesitlilik</div>
+            <div class="kpi-val" id="kpiVendi">-</div>
+          </div>
+        </div>
+        <div id="decisionBanner" class="alert alert-ok">Hesaplaniyor...</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kod / Sure / USD</th>
+                <th>Film &amp; Eslesen Tadim Menusu (EU-14 Beyani)</th>
+                <th>Durum / Veto Kodu</th>
+                <th>Konuk Faydalari u_i (Fazla s_i)</th>
+                <th>BigInt Nash Carpimi</th>
+                <th>Aritmetik Ortalama</th>
+                <th>Rawlsian Leximin Vektoru</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Konuk Profilleri (2..6 Arkadas: 6D Zevk Vektoru, Izlenenler ve EU-14 Alerjenler)</h2>
+        <div id="guestGrid" class="grid-guests"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. WebCrypto SHA-256 + RFC 8785 JCS Deterministik Grup Karar Makbuzu</h2>
+        <div class="bar">
+          <button type="button" id="btnSealReceipt" class="ok">WebCrypto SHA-256 Ile Muhurle</button>
+          <button type="button" id="btnVerifyReceipt" class="pri">Makbuzu Yeniden Dogrula</button>
+          <button type="button" id="btnDownloadReceipt">JSON Karar Makbuzunu Indir</button>
+        </div>
+        <div id="receiptBanner" class="alert alert-ok">WebCrypto SHA-256 makbuzu hazirlaniyor...</div>
+        <pre id="receiptPre"></pre>
+      </section>
+    </main>
+
+    <footer>
+      AlpLab KONU-9 TasteTwin Grup Nash Secici Vitrini v1.0 | Sifir Dis Bagimlilik, Sifir Harici CDN, Strict-CSP3 SHA-256 Kilitli, Sunucu Maliyeti: 0.0000 USD.
+    </footer>
+  </div>
+  <script>(function () {
+  'use strict';
+
+  var SCHEMA_ID = 'alplab.tastetwin.group_nash_watchnight.v1';
+  var SERVER_COST_USD = '0.0000 USD';
+  var BPS = 10000;
+  var MIN_GUESTS = 2;
+  var MAX_GUESTS = 6;
+
+  var AXES = [
+    { key: 'citrus_tempo', label: '1. Tempo / Narenciye' },
+    { key: 'roast_noir', label: '2. Atmosfer / Kavruk' },
+    { key: 'sweet_warmth', label: '3. Duygu / Kakao' },
+    { key: 'floral_arthouse', label: '4. Sanat / Bitkisel' },
+    { key: 'spice_thrill', label: '5. Gerilim / Baharat' },
+    { key: 'umami_depth', label: '6. Derinlik / Umami' }
+  ];
+
+  var EU14_ALLERGENS = [
+    { id: 'gluten', label: 'Gluten' },
+    { id: 'kabuklular', label: 'Kabuklular' },
+    { id: 'yumurta', label: 'Yumurta' },
+    { id: 'balik', label: 'Balik' },
+    { id: 'yer_fistigi', label: 'Yer Fistigi' },
+    { id: 'soya', label: 'Soya' },
+    { id: 'sut_laktoz', label: 'Sut/Laktoz' },
+    { id: 'sert_kabuklu_yemis', label: 'Sert Kabuklu Yemis' },
+    { id: 'kereviz', label: 'Kereviz' },
+    { id: 'hardal', label: 'Hardal' },
+    { id: 'susam', label: 'Susam' },
+    { id: 'kukurt_dioksit_sulfit', label: 'Sulfit/SO2' },
+    { id: 'aci_bakla', label: 'Aci Bakla' },
+    { id: 'yumusakcalar', label: 'Yumusakcalar' }
+  ];
+
+  var ARCHETYPES = {
+    aksiyon_noir: { label: 'Aksiyon & Kara-Noir Tutkunu', vec: [98, 95, 8, 12, 96, 24] },
+    sicak_sanat: { label: 'Sicak Sanat & Poetika', vec: [12, 14, 94, 92, 6, 86] },
+    dengeli_uzlasi: { label: 'Dengeli Bilimkurgu & Uzlasi', vec: [66, 62, 66, 60, 56, 72] },
+    gerilim_umami: { label: 'Psikolojik Gerilim & Umami', vec: [52, 84, 22, 58, 88, 90] },
+    festival_kesif: { label: 'Festival Kesif & Narenciye', vec: [82, 34, 68, 88, 30, 76] },
+    klasik_epik: { label: 'Klasik Epik & Kavruk Govde', vec: [44, 78, 60, 48, 52, 88] }
+  };
+
+  var CATALOG = [
+    {
+      id: 'WN-01',
+      film: 'Gece Kuryesi: Neon Hat',
+      year: 2024,
+      runtime_min: 118,
+      menu: 'Acili Biberli Kavruk Misir & Yuzu Soda',
+      price_cents_usd: 850,
+      vec: [99, 94, 8, 12, 96, 22],
+      allergens: [],
+      may_contain: [],
+      allergen_declared: true
+    },
+    {
+      id: 'WN-02',
+      film: 'Yildizlararasi Kutuphane',
+      year: 2025,
+      runtime_min: 124,
+      menu: 'Bergamotlu Nohut Kitiri & Yasemin Soguk Demleme',
+      price_cents_usd: 925,
+      vec: [66, 60, 66, 62, 54, 72],
+      allergens: [],
+      may_contain: [],
+      allergen_declared: true
+    },
+    {
+      id: 'WN-03',
+      film: 'Sonbahar Sonati: Kiyida',
+      year: 2023,
+      runtime_min: 114,
+      menu: 'Bitter Kakao Hurma Trufu & Papatya Infuzyon',
+      price_cents_usd: 875,
+      vec: [16, 18, 95, 90, 8, 84],
+      allergens: [],
+      may_contain: ['sert_kabuklu_yemis'],
+      allergen_declared: true
+    },
+    {
+      id: 'WN-04',
+      film: 'Kuzey Istasyonu Sifresi',
+      year: 2024,
+      runtime_min: 128,
+      menu: 'Kavrulmus Susamli Miso Kraker & Zencefil Tonik',
+      price_cents_usd: 990,
+      vec: [58, 82, 28, 56, 86, 88],
+      allergens: ['soya', 'susam', 'gluten'],
+      may_contain: ['hardal'],
+      allergen_declared: true
+    },
+    {
+      id: 'WN-05',
+      film: 'Akdeniz Ruzgari: Besinci Mevsim',
+      year: 2025,
+      runtime_min: 106,
+      menu: 'Zeytinyagli Kekikli Misir Kitiri & Mandalina Sorbe',
+      price_cents_usd: 780,
+      vec: [74, 42, 72, 78, 36, 68],
+      allergens: [],
+      may_contain: [],
+      allergen_declared: true
+    },
+    {
+      id: 'WN-06',
+      film: 'Meridyen 166: Uzun Gece',
+      year: 2022,
+      runtime_min: 162,
+      menu: 'Fistik Ezmeli Tuzlu Karamel Bar & Espresso',
+      price_cents_usd: 1150,
+      vec: [62, 76, 70, 52, 64, 86],
+      allergens: ['yer_fistigi', 'sut_laktoz'],
+      may_contain: ['soya'],
+      allergen_declared: true
+    },
+    {
+      id: 'WN-07',
+      film: 'Kiyamet Sonrasi Botanik',
+      year: 2025,
+      runtime_min: 121,
+      menu: 'Kereviz Tohumlu Deniz Yosunu Cipsi & Yesil Elma',
+      price_cents_usd: 1380,
+      vec: [60, 56, 48, 84, 50, 80],
+      allergens: ['kereviz'],
+      may_contain: ['balik'],
+      allergen_declared: true
+    },
+    {
+      id: 'WN-08',
+      film: 'Gizli Salon: Acik Bufe',
+      year: 2024,
+      runtime_min: 112,
+      menu: 'Etiketsiz Acik Bufe Karisik Tadim Tabagi',
+      price_cents_usd: 700,
+      vec: [68, 64, 64, 62, 58, 70],
+      allergens: [],
+      may_contain: [],
+      allergen_declared: false
+    }
+  ];
+
+  var state = {
+    scenario_id: 'SCENARIO_1_POLARIZATION_TRAP',
+    max_runtime_min: 135,
+    max_budget_cents_usd: 1200,
+    enforce_watched_veto: true,
+    enforce_eu14_strict: true,
+    guests: [],
+    seal_seq: 0,
+    last_outcome: null,
+    last_receipt: null
+  };
+
+  var enc = new TextEncoder();
+
+  var SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+
+  function rotr(x, n) {
+    return (x >>> n) | (x << (32 - n));
+  }
+
+  function sha256SyncBytes(bytes) {
+    var H = new Uint32Array([
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ]);
+    var l = bytes.length;
+    var bitLen = l * 8;
+    var padLen = ((l + 9 + 63) >> 6) * 64;
+    var buf = new Uint8Array(padLen);
+    buf.set(bytes);
+    buf[l] = 0x80;
+    var dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 4294967296), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    var W = new Uint32Array(64);
+    for (var o = 0; o < padLen; o += 64) {
+      for (var i = 0; i < 16; i++) {
+        W[i] = dv.getUint32(o + i * 4, false);
+      }
+      for (var j = 16; j < 64; j++) {
+        var s0 = rotr(W[j - 15], 7) ^ rotr(W[j - 15], 18) ^ (W[j - 15] >>> 3);
+        var s1 = rotr(W[j - 2], 17) ^ rotr(W[j - 2], 19) ^ (W[j - 2] >>> 10);
+        W[j] = (W[j - 16] + s0 + W[j - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3];
+      var e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + SHA256_K[t] + W[t]) >>> 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+      H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+      H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    var out = new Uint8Array(32);
+    var odv = new DataView(out.buffer);
+    for (var k = 0; k < 8; k++) {
+      odv.setUint32(k * 4, H[k], false);
+    }
+    return out;
+  }
+
+  function toHex(u8) {
+    var s = '';
+    for (var i = 0; i < u8.length; i++) {
+      var h = u8[i].toString(16);
+      s += (h.length === 1 ? '0' + h : h);
+    }
+    return s;
+  }
+
+  function computeWebCryptoSha256Hex(bytes) {
+    var syncHex = toHex(sha256SyncBytes(bytes));
+    var cryptoObj = (typeof globalThis !== 'undefined' && globalThis.crypto) ? globalThis.crypto : null;
+    if (cryptoObj && cryptoObj.subtle && typeof cryptoObj.subtle.digest === 'function') {
+      return cryptoObj.subtle.digest('SHA-256', bytes).then(function (buf) {
+        var webHex = toHex(new Uint8Array(buf));
+        if (webHex !== syncHex) {
+          throw new Error('WEBCRYPTO_SYNC_SHA256_PARITY_MISMATCH');
+        }
+        return { hex: webHex, engine: 'WebCrypto-Subtle-SHA256+SyncParity' };
+      });
+    }
+    return Promise.resolve({ hex: syncHex, engine: 'Deterministic-SHA256-Fallback' });
+  }
+
+  function utf16Cmp(a, b) {
+    var n = Math.min(a.length, b.length);
+    for (var i = 0; i < n; i++) {
+      var d = a.charCodeAt(i) - b.charCodeAt(i);
+      if (d !== 0) { return d; }
+    }
+    return a.length - b.length;
+  }
+
+  function jcsSerialize(v) {
+    if (v === null) { return 'null'; }
+    if (typeof v === 'number') {
+      if (!Number.isFinite(v)) { throw new Error('JCS_NON_FINITE_NUMBER'); }
+      return Object.is(v, -0) ? '0' : JSON.stringify(v);
+    }
+    if (typeof v !== 'object') { return JSON.stringify(v); }
+    if (Array.isArray(v)) {
+      return '[' + v.map(jcsSerialize).join(',') + ']';
+    }
+    var keys = Object.keys(v).sort(utf16Cmp);
+    var parts = [];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (v[k] !== undefined) {
+        parts.push(JSON.stringify(k) + ':' + jcsSerialize(v[k]));
+      }
+    }
+    return '{' + parts.join(',') + '}';
+  }
+
+  function sanitizeAlias(raw, idx) {
+    var s = String(raw == null ? '' : raw).trim();
+    var out = '';
+    for (var i = 0; i < s.length && out.length < 24; i++) {
+      var cc = s.charCodeAt(i);
+      if (cc === 36 || cc === 60 || cc === 62 || cc === 64) {
+        continue;
+      }
+      if (cc >= 32 && cc !== 127) {
+        out += s.charAt(i);
+      }
+    }
+    return out.length > 0 ? out : ('Konuk-' + String(idx + 1));
+  }
+
+  function fmtUsdCents(cents) {
+    var whole = Math.floor(cents / 100);
+    var rem = Math.abs(cents % 100);
+    return String(whole) + '.' + (rem < 10 ? '0' + String(rem) : String(rem)) + ' USD';
+  }
+
+  function clearNode(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  function makeEl(tag, cls, txt) {
+    var el = document.createElement(tag);
+    if (cls) { el.className = cls; }
+    if (txt !== undefined && txt !== null) { el.textContent = String(txt); }
+    return el;
+  }
+
+  function cloneGuest(g) {
+    return {
+      alias: g.alias,
+      archetype: g.archetype,
+      disagreement: g.disagreement,
+      vec: g.vec.slice(),
+      watched: g.watched.slice(),
+      allergens: g.allergens.slice()
+    };
+  }
+
+  function loadScenario(kind) {
+    state.scenario_id = kind;
+    if (kind === 'SCENARIO_1_POLARIZATION_TRAP') {
+      state.max_runtime_min = 135;
+      state.max_budget_cents_usd = 1200;
+      state.enforce_watched_veto = true;
+      state.enforce_eu14_strict = true;
+      state.guests = [
+        {
+          alias: 'Alp',
+          archetype: 'aksiyon_noir',
+          disagreement: 8,
+          vec: [98, 95, 8, 12, 96, 24],
+          watched: [],
+          allergens: ['yer_fistigi', 'gluten']
+        },
+        {
+          alias: 'Deniz',
+          archetype: 'aksiyon_noir',
+          disagreement: 8,
+          vec: [96, 92, 10, 14, 94, 26],
+          watched: [],
+          allergens: []
+        },
+        {
+          alias: 'Ece',
+          archetype: 'sicak_sanat',
+          disagreement: 8,
+          vec: [12, 14, 94, 92, 6, 86],
+          watched: ['WN-05'],
+          allergens: ['sert_kabuklu_yemis']
+        }
+      ];
+    } else if (kind === 'SCENARIO_2_LEXIMIN_FALLBACK') {
+      state.max_runtime_min = 135;
+      state.max_budget_cents_usd = 1200;
+      state.enforce_watched_veto = true;
+      state.enforce_eu14_strict = true;
+      state.guests = [
+        {
+          alias: 'Alp',
+          archetype: 'aksiyon_noir',
+          disagreement: 74,
+          vec: [98, 95, 8, 12, 96, 24],
+          watched: [],
+          allergens: ['gluten']
+        },
+        {
+          alias: 'Deniz',
+          archetype: 'sicak_sanat',
+          disagreement: 74,
+          vec: [12, 14, 94, 92, 6, 86],
+          watched: [],
+          allergens: ['susam']
+        },
+        {
+          alias: 'Ece',
+          archetype: 'gerilim_umami',
+          disagreement: 74,
+          vec: [52, 84, 22, 58, 88, 90],
+          watched: [],
+          allergens: []
+        },
+        {
+          alias: 'Mert',
+          archetype: 'festival_kesif',
+          disagreement: 74,
+          vec: [82, 34, 68, 88, 30, 76],
+          watched: ['WN-03'],
+          allergens: []
+        }
+      ];
+    } else {
+      state.max_runtime_min = 130;
+      state.max_budget_cents_usd = 1050;
+      state.enforce_watched_veto = true;
+      state.enforce_eu14_strict = true;
+      state.guests = [
+        {
+          alias: 'Alp',
+          archetype: 'dengeli_uzlasi',
+          disagreement: 20,
+          vec: [66, 62, 66, 60, 56, 72],
+          watched: ['WN-01'],
+          allergens: ['yer_fistigi']
+        },
+        {
+          alias: 'Deniz',
+          archetype: 'festival_kesif',
+          disagreement: 20,
+          vec: [82, 34, 68, 88, 30, 76],
+          watched: [],
+          allergens: ['sut_laktoz']
+        },
+        {
+          alias: 'Ece',
+          archetype: 'sicak_sanat',
+          disagreement: 20,
+          vec: [12, 14, 94, 92, 6, 86],
+          watched: [],
+          allergens: ['gluten', 'sert_kabuklu_yemis']
+        },
+        {
+          alias: 'Mert',
+          archetype: 'gerilim_umami',
+          disagreement: 20,
+          vec: [52, 84, 22, 58, 88, 90],
+          watched: ['WN-04'],
+          allergens: ['susam']
+        },
+        {
+          alias: 'Zeynep',
+          archetype: 'klasik_epik',
+          disagreement: 20,
+          vec: [44, 78, 60, 48, 52, 88],
+          watched: [],
+          allergens: ['kereviz']
+        }
+      ];
+    }
+  }
+
+  function scoreUtility100(guestVec, itemVec) {
+    var dp = 0, nq = 0, nv = 0, l1 = 0;
+    for (var i = 0; i < 6; i++) {
+      var q = guestVec[i];
+      var v = itemVec[i];
+      dp += q * v;
+      nq += q * q;
+      nv += v * v;
+      l1 += Math.abs(q - v);
+    }
+    var cosSqBps = (nq > 0 && nv > 0) ? Math.floor((dp * dp * BPS) / (nq * nv)) : 0;
+    var l1SimBps = Math.floor(((600 - l1) * BPS) / 600);
+    var hybridBps = Math.floor((65 * cosSqBps + 35 * l1SimBps) / 100);
+    return Math.max(0, Math.min(100, Math.floor((hybridBps + 50) / 100)));
+  }
+
+  function compareLeximin(vecA, vecB) {
+    var n = Math.min(vecA.length, vecB.length);
+    for (var i = 0; i < n; i++) {
+      if (vecA[i] !== vecB[i]) {
+        return vecA[i] - vecB[i];
+      }
+    }
+    return 0;
+  }
+
+  function computeCenteredDampedVs2Bps(items) {
+    var m = items.length;
+    if (m <= 1) { return 10000; }
+    var valid = [];
+    for (var i = 0; i < m; i++) {
+      var v = items[i].vec;
+      var normSq = 0;
+      for (var d = 0; d < 6; d++) { normSq += v[d] * v[d]; }
+      if (normSq > 0) {
+        var inv = 1 / Math.sqrt(normSq);
+        var u = [];
+        for (var d2 = 0; d2 < 6; d2++) { u.push(v[d2] * inv); }
+        valid.push(u);
+      }
+    }
+    var n = valid.length;
+    if (n <= 1) { return 10000; }
+    var mean = [0, 0, 0, 0, 0, 0];
+    for (var a = 0; a < n; a++) {
+      for (var d3 = 0; d3 < 6; d3++) { mean[d3] += valid[a][d3] / n; }
+    }
+    var centered = [];
+    for (var a2 = 0; a2 < n; a2++) {
+      var cv = [0, 0, 0, 0, 0, 0];
+      var cn = 0;
+      for (var d4 = 0; d4 < 6; d4++) {
+        cv[d4] = valid[a2][d4] - mean[d4];
+        cn += cv[d4] * cv[d4];
+      }
+      if (cn > 1e-12) {
+        var cinv = 1 / Math.sqrt(cn);
+        for (var d5 = 0; d5 < 6; d5++) { cv[d5] *= cinv; }
+        centered.push(cv);
+      }
+    }
+    if (centered.length <= 1) { return 10000; }
+    var nc = centered.length;
+    var frobSq = 0;
+    for (var r = 0; r < nc; r++) {
+      for (var c = 0; c < nc; c++) {
+        var dot = 0;
+        for (var d6 = 0; d6 < 6; d6++) { dot += centered[r][d6] * centered[c][d6]; }
+        var kij = dot / nc;
+        frobSq += kij * kij;
+      }
+    }
+    var vs2 = frobSq > 0 ? (1 / frobSq) : 1;
+    var dists = [];
+    for (var p = 0; p < n; p++) {
+      for (var q = p + 1; q < n; q++) {
+        var sq = 0;
+        for (var d7 = 0; d7 < 6; d7++) {
+          var diff = valid[p][d7] - valid[q][d7];
+          sq += diff * diff;
+        }
+        dists.push(Math.sqrt(sq));
+      }
+    }
+    dists.sort(function (x, y) { return x - y; });
+    var mid = Math.floor(dists.length / 2);
+    var medPw = (dists.length % 2 === 1) ? dists[mid] : 0.5 * (dists[mid - 1] + dists[mid]);
+    var tau = 0.25;
+    var factor = Math.min(1, (medPw / tau) * (medPw / tau));
+    var damped = 1 + (vs2 - 1) * factor;
+    return Math.round(damped * 10000);
+  }
+
+  function computeGroupChoice() {
+    var k = state.guests.length;
+    var allergenSet = {};
+    var watchedSet = {};
+    for (var gi = 0; gi < k; gi++) {
+      var g = state.guests[gi];
+      g.alias = sanitizeAlias(g.alias, gi);
+      for (var ai = 0; ai < g.allergens.length; ai++) {
+        allergenSet[g.allergens[ai]] = true;
+      }
+      for (var wi = 0; wi < g.watched.length; wi++) {
+        watchedSet[g.watched[wi]] = true;
+      }
+    }
+    var groupAllergens = Object.keys(allergenSet).sort();
+    var groupWatched = Object.keys(watchedSet).sort();
+
+    var candidates = [];
+    var feasible = [];
+
+    for (var ci = 0; ci < CATALOG.length; ci++) {
+      var item = CATALOG[ci];
+      var vetoReasons = [];
+
+      if (state.enforce_eu14_strict && !item.allergen_declared) {
+        vetoReasons.push('VETO:TT005_BEYANSIZ_ALERJEN');
+      }
+      var directHits = [];
+      for (var da = 0; da < item.allergens.length; da++) {
+        if (allergenSet[item.allergens[da]]) {
+          directHits.push(item.allergens[da]);
+        }
+      }
+      if (directHits.length > 0) {
+        vetoReasons.push('VETO:EU14_DOGRUDAN(' + directHits.join(',') + ')');
+      }
+      if (state.enforce_eu14_strict) {
+        var traceHits = [];
+        for (var ta = 0; ta < item.may_contain.length; ta++) {
+          if (allergenSet[item.may_contain[ta]]) {
+            traceHits.push(item.may_contain[ta]);
+          }
+        }
+        if (traceHits.length > 0) {
+          vetoReasons.push('VETO:EU14_IZ_BULASMA(' + traceHits.join(',') + ')');
+        }
+      }
+      if (state.enforce_watched_veto && watchedSet[item.id]) {
+        vetoReasons.push('VETO:IZLENEN_FILM_BIRLESIMI');
+      }
+      if (item.runtime_min > state.max_runtime_min) {
+        vetoReasons.push('VETO:SURE_TAVANI(' + String(item.runtime_min) + '>' + String(state.max_runtime_min) + 'dk)');
+      }
+      if (item.price_cents_usd > state.max_budget_cents_usd) {
+        vetoReasons.push('VETO:BUTCE_TAVANI');
+      }
+
+      var utilities = [];
+      var surpluses = [];
+      var sumU = 0;
+      var nashProd = 1n;
+      for (var g2 = 0; g2 < k; g2++) {
+        var u = scoreUtility100(state.guests[g2].vec, item.vec);
+        var d = state.guests[g2].disagreement;
+        var s = u > d ? (u - d) : 0;
+        utilities.push(u);
+        surpluses.push(s);
+        sumU += u;
+        nashProd = nashProd * BigInt(s);
+      }
+      var leximinVec = utilities.slice().sort(function (x, y) { return x - y; });
+      var meanCentipoints = Math.floor((sumU * 100) / k);
+
+      var row = {
+        item: item,
+        vetoed: vetoReasons.length > 0,
+        veto_reasons: vetoReasons,
+        utilities: utilities,
+        surpluses: surpluses,
+        sum_u: sumU,
+        mean_centipoints: meanCentipoints,
+        nash_product: nashProd,
+        nash_product_str: nashProd.toString(),
+        leximin_vec: leximinVec,
+        min_u: leximinVec[0]
+      };
+      candidates.push(row);
+      if (!row.vetoed) {
+        feasible.push(row);
+      }
+    }
+
+    var maxNash = 0n;
+    for (var fi = 0; fi < feasible.length; fi++) {
+      if (feasible[fi].nash_product > maxNash) {
+        maxNash = feasible[fi].nash_product;
+      }
+    }
+
+    var selectionRule = 'NO_FEASIBLE_CANDIDATE';
+    var winner = null;
+    var meanWinner = null;
+
+    if (feasible.length > 0) {
+      var byMean = feasible.slice().sort(function (a, b) {
+        if (b.sum_u !== a.sum_u) { return b.sum_u - a.sum_u; }
+        var lx = compareLeximin(b.leximin_vec, a.leximin_vec);
+        if (lx !== 0) { return lx; }
+        return a.item.id < b.item.id ? -1 : 1;
+      });
+      meanWinner = byMean[0];
+
+      if (maxNash > 0n) {
+        selectionRule = 'NASH_BARGAINING_EXACT_BIGINT';
+        var byNash = feasible.slice().sort(function (a, b) {
+          if (b.nash_product !== a.nash_product) {
+            return b.nash_product > a.nash_product ? 1 : -1;
+          }
+          var lx2 = compareLeximin(b.leximin_vec, a.leximin_vec);
+          if (lx2 !== 0) { return lx2; }
+          return a.item.id < b.item.id ? -1 : 1;
+        });
+        winner = byNash[0];
+      } else {
+        selectionRule = 'RAWLSIAN_LEXIMIN_FALLBACK';
+        var byLex = feasible.slice().sort(function (a, b) {
+          var lx3 = compareLeximin(b.leximin_vec, a.leximin_vec);
+          if (lx3 !== 0) { return lx3; }
+          if (b.sum_u !== a.sum_u) { return b.sum_u - a.sum_u; }
+          return a.item.id < b.item.id ? -1 : 1;
+        });
+        winner = byLex[0];
+      }
+    }
+
+    var feasibleItems = feasible.map(function (r) { return r.item; });
+    var dampedVs2Bps = computeCenteredDampedVs2Bps(feasibleItems);
+
+    return {
+      guest_count: k,
+      group_allergens: groupAllergens,
+      group_watched: groupWatched,
+      feasible_count: feasible.length,
+      vetoed_count: candidates.length - feasible.length,
+      selection_rule: selectionRule,
+      max_nash_str: maxNash.toString(),
+      winner: winner,
+      mean_winner: meanWinner,
+      nash_vs_mean_diverged: Boolean(winner && meanWinner && winner.item.id !== meanWinner.item.id),
+      damped_vs2_bps: dampedVs2Bps,
+      rows: candidates
+    };
+  }
+
+  function buildReceiptPayload(outc, seq) {
+    return {
+      schema: SCHEMA_ID,
+      seal_seq: seq,
+      scenario_id: state.scenario_id,
+      guest_count: outc.guest_count,
+      guests: state.guests.map(function (g) {
+        return {
+          alias: g.alias,
+          disagreement: g.disagreement,
+          vec6: g.vec.slice(),
+          watched: g.watched.slice().sort(),
+          eu14_allergens: g.allergens.slice().sort()
+        };
+      }),
+      constraints: {
+        max_runtime_min: state.max_runtime_min,
+        max_budget_usd: fmtUsdCents(state.max_budget_cents_usd),
+        enforce_watched_union_veto: state.enforce_watched_veto,
+        enforce_eu14_strict_veto: state.enforce_eu14_strict,
+        group_allergen_union: outc.group_allergens,
+        group_watched_union: outc.group_watched
+      },
+      decision: {
+        selection_rule: outc.selection_rule,
+        feasible_count: outc.feasible_count,
+        vetoed_count: outc.vetoed_count,
+        winner_id: outc.winner ? outc.winner.item.id : null,
+        winner_film: outc.winner ? outc.winner.item.film : null,
+        winner_menu: outc.winner ? outc.winner.item.menu : null,
+        winner_price_usd: outc.winner ? fmtUsdCents(outc.winner.item.price_cents_usd) : null,
+        winner_nash_product: outc.winner ? outc.winner.nash_product_str : '0',
+        winner_leximin_vector: outc.winner ? outc.winner.leximin_vec : [],
+        arithmetic_mean_winner_id: outc.mean_winner ? outc.mean_winner.item.id : null,
+        nash_vs_mean_diverged: outc.nash_vs_mean_diverged,
+        feasible_damped_vs2_bps: outc.damped_vs2_bps
+      },
+      vetoed_bundles: outc.rows.filter(function (r) { return r.vetoed; }).map(function (r) {
+        return { id: r.item.id, reasons: r.veto_reasons };
+      }),
+      server_cost_usd: SERVER_COST_USD
+    };
+  }
+
+  function sealCurrentDecision() {
+    var outc = state.last_outcome || computeGroupChoice();
+    state.last_outcome = outc;
+    var mySeq = ++state.seal_seq;
+    var payload = buildReceiptPayload(outc, mySeq);
+    var canonicalStr = jcsSerialize(payload);
+    var bytes = enc.encode(canonicalStr);
+    return computeWebCryptoSha256Hex(bytes).then(function (dig) {
+      var receiptId = 'TTGN1-' + dig.hex.slice(0, 12).toUpperCase();
+      var fullReceipt = {
+        receipt_id: receiptId,
+        hash_engine: dig.engine,
+        jcs_sha256: dig.hex,
+        payload: payload
+      };
+      state.last_receipt = fullReceipt;
+      var pre = document.getElementById('receiptPre');
+      if (pre) {
+        pre.textContent = JSON.stringify(fullReceipt, null, 2);
+      }
+      var ban = document.getElementById('receiptBanner');
+      if (ban) {
+        ban.className = 'alert alert-ok';
+        ban.textContent = 'WebCrypto SHA-256 Karar Makbuzu Muhurlendi: ' + receiptId + ' | sha256=' + dig.hex.slice(0, 24) + '... (' + dig.engine + ')';
+      }
+      return fullReceipt;
+    });
+  }
+
+  function verifyCurrentReceipt() {
+    var ban = document.getElementById('receiptBanner');
+    if (!state.last_receipt) {
+      if (ban) {
+        ban.className = 'alert alert-bad';
+        ban.textContent = 'FAIL-CLOSED: Dogrulanacak makbuz yok; once Karar Makbuzunu Muhurle dugmesine basin.';
+      }
+      return Promise.resolve(false);
+    }
+    var rec = state.last_receipt;
+    var canonicalStr = jcsSerialize(rec.payload);
+    return computeWebCryptoSha256Hex(enc.encode(canonicalStr)).then(function (dig) {
+      var expectedId = 'TTGN1-' + dig.hex.slice(0, 12).toUpperCase();
+      var ok = (dig.hex === rec.jcs_sha256 && expectedId === rec.receipt_id);
+      if (ban) {
+        ban.className = ok ? 'alert alert-ok' : 'alert alert-bad';
+        ban.textContent = ok
+          ? ('DOGRULANDI (PASS): ' + rec.receipt_id + ' | RFC 8785 JCS + WebCrypto SHA-256 birebir eslesti (' + dig.hex + ').')
+          : 'REDDEDILDI (FAIL-CLOSED): SHA-256 veya makbuz kimligi uyusmazligi saptandi.';
+      }
+      return ok;
+    });
+  }
+
+  function renderGuestCards() {
+    var host = document.getElementById('guestGrid');
+    if (!host) { return; }
+    clearNode(host);
+
+    state.guests.forEach(function (g, idx) {
+      var card = makeEl('div', 'guest-card');
+      var head = makeEl('div', 'guest-head');
+      head.appendChild(makeEl('h3', '', 'Konuk #' + String(idx + 1) + ' — ' + g.alias));
+
+      if (state.guests.length > MIN_GUESTS) {
+        var rmBtn = makeEl('button', '', 'Sil');
+        rmBtn.type = 'button';
+        rmBtn.addEventListener('click', function () {
+          state.guests.splice(idx, 1);
+          rerenderAll();
+        });
+        head.appendChild(rmBtn);
+      }
+      card.appendChild(head);
+
+      var aliasLbl = makeEl('label', '', 'Konuk Adi (KVKK Temiz)');
+      var aliasInp = makeEl('input', '');
+      aliasInp.type = 'text';
+      aliasInp.value = g.alias;
+      aliasInp.addEventListener('change', function () {
+        g.alias = sanitizeAlias(aliasInp.value, idx);
+        rerenderAll();
+      });
+      card.appendChild(aliasLbl);
+      card.appendChild(aliasInp);
+
+      var archLbl = makeEl('label', '', 'Hazir 6D Zevk Arketipi');
+      var archSel = makeEl('select', '');
+      Object.keys(ARCHETYPES).forEach(function (ak) {
+        var opt = makeEl('option', '', ARCHETYPES[ak].label);
+        opt.value = ak;
+        if (g.archetype === ak) { opt.selected = true; }
+        archSel.appendChild(opt);
+      });
+      archSel.addEventListener('change', function () {
+        var chosen = archSel.value;
+        if (ARCHETYPES[chosen]) {
+          g.archetype = chosen;
+          g.vec = ARCHETYPES[chosen].vec.slice();
+          rerenderAll();
+        }
+      });
+      card.appendChild(archLbl);
+      card.appendChild(archSel);
+
+      var disSpan = makeEl('span', '', String(g.disagreement));
+      var disLbl = makeEl('label', '', 'Anlasmazlik Esigi d_' + String(idx + 1) + ' (0..85): ');
+      disLbl.appendChild(disSpan);
+      var disInp = makeEl('input', '');
+      disInp.type = 'range';
+      disInp.min = '0';
+      disInp.max = '85';
+      disInp.step = '1';
+      disInp.value = String(g.disagreement);
+      disInp.addEventListener('input', function () {
+        g.disagreement = parseInt(disInp.value, 10);
+        disSpan.textContent = String(g.disagreement);
+        refreshChoiceOnly();
+      });
+      card.appendChild(disLbl);
+      card.appendChild(disInp);
+
+      var axisGrid = makeEl('div', 'axis-grid');
+      AXES.forEach(function (ax, axIdx) {
+        var box = makeEl('div', '');
+        var valSp = makeEl('span', '', String(g.vec[axIdx]));
+        var axLb = makeEl('label', '', ax.label + ': ');
+        axLb.appendChild(valSp);
+        var sl = makeEl('input', '');
+        sl.type = 'range';
+        sl.min = '0';
+        sl.max = '100';
+        sl.step = '1';
+        sl.value = String(g.vec[axIdx]);
+        sl.addEventListener('input', function () {
+          g.vec[axIdx] = parseInt(sl.value, 10);
+          valSp.textContent = String(g.vec[axIdx]);
+          refreshChoiceOnly();
+        });
+        box.appendChild(axLb);
+        box.appendChild(sl);
+        axisGrid.appendChild(box);
+      });
+      card.appendChild(axisGrid);
+
+      card.appendChild(makeEl('label', '', 'Daha Once Izledigi Filmler (Birlesim Vetosu)'));
+      var wList = makeEl('div', 'chip-list');
+      CATALOG.forEach(function (cItem) {
+        var wLbl = makeEl('label', 'chip-lbl');
+        var wCb = makeEl('input', '');
+        wCb.type = 'checkbox';
+        wCb.checked = g.watched.indexOf(cItem.id) !== -1;
+        wCb.addEventListener('change', function () {
+          var pos = g.watched.indexOf(cItem.id);
+          if (wCb.checked && pos === -1) { g.watched.push(cItem.id); }
+          if (!wCb.checked && pos !== -1) { g.watched.splice(pos, 1); }
+          refreshChoiceOnly();
+        });
+        wLbl.appendChild(wCb);
+        wLbl.appendChild(document.createTextNode(cItem.id));
+        wList.appendChild(wLbl);
+      });
+      card.appendChild(wList);
+
+      card.appendChild(makeEl('label', '', 'EU 1169/2011 14 Alerjen Hassasiyeti'));
+      var aList = makeEl('div', 'chip-list');
+      EU14_ALLERGENS.forEach(function (al) {
+        var aLbl = makeEl('label', 'chip-lbl');
+        var aCb = makeEl('input', '');
+        aCb.type = 'checkbox';
+        aCb.checked = g.allergens.indexOf(al.id) !== -1;
+        aCb.addEventListener('change', function () {
+          var pos2 = g.allergens.indexOf(al.id);
+          if (aCb.checked && pos2 === -1) { g.allergens.push(al.id); }
+          if (!aCb.checked && pos2 !== -1) { g.allergens.splice(pos2, 1); }
+          refreshChoiceOnly();
+        });
+        aLbl.appendChild(aCb);
+        aLbl.appendChild(document.createTextNode(al.label));
+        aList.appendChild(aLbl);
+      });
+      card.appendChild(aList);
+
+      host.appendChild(card);
+    });
+
+    var addBtn = document.getElementById('btnAddGuest');
+    var remBtn = document.getElementById('btnRemGuest');
+    if (addBtn) { addBtn.disabled = state.guests.length >= MAX_GUESTS; }
+    if (remBtn) { remBtn.disabled = state.guests.length <= MIN_GUESTS; }
+  }
+
+  function renderResults(outc) {
+    var kGuest = document.getElementById('kpiGuests');
+    var kRule = document.getElementById('kpiRule');
+    var kWin = document.getElementById('kpiWinner');
+    var kDiv = document.getElementById('kpiDivergence');
+    var kVs2 = document.getElementById('kpiVendi');
+    var banner = document.getElementById('decisionBanner');
+
+    if (kGuest) {
+      kGuest.textContent = String(outc.guest_count) + ' Konuk | ' + String(outc.feasible_count) + '/8 Uygun';
+    }
+    if (kRule) {
+      kRule.textContent = outc.selection_rule === 'NASH_BARGAINING_EXACT_BIGINT'
+        ? 'Tamsayi Nash Carpimi'
+        : (outc.selection_rule === 'RAWLSIAN_LEXIMIN_FALLBACK' ? 'Rawlsian Leximin Fallback' : 'Uygun Aday Yok');
+      kRule.className = 'kpi-val ' + (outc.selection_rule === 'RAWLSIAN_LEXIMIN_FALLBACK' ? 'warn-txt' : 'ok-txt');
+    }
+    if (kWin) {
+      kWin.textContent = outc.winner ? (outc.winner.item.id + ' (' + fmtUsdCents(outc.winner.item.price_cents_usd) + ')') : 'VETO KILIDI';
+      kWin.className = 'kpi-val ' + (outc.winner ? 'ok-txt' : 'bad-txt');
+    }
+    if (kDiv) {
+      kDiv.textContent = outc.nash_vs_mean_diverged
+        ? ('SAPMA VAR: Ortalama=' + outc.mean_winner.item.id + ' vs Secilen=' + outc.winner.item.id)
+        : 'Uyumlu (Sapma Yok)';
+      kDiv.className = 'kpi-val ' + (outc.nash_vs_mean_diverged ? 'warn-txt' : 'ok-txt');
+    }
+    if (kVs2) {
+      var vsWhole = Math.floor(outc.damped_vs2_bps / 10000);
+      var vsRem = String(10000 + (outc.damped_vs2_bps % 10000)).slice(1);
+      kVs2.textContent = String(vsWhole) + '.' + vsRem + ' (TT007)';
+    }
+
+    if (banner) {
+      if (!outc.winner) {
+        banner.className = 'alert alert-bad';
+        banner.textContent = 'FAIL-CLOSED VETO: Tum 8 film/tadim paketi sure, izlenme veya EU-14 alerjen birlesim kisitlari tarafindan elendi.';
+      } else if (outc.selection_rule === 'RAWLSIAN_LEXIMIN_FALLBACK') {
+        banner.className = 'alert alert-warn';
+        banner.textContent = 'RAWLSIAN LEXIMIN DEVREDE: Tum uygun adaylarda en az bir konugun marjinal fazlasi sifir (prod s_i = 0). En dusuk faydali konugu maksimize eden Leximin siralamasi ' + outc.winner.item.id + ' (' + outc.winner.item.film + ' + ' + outc.winner.item.menu + ', Leximin=[' + outc.winner.leximin_vec.join(', ') + ']) adayini secti.';
+      } else if (outc.nash_vs_mean_diverged) {
+        banner.className = 'alert alert-ok';
+        banner.textContent = 'KUTUPSAL TUZAK ENGELLENDI: Aritmetik Ortalama ' + outc.mean_winner.item.id + ' (min u=' + String(outc.mean_winner.min_u) + ', Nash=' + outc.mean_winner.nash_product_str + ') adayini secerken Tamsayi Nash Pazarlik Carpimi (' + outc.winner.nash_product_str + ' > ' + outc.mean_winner.nash_product_str + ') uzlasi adayi ' + outc.winner.item.id + ' (' + outc.winner.item.film + ', min u=' + String(outc.winner.min_u) + ') paketini secti.';
+      } else {
+        banner.className = 'alert alert-ok';
+        banner.textContent = 'GRUP KARARI HAZIR: ' + outc.winner.item.id + ' — ' + outc.winner.item.film + ' (' + String(outc.winner.item.runtime_min) + ' dk) & ' + outc.winner.item.menu + ' (' + fmtUsdCents(outc.winner.item.price_cents_usd) + ') | Nash Carpimi=' + outc.winner.nash_product_str + '.';
+      }
+    }
+
+    var unionBar = document.getElementById('unionSummary');
+    if (unionBar) {
+      var alTxt = outc.group_allergens.length > 0 ? outc.group_allergens.join(', ') : 'Yok';
+      var wtTxt = outc.group_watched.length > 0 ? outc.group_watched.join(', ') : 'Yok';
+      unionBar.textContent = 'Aktif Birlesim Veto Kumesi — EU-14 Alerjen Birlesimi: [' + alTxt + '] | Izlenen Film Birlesimi: [' + wtTxt + '] | Sure Tavani: ' + String(state.max_runtime_min) + ' dk | Kisi Basi Tadim Tavani: ' + fmtUsdCents(state.max_budget_cents_usd);
+    }
+
+    var tbody = document.getElementById('matrixTbody');
+    if (!tbody) { return; }
+    clearNode(tbody);
+
+    outc.rows.forEach(function (r) {
+      var tr = makeEl('tr', '');
+      var isWin = Boolean(outc.winner && outc.winner.item.id === r.item.id);
+      var isTrap = Boolean(!isWin && outc.nash_vs_mean_diverged && outc.mean_winner && outc.mean_winner.item.id === r.item.id);
+      if (isWin) { tr.className = 'row-win'; }
+      else if (isTrap) { tr.className = 'row-trap'; }
+      else if (r.vetoed) { tr.className = 'row-veto'; }
+
+      var tdId = makeEl('td', '');
+      tdId.appendChild(makeEl('strong', '', r.item.id));
+      tdId.appendChild(makeEl('div', '', String(r.item.runtime_min) + ' dk | ' + fmtUsdCents(r.item.price_cents_usd)));
+      tr.appendChild(tdId);
+
+      var tdBundle = makeEl('td', '');
+      tdBundle.appendChild(makeEl('strong', '', r.item.film + ' (' + String(r.item.year) + ')'));
+      tdBundle.appendChild(makeEl('div', '', 'Menu: ' + r.item.menu));
+      var declTxt = !r.item.allergen_declared
+        ? 'BEYANSIZ (TT005 Karantina)'
+        : ('Alerjen: [' + (r.item.allergens.join(',') || 'temiz') + '] | Iz: [' + (r.item.may_contain.join(',') || 'yok') + ']');
+      tdBundle.appendChild(makeEl('div', 'kpi-lbl', declTxt));
+      tr.appendChild(tdBundle);
+
+      var tdStatus = makeEl('td', '');
+      if (isWin) {
+        var winLabel = outc.selection_rule === 'RAWLSIAN_LEXIMIN_FALLBACK' ? 'SECILDI (LEXIMIN)' : 'SECILDI (NASH)';
+        tdStatus.appendChild(makeEl('span', 'pill pill-win', winLabel));
+      } else if (isTrap) {
+        tdStatus.appendChild(makeEl('span', 'pill pill-trap', 'ORTALAMA TUZAGI'));
+      } else if (r.vetoed) {
+        tdStatus.appendChild(makeEl('span', 'pill pill-veto', r.veto_reasons[0]));
+      } else {
+        tdStatus.appendChild(makeEl('span', 'pill pill-ok', 'UYGUN ADAY'));
+      }
+      tr.appendChild(tdStatus);
+
+      var tdGuests = makeEl('td', '');
+      r.utilities.forEach(function (uVal, gIdx) {
+        var line = makeEl('div', '');
+        var mtr = document.createElement('meter');
+        mtr.min = 0;
+        mtr.max = 100;
+        mtr.low = 35;
+        mtr.high = 70;
+        mtr.optimum = 90;
+        mtr.value = uVal;
+        line.appendChild(mtr);
+        line.appendChild(document.createTextNode(
+          state.guests[gIdx].alias + ': u=' + String(uVal) + ' (s=' + String(r.surpluses[gIdx]) + ')'
+        ));
+        tdGuests.appendChild(line);
+      });
+      tr.appendChild(tdGuests);
+
+      tr.appendChild(makeEl('td', '', r.nash_product_str));
+
+      var meanWhole = Math.floor(r.mean_centipoints / 100);
+      var meanRem = r.mean_centipoints % 100;
+      var meanStr = String(meanWhole) + '.' + (meanRem < 10 ? '0' + String(meanRem) : String(meanRem));
+      tr.appendChild(makeEl('td', '', meanStr + ' / 100'));
+
+      tr.appendChild(makeEl('td', '', '[' + r.leximin_vec.join(', ') + ']'));
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function syncGlobalControlsToDom() {
+    var rtSl = document.getElementById('slRuntime');
+    var rtSp = document.getElementById('spRuntime');
+    var bdSl = document.getElementById('slBudget');
+    var bdSp = document.getElementById('spBudget');
+    var cbW = document.getElementById('cbWatchedVeto');
+    var cbE = document.getElementById('cbEu14Strict');
+    if (rtSl) { rtSl.value = String(state.max_runtime_min); }
+    if (rtSp) { rtSp.textContent = String(state.max_runtime_min) + ' dk'; }
+    if (bdSl) { bdSl.value = String(state.max_budget_cents_usd); }
+    if (bdSp) { bdSp.textContent = fmtUsdCents(state.max_budget_cents_usd); }
+    if (cbW) { cbW.checked = state.enforce_watched_veto; }
+    if (cbE) { cbE.checked = state.enforce_eu14_strict; }
+  }
+
+  function refreshChoiceOnly() {
+    var outc = computeGroupChoice();
+    state.last_outcome = outc;
+    renderResults(outc);
+    sealCurrentDecision();
+  }
+
+  function rerenderAll() {
+    syncGlobalControlsToDom();
+    renderGuestCards();
+    refreshChoiceOnly();
+  }
+
+  function wireControls() {
+    var bSc1 = document.getElementById('btnScenario1');
+    var bSc2 = document.getElementById('btnScenario2');
+    var bSc3 = document.getElementById('btnScenario3');
+    var bAdd = document.getElementById('btnAddGuest');
+    var bRem = document.getElementById('btnRemGuest');
+    var rtSl = document.getElementById('slRuntime');
+    var bdSl = document.getElementById('slBudget');
+    var cbW = document.getElementById('cbWatchedVeto');
+    var cbE = document.getElementById('cbEu14Strict');
+    var bSeal = document.getElementById('btnSealReceipt');
+    var bVer = document.getElementById('btnVerifyReceipt');
+    var bDl = document.getElementById('btnDownloadReceipt');
+
+    if (bSc1) {
+      bSc1.addEventListener('click', function () {
+        loadScenario('SCENARIO_1_POLARIZATION_TRAP');
+        rerenderAll();
+      });
+    }
+    if (bSc2) {
+      bSc2.addEventListener('click', function () {
+        loadScenario('SCENARIO_2_LEXIMIN_FALLBACK');
+        rerenderAll();
+      });
+    }
+    if (bSc3) {
+      bSc3.addEventListener('click', function () {
+        loadScenario('SCENARIO_3_FIVE_GUEST_EU14_UNION');
+        rerenderAll();
+      });
+    }
+    if (bAdd) {
+      bAdd.addEventListener('click', function () {
+        if (state.guests.length < MAX_GUESTS) {
+          var idx = state.guests.length;
+          var keys = Object.keys(ARCHETYPES);
+          var ak = keys[idx % keys.length];
+          state.guests.push({
+            alias: 'Konuk-' + String(idx + 1),
+            archetype: ak,
+            disagreement: 20,
+            vec: ARCHETYPES[ak].vec.slice(),
+            watched: [],
+            allergens: []
+          });
+          state.scenario_id = 'CUSTOM_GROUP_' + String(state.guests.length);
+          rerenderAll();
+        }
+      });
+    }
+    if (bRem) {
+      bRem.addEventListener('click', function () {
+        if (state.guests.length > MIN_GUESTS) {
+          state.guests.pop();
+          state.scenario_id = 'CUSTOM_GROUP_' + String(state.guests.length);
+          rerenderAll();
+        }
+      });
+    }
+    if (rtSl) {
+      rtSl.addEventListener('input', function () {
+        state.max_runtime_min = parseInt(rtSl.value, 10);
+        var rtSp = document.getElementById('spRuntime');
+        if (rtSp) { rtSp.textContent = String(state.max_runtime_min) + ' dk'; }
+        refreshChoiceOnly();
+      });
+    }
+    if (bdSl) {
+      bdSl.addEventListener('input', function () {
+        state.max_budget_cents_usd = parseInt(bdSl.value, 10);
+        var bdSp = document.getElementById('spBudget');
+        if (bdSp) { bdSp.textContent = fmtUsdCents(state.max_budget_cents_usd); }
+        refreshChoiceOnly();
+      });
+    }
+    if (cbW) {
+      cbW.addEventListener('change', function () {
+        state.enforce_watched_veto = cbW.checked;
+        refreshChoiceOnly();
+      });
+    }
+    if (cbE) {
+      cbE.addEventListener('change', function () {
+        state.enforce_eu14_strict = cbE.checked;
+        refreshChoiceOnly();
+      });
+    }
+    if (bSeal) {
+      bSeal.addEventListener('click', function () { sealCurrentDecision(); });
+    }
+    if (bVer) {
+      bVer.addEventListener('click', function () { verifyCurrentReceipt(); });
+    }
+    if (bDl) {
+      bDl.addEventListener('click', function () {
+        sealCurrentDecision().then(function (rec) {
+          if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+            var blob = new Blob([JSON.stringify(rec, null, 2)], { type: 'application/json' });
+            var objUrl = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = objUrl;
+            a.download = rec.receipt_id.toLowerCase() + '_group_nash_receipt.json';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(objUrl); }, 1200);
+          }
+        });
+      });
+    }
+  }
+
+  if (typeof globalThis !== 'undefined') {
+    globalThis.__TASTETWIN_GROUP_NASH_API__ = {
+      loadScenario: loadScenario,
+      computeGroupChoice: computeGroupChoice,
+      sealCurrentDecision: sealCurrentDecision,
+      verifyCurrentReceipt: verifyCurrentReceipt,
+      getState: function () { return state; },
+      cloneGuest: cloneGuest
+    };
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById('guestGrid')) {
+    loadScenario('SCENARIO_1_POLARIZATION_TRAP');
+    wireControls();
+    rerenderAll();
+  }
+})();
+</script>
+</body>
+</html>

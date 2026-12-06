@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jEqn4HBRcZ/xCzz5ZnSzfsIBtKhpk7NN6FbI9oDC1r0='; style-src-elem 'sha256-L08ifkmShOIRN+q1R1P38XcxRergNRU4m8ObthxqQ+M='; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KarbonSinir v1.2 Strict-CSP3 — AB CBAM 2026 &amp; TR-ETS 7552 + %80 Kredi Kilidi</title>
+  <meta property="og:title" content="KarbonSinir v1.2 - AB CBAM On-Denetim Vitrini">
+  <meta property="og:image" content="/og/karbonsinir-v12-tr.svg">
+  <meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#0a0f1d;--card:#121a2f;--panel:#0b1324;--line:#233153;--ink:#e8effd;--muted:#99accf;--ok:#22c55e;--acc:#38bdf8;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:18px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto}
+.hdr{margin-bottom:14px}
+h1{margin:0 0 4px;font-size:1.36rem;letter-spacing:-0.01em}
+.sub{color:var(--muted);font-size:.84rem}
+.mt8{margin-top:8px}
+.banner{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #2b3c68;background:var(--panel);font-size:.81rem;color:#cbd5e1}
+.banner.ok{border-color:rgba(34,197,94,.55);color:#bbf7d0}
+.banner.warn{border-color:rgba(245,158,11,.55);color:#fde68a}
+.banner.bad{border-color:rgba(239,68,68,.65);color:#fecaca}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{display:inline-block;background:#1b2847;color:#93c5fd;border:1px solid #2e4273;border-radius:999px;padding:3px 10px;font-size:.73rem;font-weight:600}
+.grid{display:grid;grid-template-columns:445px 1fr;gap:16px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.card-title{font-size:.92rem;font-weight:700;margin:0 0 10px;color:#f8fafc}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.btn{background:#233154;color:var(--ink);border:1px solid #334572;border-radius:8px;padding:7px 11px;font-weight:600;cursor:pointer;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:hover:not(:disabled){filter:brightness(1.12)}
+.btn-pri{background:var(--acc);color:#061224;border:0}
+.btn-ok{background:var(--ok);color:#061224;border:0}
+.btn-warn{background:var(--warn);color:#111827;border:0}
+.btn-sm{padding:4px 8px;font-size:.74rem}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+label{display:block;font-size:.73rem;color:var(--muted);margin-bottom:3px}
+input,select,textarea{width:100%;background:#091020;color:var(--ink);border:1px solid #2b3a63;border-radius:7px;padding:6px 8px;font-family:ui-monospace,Consolas,monospace;font-size:.81rem}
+textarea{min-height:92px;resize:vertical}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:720px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px}
+.kpi-lbl{font-size:.71rem;color:var(--muted)}
+.kpi-val{font-size:1.03rem;font-weight:700;color:var(--acc);margin-top:2px}
+.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.77rem}
+th,td{border-bottom:1px solid #223052;padding:6px 5px;text-align:left;vertical-align:middle}
+th{color:var(--muted);font-weight:600}
+.tbl-wrap{max-height:260px;overflow:auto;margin-bottom:10px}
+.chart-svg{width:100%;height:auto;background:#070c18;border:1px solid #233154;border-radius:8px;display:block}
+pre{background:#090f1d;border:1px solid #223052;border-radius:8px;padding:10px;overflow:auto;font-size:.73rem;max-height:210px;margin:8px 0 0;white-space:pre-wrap}
+.pill-ok{display:inline-block;background:#14532d;color:#86efac;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600}
+.pill-warn{display:inline-block;background:#78350f;color:#fde68a;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600}
+.pill-bad{display:inline-block;background:#7f1d1d;color:#fecaca;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>KarbonSinir v1.2 (Strict-CSP3) — AB CBAM 2026 Kesin Donem &amp; TR-ETS (7552) + %80 Kredi Kilidi</h1>
+    <div class="sub">12 TR Ihracat CN Kodu · 4-Yaprakli RFC 6962 (KS26V12-*) + Inclusion Proof · Hidrojen Muafiyet Disi Kapisi · GCP-TRIAL-01EA77 %80 Sifir-Nakit Kredi Kilidi (240.00 USD Tavan) · TOCTOU Korumali Cevrimdisi Dogrulayici | 0.00 USD | 0 CDN | 0 PII</div>
+    <div class="banner" id="creditShieldBox">Kredi kilidi hesaplaniyor...</div>
+    <div class="badge-row">
+      <span class="badge">Tuzuk (AB) 2023/956 + 2025/2620 + 2025/2621 + 2026/1740</span>
+      <span class="badge">Iklim Kanunu 7552 (TR-ETS) · Lean 4.36.0 (16/16 Teorem)</span>
+      <span class="badge">Strict-CSP3 SHA-256 · Yalniz USD (0 chr36)</span>
+    </div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title">1. Hazir Ihracatci Senaryolari &amp; Karbon / Kredi Parametreleri</div>
+        <div class="bar">
+          <button id="btnPreMix" class="btn btn-pri" type="button">Karma OSB</button>
+          <button id="btnPreAlu" class="btn" type="button">Aluminyum</button>
+          <button id="btnPreH2" class="btn btn-warn" type="button">Hidrojen 10t (Muaf Disi)</button>
+          <button id="btnPreSmall" class="btn" type="button">KOBi 45t (&lt;50t)</button>
+        </div>
+        <div class="form-grid">
+          <div><label for="inYear">CBAM Raporlama Yili</label><select id="inYear"><option value="2026" selected>2026 (%2.5 faz / +%10 markup)</option><option value="2027">2027 (%5.0 faz / +%20 markup)</option><option value="2028">2028 (%10.0 faz / +%30 markup)</option><option value="2029">2029 (%22.5 faz / +%30 markup)</option><option value="2030">2030 (%48.5 faz / +%30 markup)</option><option value="2031">2031 (%61.0 faz / +%30 markup)</option><option value="2032">2032 (%73.5 faz / +%30 markup)</option><option value="2033">2033 (%86.0 faz / +%30 markup)</option><option value="2034">2034 (%100.0 faz / +%30 markup)</option></select></div>
+          <div><label for="inEuEts">AB ETS Fiyati (USD/tCO2e)</label><input id="inEuEts" type="number" step="1" min="0" value="82"></div>
+          <div><label for="inTrEts">TR-ETS Fiyati (USD/tCO2e)</label><input id="inTrEts" type="number" step="1" min="0" value="0"></div>
+          <div><label for="inVerFee">Dogrulayici Ucreti (USD)</label><input id="inVerFee" type="number" step="100" min="0" value="4500"></div>
+          <div><label for="inApiSpend">Ops. Toplu API Harcamasi (USD/Ay)</label><input id="inApiSpend" type="number" step="5" min="0" value="0"></div>
+          <div><label for="inHorizon">Kredi Ufku (Ay | 3=Subat 2027)</label><input id="inHorizon" type="number" step="1" min="1" max="12" value="3"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Sevkiyat Satiri Ekle (CN Kodu &amp; Tonaj)</div>
+        <div class="form-grid">
+          <div><label for="inCn">CN Kodu (AB CBAM Ek-I)</label><select id="inCn"></select></div>
+          <div><label for="inTonnes">Sevkiyat Tonaji (ton)</label><input id="inTonnes" type="number" step="1" min="1" value="250"></div>
+          <div><label for="inActDir">Gercek Dogrudan (tCO2e/t)</label><input id="inActDir" type="number" step="0.01" min="0" value="1.58"></div>
+          <div><label for="inDefDir">AB Varsayilan (tCO2e/t)</label><input id="inDefDir" type="number" step="0.01" min="0" value="2.68"></div>
+        </div>
+        <div class="bar">
+          <button id="btnAdd" class="btn btn-ok" type="button">Satir Ekle</button>
+          <button id="btnClear" class="btn" type="button">Listeyi Temizle</button>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th>CN</th><th>Sektor</th><th>Ton</th><th>Gercek</th><th>Varsayilan</th><th></th></tr></thead><tbody id="linesBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">3. 4-Yaprakli RFC 6962 Makbuz (KS26V12-*) &amp; Disa Aktarim</div>
+        <div class="bar">
+          <button id="btnSeal" class="btn btn-ok" type="button">Muhurle (KS26V12)</button>
+          <button id="btnDlJson" class="btn btn-pri" type="button" disabled>.ks26v12.json Indir</button>
+          <button id="btnDlCsv" class="btn btn-warn" type="button">CBAM CSV Indir</button>
+        </div>
+        <pre id="receiptOut">Muhurlemek icin KS26V12 dugmesine basin.</pre>
+      </div>
+    </div>
+    <div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-lbl">Varsayilan (+Markup) Yuku</div><div class="kpi-val c-bad" id="kDefCost">-</div></div>
+        <div class="kpi"><div class="kpi-lbl">Dogrulanmis Gercek Yuk</div><div class="kpi-val" id="kActCost">-</div></div>
+        <div class="kpi"><div class="kpi-lbl">Dogrulama Tasarrufu</div><div class="kpi-val c-ok" id="kSave">-</div></div>
+        <div class="kpi"><div class="kpi-lbl">Net Denetim ROI</div><div class="kpi-val c-warn" id="kRoi">-</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Satir Bazli CBAM Sertifika &amp; Tasarruf Dokumu</div>
+        <div id="statusBar" class="bar"></div>
+        <div class="tbl-wrap"><table><thead><tr><th>CN</th><th>Ton</th><th>Vars. Sertifika</th><th>Gerc. Sertifika</th><th>Varsayilan (USD)</th><th>Gercek (USD)</th><th>Tasarruf (USD)</th><th>FOB %</th></tr></thead><tbody id="resBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">2026-2034 CBAM Faz-Cikisi Maliyet Egrisi (USD)</div>
+        <div id="chartHost"></div>
+        <div id="trajMeta" class="sub mt8"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">4. Cevrimdisi Tarayici-Ici Makbuz Dogrulayici (Tam Aritmetik + RFC 6962)</div>
+        <textarea id="verifyBox" placeholder="KS26V12-* JSON yapistirin..."></textarea>
+        <div class="bar mt8"><button id="btnVerify" class="btn btn-pri" type="button">Makbuzu Cevrimdisi Dogrula</button></div>
+        <pre id="verifyOut">Dogrulama bekleniyor.</pre>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(function(){
+  'use strict';
+  var POOL = {"pool_id":"GCP-TRIAL-01EA77","provider":"Google Cloud Free Trial","initial_ucr":300000000,"spendable_cap_ucr":240000000,"reserve_floor_ucr":60000000,"lock_pct":80,"expires_on":"2027-02-03","default_horizon_months":3};
+  var FINDING_REFS = ["BLG-63619F21","BLG-D4A9869E","BLG-81F11F44","BLG-11485CF9"];
+  var VERSION = '1.2.0-karbonsinir-csp3-konu9';
+  var FORMAT_TAG = 'KARBONSINIR-CBAM2026-V2';
+  var RECEIPT_PREFIX = 'KS26V12-';
+  var EMISSION_SCALE = 1000000n;
+  var TONNE_KG = 1000n;
+  var BPS_SCALE = 10000n;
+  var OMNIBUS_KG = 50000n;
+  var FREE_ALLOC_BPS = {2026:9750n,2027:9500n,2028:9000n,2029:7750n,2030:5150n,2031:3900n,2032:2650n,2033:1400n,2034:0n};
+
+  var CATALOG = {
+    '76042100': {cn:'76042100', sector:'aluminium', name:'Aluminyum ici bos profiller', indScope:false, deMin:true, defD:2680000n, defI:0n, bmA:1464000n, bmB:1464000n, actD:1580000n, actI:0n, fob:3850000000n},
+    '76042990': {cn:'76042990', sector:'aluminium', name:'Aluminyum cubuk ve profiller', indScope:false, deMin:true, defD:3120000n, defI:0n, bmA:1464000n, bmB:1464000n, actD:1890000n, actI:0n, fob:3600000000n},
+    '76061292': {cn:'76061292', sector:'aluminium', name:'Aluminyum sac ve seritler', indScope:false, deMin:true, defD:2950000n, defI:0n, bmA:1464000n, bmB:1464000n, actD:1760000n, actI:0n, fob:3450000000n},
+    '76012080': {cn:'76012080', sector:'aluminium', name:'Ikincil islenmemis aluminyum alasimi (kulce)', indScope:false, deMin:true, defD:1920000n, defI:0n, bmA:1464000n, bmB:1464000n, actD:720000n, actI:0n, fob:2750000000n},
+    '72142000': {cn:'72142000', sector:'iron_steel', name:'Insaat demiri (EAF)', indScope:false, deMin:true, defD:1180000n, defI:0n, bmA:335000n, bmB:335000n, actD:460000n, actI:0n, fob:620000000n},
+    '72139110': {cn:'72139110', sector:'iron_steel', name:'Celik filmasin (beton takviye kangal, EAF)', indScope:false, deMin:true, defD:1210000n, defI:0n, bmA:335000n, bmB:335000n, actD:485000n, actI:0n, fob:645000000n},
+    '72083900': {cn:'72083900', sector:'iron_steel', name:'Sicak haddelenmis rulo (HRC)', indScope:false, deMin:true, defD:2240000n, defI:0n, bmA:1370000n, bmB:1370000n, actD:1520000n, actI:0n, fob:680000000n},
+    '73181595': {cn:'73181595', sector:'iron_steel', name:'Celik civata ve baglanti', indScope:false, deMin:true, defD:2450000n, defI:0n, bmA:1280000n, bmB:1280000n, actD:1150000n, actI:0n, fob:2150000000n},
+    '25232900': {cn:'25232900', sector:'cement', name:'Gri Portland cimento', indScope:true, deMin:true, defD:840000n, defI:85000n, bmA:693000n, bmB:693000n, actD:680000n, actI:52000n, fob:72000000n},
+    '25231000': {cn:'25231000', sector:'cement', name:'Cimento klinkeri', indScope:true, deMin:true, defD:915000n, defI:65000n, bmA:766000n, bmB:766000n, actD:815000n, actI:45000n, fob:56000000n},
+    '31021010': {cn:'31021010', sector:'fertilisers', name:'Ure gubresi (%1 markup)', indScope:true, deMin:true, defD:1960000n, defI:140000n, bmA:1570000n, bmB:1570000n, actD:1640000n, actI:95000n, fob:390000000n},
+    '28041000': {cn:'28041000', sector:'hydrogen', name:'Hidrojen (muafiyet disi)', indScope:true, deMin:false, defD:10400000n, defI:850000n, bmA:6840000n, bmB:6840000n, actD:8900000n, actI:450000n, fob:2400000000n}
+  };
+
+  var SHA_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  function rotr(x, n){ return (x >>> n) | (x << (32 - n)); }
+  function sha256Bytes(bytes){
+    var H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    var l = bytes.length, bitLen = l * 8, padLen = ((l + 9 + 63) >> 6) * 64;
+    var buf = new Uint8Array(padLen); buf.set(bytes); buf[l] = 0x80;
+    var dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 4294967296), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    var W = new Uint32Array(64);
+    for(var o = 0; o < padLen; o += 64){
+      for(var i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4, false);
+      for(var j = 16; j < 64; j++){
+        var s0 = rotr(W[j-15], 7) ^ rotr(W[j-15], 18) ^ (W[j-15] >>> 3);
+        var s1 = rotr(W[j-2], 17) ^ rotr(W[j-2], 19) ^ (W[j-2] >>> 10);
+        W[j] = (W[j-16] + s0 + W[j-7] + s1) >>> 0;
+      }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(var t = 0; t < 64; t++){
+        var S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + SHA_K[t] + W[t]) >>> 0;
+        var S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+    }
+    var out = new Uint8Array(32), odv = new DataView(out.buffer);
+    for(var k = 0; k < 8; k++) odv.setUint32(k * 4, H[k], false);
+    return out;
+  }
+  function isHex64(s){
+    if(typeof s !== 'string' || s.length !== 64) return false;
+    for(var i=0;i<64;i++){ var c=s.charCodeAt(i); if(!((c>=48&&c<=57)||(c>=97&&c<=102))) return false; }
+    return true;
+  }
+  function toHex(b){ var s=''; for(var i=0;i<b.length;i++){ var h=b[i].toString(16); s+=(h.length===1?'0'+h:h); } return s; }
+  function fromHex(hex){ var o=new Uint8Array(hex.length/2); for(var i=0;i<o.length;i++) o[i]=parseInt(hex.slice(i*2,i*2+2),16); return o; }
+  function cat(a,b){ var o=new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
+  function mth(lvs){
+    if(!lvs.length) return sha256Bytes(new Uint8Array(0));
+    if(lvs.length===1) return sha256Bytes(cat(new Uint8Array([0]), lvs[0]));
+    var k=1; while((k<<1)<lvs.length) k<<=1;
+    return sha256Bytes(cat(new Uint8Array([1]), cat(mth(lvs.slice(0,k)), mth(lvs.slice(k)))));
+  }
+  function inclusionPath(lvs, idx){
+    function rec(m, chunk){
+      var sz = chunk.length;
+      if(sz <= 1) return [];
+      var k = 1; while((k<<1) < sz) k <<= 1;
+      if(m < k){ var p1 = rec(m, chunk.slice(0,k)); p1.push(toHex(mth(chunk.slice(k)))); return p1; }
+      var p2 = rec(m - k, chunk.slice(k)); p2.push(toHex(mth(chunk.slice(0,k)))); return p2;
+    }
+    return rec(idx, lvs);
+  }
+  function verifyInclusion(leafBytes, idx, treeSize, pathHex, expRootHex){
+    if(treeSize <= 0 || idx < 0 || idx >= treeSize || !isHex64(expRootHex)) return false;
+    var fn = idx, sn = treeSize - 1;
+    var r = sha256Bytes(cat(new Uint8Array([0]), leafBytes));
+    for(var i = 0; i < pathHex.length; i++){
+      if(!isHex64(pathHex[i]) || sn === 0) return false;
+      var p = fromHex(pathHex[i]);
+      if((fn & 1) === 1 || fn === sn){
+        r = sha256Bytes(cat(new Uint8Array([1]), cat(p, r)));
+        while((fn & 1) === 0 && fn !== 0){ fn >>= 1; sn >>= 1; }
+      } else {
+        r = sha256Bytes(cat(new Uint8Array([1]), cat(r, p)));
+      }
+      fn >>= 1; sn >>= 1;
+    }
+    return sn === 0 && toHex(r) === expRootHex;
+  }
+  function jcs(v){
+    if(v === null) return 'null';
+    if(typeof v === 'boolean') return v ? 'true' : 'false';
+    if(typeof v === 'bigint') return v.toString();
+    if(typeof v === 'number'){
+      if(!isFinite(v) || isNaN(v)) throw new Error('RFC8785_NON_FINITE');
+      if(Object.is(v, -0)) return '0';
+      return JSON.stringify(v);
+    }
+    if(typeof v === 'string') return JSON.stringify(v);
+    if(Array.isArray(v)) return '[' + v.map(jcs).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + jcs(v[k]); }).join(',') + '}';
+  }
+  function safeInt(val, defVal, lo, hi){
+    var n = parseInt(String(val == null ? '' : val).trim(), 10);
+    if(!isFinite(n) || isNaN(n)) n = defVal;
+    if(n < lo) n = lo; if(n > hi) n = hi;
+    return n;
+  }
+  function safeScaledBigInt(val, scale, defVal, maxUnits){
+    var f = parseFloat(String(val == null ? '' : val).trim());
+    if(!isFinite(f) || isNaN(f) || f < 0) f = defVal;
+    if(f > maxUnits) f = maxUnits;
+    return BigInt(Math.round(f * scale));
+  }
+  function roundDiv(n, d){ return (n + (d / 2n)) / d; }
+  function markupBps(sector, yr){ if(sector==='fertilisers') return 100n; if(yr===2026) return 1000n; if(yr===2027) return 2000n; return 3000n; }
+  function el(t, c, txt){ var n=document.createElement(t); if(c) n.className=c; if(txt!==undefined&&txt!==null) n.textContent=String(txt); return n; }
+  function svgEl(t, attrs){ var n=document.createElementNS('http://www.w3.org/2000/svg', t); for(var k in attrs){ if(Object.prototype.hasOwnProperty.call(attrs,k)) n.setAttribute(k, String(attrs[k])); } return n; }
+  function fmtUsd(microBig){ return (Number(microBig) / 1000000).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' USD'; }
+
+  var lines = [];
+  var lastPortfolio = null;
+  var lastCreditShield = null;
+  var lastReceipt = null;
+  var renderSeq = 0;
+  var enc = new TextEncoder();
+
+  function computeCredit80(monthlyApiUcr, horizonNum){
+    var pIni = BigInt(POOL.initial_ucr);
+    var hMon = BigInt(horizonNum);
+    var spendCap = (4n * pIni) / 5n;
+    var resFloor = pIni - spendCap;
+    var hSpend = monthlyApiUcr * hMon;
+    var rem = pIni - hSpend;
+    var lockOk = (hSpend <= pIni) && (5n * rem >= pIni);
+    var overage = hSpend > spendCap ? (hSpend - spendCap) : 0n;
+    var utilBps = roundDiv(hSpend * BPS_SCALE, pIni);
+    var maxSafeMonthly = spendCap / hMon;
+    return {
+      credit80_lock_pass: lockOk, expires_on: POOL.expires_on, horizon_months: horizonNum,
+      horizon_spend_ucr: Number(hSpend), max_safe_monthly_ucr: Number(maxSafeMonthly),
+      monthly_api_spend_ucr: Number(monthlyApiUcr), overage_ucr: Number(overage),
+      pool_id: POOL.pool_id, pool_initial_ucr: Number(pIni), remaining_ucr: Number(rem),
+      reserve_floor_ucr: Number(resFloor), spendable_cap_ucr: Number(spendCap),
+      utilization_bps: Number(utilBps)
+    };
+  }
+
+  function evalPortfolio(inLines, yr, euEtsU, trEtsU, verFeeU){
+    var eligKg = 0n;
+    var hasNonDeMin = false;
+    inLines.forEach(function(ln){
+      if(CATALOG[ln.cn].deMin) eligKg += ln.massKg;
+      else hasNonDeMin = true;
+    });
+    var above50t = eligKg > OMNIBUS_KG;
+    var globallyExempt = (inLines.length > 0) && !above50t && !hasNonDeMin;
+    var freeBps = FREE_ALLOC_BPS[yr];
+    var netBorder = euEtsU > trEtsU ? (euEtsU - trEtsU) : 0n;
+    var outLines = [];
+    var totMass = 0n, totCertA = 0n, totCertD = 0n, totCostA = 0n, totCostD = 0n, totFob = 0n;
+    inLines.forEach(function(ln){
+      var p = CATALOG[ln.cn];
+      var mk = markupBps(p.sector, yr);
+      var actI = ln.actI !== undefined ? ln.actI : p.actI;
+      var defI = ln.defI !== undefined ? ln.defI : p.defI;
+      var defBase = ln.defD + (p.indScope ? defI : 0n);
+      var actSee = ln.actD + (p.indScope ? actI : 0n);
+      var defMark = roundDiv(defBase * (BPS_SCALE + mk), BPS_SCALE);
+      var fdA = roundDiv(p.bmA * freeBps, BPS_SCALE);
+      var fdD = roundDiv(p.bmB * freeBps, BPS_SCALE);
+      var chgA = actSee > fdA ? (actSee - fdA) : 0n;
+      var chgD = defMark > fdD ? (defMark - fdD) : 0n;
+      var exempt = p.deMin && !above50t && (ln.massKg <= OMNIBUS_KG);
+      var cA = exempt ? 0n : roundDiv(ln.massKg * chgA, TONNE_KG);
+      var cD = exempt ? 0n : roundDiv(ln.massKg * chgD, TONNE_KG);
+      var costA = roundDiv(cA * netBorder, EMISSION_SCALE);
+      var costD = roundDiv(cD * netBorder, EMISSION_SCALE);
+      var save = costD > costA ? (costD - costA) : 0n;
+      var fob = roundDiv(ln.massKg * p.fob, TONNE_KG);
+      var defPctBps = fob > 0n ? roundDiv(costD * BPS_SCALE, fob) : 0n;
+      totMass += ln.massKg; totCertA += cA; totCertD += cD; totCostA += costA; totCostD += costD; totFob += fob;
+      outLines.push({cn:ln.cn, sector:p.sector, massKg:ln.massKg, actD:ln.actD, actI:actI, defD:ln.defD, defI:defI, exempt:exempt, certA:cA, certD:cD, costA:costA, costD:costD, save:save, fob:fob, defPctBps:defPctBps});
+    });
+    var totSave = totCostD > totCostA ? (totCostD - totCostA) : 0n;
+    var netRoi = totSave - verFeeU;
+    return {year:yr, euEtsU:euEtsU, trEtsU:trEtsU, verFeeU:verFeeU, above50t:above50t, hasNonDeMin:hasNonDeMin, globallyExempt:globallyExempt, eligKg:eligKg, totMass:totMass, totCertA:totCertA, totCertD:totCertD, totCostA:totCostA, totCostD:totCostD, totSave:totSave, netRoi:netRoi, totFob:totFob, lines:outLines};
+  }
+
+  function deriveVerdict(p, cs){
+    var lineOk = p.lines.length > 0;
+    var c80Ok = !!cs.credit80_lock_pass;
+    var blk = [], wrn = [];
+    if(!lineOk) blk.push('EMPTY_PORTFOLIO_FORBIDDEN');
+    if(!c80Ok) blk.push('CREDIT80_LOCK_BREACH');
+    if(p.hasNonDeMin && !p.above50t) wrn.push('NON_DEMINIMIS_HYDROGEN_SUBJECT_TO_CBAM');
+    if(p.netRoi < 0n && !p.globallyExempt) wrn.push('VERIFIER_FEE_EXCEEDS_YEAR1_SAVINGS');
+    var v = blk.length ? 'BLOCK' : (wrn.length ? 'WARN' : 'PASS');
+    return {block_reasons: blk, credit80_ok: c80Ok, line_count_ok: lineOk, verdict: v, warn_reasons: wrn};
+  }
+
+  function buildReceiptObj(p, cs){
+    var verd = deriveVerdict(p, cs);
+    var meta = {
+      eligible_mass_kg: Number(p.eligKg), eu_ets_micro_usd_per_t: Number(p.euEtsU), format: FORMAT_TAG,
+      has_non_deminimis: p.hasNonDeMin, line_count: p.lines.length, net_verification_roi_micro_usd: Number(p.netRoi),
+      omnibus_above_50t: p.above50t, portfolio_globally_exempt: p.globallyExempt,
+      total_certificates_actual_u: Number(p.totCertA), total_certificates_default_u: Number(p.totCertD),
+      total_cost_actual_micro_usd: Number(p.totCostA), total_cost_default_micro_usd: Number(p.totCostD),
+      total_mass_kg: Number(p.totMass), total_verification_savings_micro_usd: Number(p.totSave),
+      tr_ets_micro_usd_per_t: Number(p.trEtsU), verifier_fee_micro_usd: Number(p.verFeeU), year: p.year
+    };
+    var detail = {
+      currency: 'USD',
+      lines: p.lines.map(function(r){
+        return {
+          actual_direct_u: Number(r.actD), actual_indirect_u: Number(r.actI),
+          certificates_actual_u: Number(r.certA), certificates_default_u: Number(r.certD),
+          cn_code: r.cn, cost_actual_micro_usd: Number(r.costA), cost_default_micro_usd: Number(r.costD),
+          de_minimis_exempt: r.exempt, default_direct_u: Number(r.defD), default_indirect_u: Number(r.defI),
+          mass_kg: Number(r.massKg)
+        };
+      }),
+      zero_server_usd: '0.00 USD'
+    };
+    var prov = {cost_usd:'0.00 USD', finding_refs:FINDING_REFS, pool_id:POOL.pool_id, tool_version:VERSION, zero_pii:true};
+    var l0 = enc.encode(jcs({gate_verdict: verd, meta: meta}));
+    var l1 = enc.encode(jcs(detail));
+    var l2 = enc.encode(jcs({credit_shield: cs}));
+    var l3 = enc.encode(jcs(prov));
+    var lvs = [l0, l1, l2, l3];
+    var root = toHex(mth(lvs));
+    return {
+      inclusion_proofs: {leaf0_meta_path: inclusionPath(lvs, 0), leaf2_credit_path: inclusionPath(lvs, 2)},
+      receipt_id: RECEIPT_PREFIX + root.slice(0, 12).toUpperCase(),
+      rfc6962_leaf_count: 4,
+      rfc6962_merkle_root: root,
+      rfc8785_jcs: {credit_shield: cs, detail: detail, gate_verdict: verd, meta: meta, provenance: prov},
+      server_cost_usd: '0.00 USD'
+    };
+  }
+
+  function populateCnSelect(){
+    var sel = document.getElementById('inCn');
+    Object.keys(CATALOG).forEach(function(cn){
+      var p = CATALOG[cn];
+      var opt = document.createElement('option');
+      opt.value = cn; opt.textContent = cn + ' - ' + p.name;
+      sel.appendChild(opt);
+    });
+    syncCnDefaults();
+  }
+  function syncCnDefaults(){
+    var p = CATALOG[document.getElementById('inCn').value];
+    document.getElementById('inActDir').value = (Number(p.actD) / 1000000).toFixed(2);
+    document.getElementById('inDefDir').value = (Number(p.defD) / 1000000).toFixed(2);
+  }
+
+  function renderLinesTable(){
+    var tb = document.getElementById('linesBody');
+    tb.replaceChildren();
+    lines.forEach(function(ln, idx){
+      var p = CATALOG[ln.cn];
+      var tr = el('tr');
+      tr.appendChild(el('td', '', ln.cn));
+      tr.appendChild(el('td', '', p.sector));
+      tr.appendChild(el('td', '', (Number(ln.massKg)/1000).toFixed(1)));
+      tr.appendChild(el('td', '', (Number(ln.actD)/1000000).toFixed(2)));
+      tr.appendChild(el('td', '', (Number(ln.defD)/1000000).toFixed(2)));
+      var td = el('td');
+      var b = el('button', 'btn btn-sm', 'Sil'); b.type = 'button';
+      b.addEventListener('click', function(){ lines.splice(idx, 1); recalc(); });
+      td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
+    });
+  }
+
+  function renderChart(euEtsU, trEtsU){
+    var host = document.getElementById('chartHost');
+    host.replaceChildren();
+    if(!lines.length){ document.getElementById('trajMeta').textContent = 'Grafik icin en az 1 sevkiyat satiri ekleyin.'; return; }
+    var rows = [], maxVal = 1n;
+    for(var y = 2026; y <= 2034; y++){
+      var p = evalPortfolio(lines, y, euEtsU, trEtsU, 0n);
+      rows.push({y:y, defC:p.totCostD, actC:p.totCostA});
+      if(p.totCostD > maxVal) maxVal = p.totCostD;
+      if(p.totCostA > maxVal) maxVal = p.totCostA;
+    }
+    var W = 740, H = 220, padL = 62, padR = 16, padT = 18, padB = 30;
+    var svg = svgEl('svg', {class:'chart-svg', viewBox:'0 0 ' + W + ' ' + H, xmlns:'http://www.w3.org/2000/svg'});
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    for(var g = 0; g <= 4; g++){
+      var gy = padT + (plotH * g) / 4;
+      svg.appendChild(svgEl('line', {x1:padL, y1:gy.toFixed(1), x2:W-padR, y2:gy.toFixed(1), stroke:'#1f2c4a', 'stroke-width':'1'}));
+      var lblVal = (Number(maxVal) / 1000000) * (1 - g / 4);
+      var t = svgEl('text', {x:padL - 6, y:(gy + 3).toFixed(1), fill:'#99accf', 'font-size':'9', 'text-anchor':'end'});
+      t.textContent = Math.round(lblVal).toLocaleString('en-US');
+      svg.appendChild(t);
+    }
+    var step = plotW / rows.length;
+    rows.forEach(function(r, i){
+      var bx = padL + i * step + 6;
+      var bw = Math.max(8, (step - 16) / 2);
+      var hD = Number(r.defC) / Number(maxVal) * plotH;
+      var hA = Number(r.actC) / Number(maxVal) * plotH;
+      svg.appendChild(svgEl('rect', {x:bx.toFixed(1), y:(padT + plotH - hD).toFixed(1), width:bw.toFixed(1), height:Math.max(1, hD).toFixed(1), fill:'#ef4444'}));
+      svg.appendChild(svgEl('rect', {x:(bx + bw + 2).toFixed(1), y:(padT + plotH - hA).toFixed(1), width:bw.toFixed(1), height:Math.max(1, hA).toFixed(1), fill:'#22c55e'}));
+      var tx = svgEl('text', {x:(bx + bw).toFixed(1), y:H - 10, fill:'#cbd5e1', 'font-size':'10', 'text-anchor':'middle'});
+      tx.textContent = String(r.y);
+      svg.appendChild(tx);
+    });
+    host.appendChild(svg);
+    var r26 = rows[0], r30 = rows[4], r34 = rows[8];
+    document.getElementById('trajMeta').textContent = 'Kirmizi: AB Varsayilan (+Markup) | Yesil: Dogrulanmis Gercek Veri | 2026: ' + fmtUsd(r26.defC) + ' -> ' + fmtUsd(r26.actC) + ' | 2030 (%48.5 faz): ' + fmtUsd(r30.defC) + ' -> ' + fmtUsd(r30.actC) + ' | 2034 (%100): ' + fmtUsd(r34.defC) + ' -> ' + fmtUsd(r34.actC);
+  }
+
+  function recalc(){
+    renderSeq++;
+    lastReceipt = null;
+    document.getElementById('btnDlJson').disabled = true;
+    document.getElementById('btnSeal').disabled = (lines.length === 0);
+    document.getElementById('receiptOut').textContent = lines.length === 0 ? 'BLOK (KS2): Bos portfoy muhurlenemez — en az 1 CN satiri ekleyin.' : 'Girdiler degisti (seq=' + String(renderSeq) + '): TOCTOU korumasi aktif — yeni KS26V12-* makbuzu muhurleyin.';
+    renderLinesTable();
+
+    var yr = safeInt(document.getElementById('inYear').value, 2026, 2026, 2034);
+    var euEtsU = safeScaledBigInt(document.getElementById('inEuEts').value, 1000000, 82, 100000);
+    var trEtsU = safeScaledBigInt(document.getElementById('inTrEts').value, 1000000, 0, 100000);
+    var verFeeU = safeScaledBigInt(document.getElementById('inVerFee').value, 1000000, 4500, 500000);
+    var apiSpendU = safeScaledBigInt(document.getElementById('inApiSpend').value, 1000000, 0, 5000);
+    var horizon = safeInt(document.getElementById('inHorizon').value, 3, 1, 12);
+
+    lastCreditShield = computeCredit80(apiSpendU, horizon);
+    lastPortfolio = evalPortfolio(lines, yr, euEtsU, trEtsU, verFeeU);
+    var p = lastPortfolio, cs = lastCreditShield;
+    var verd = deriveVerdict(p, cs);
+
+    var csb = document.getElementById('creditShieldBox');
+    csb.className = 'banner ' + (cs.credit80_lock_pass ? 'ok' : 'bad');
+    csb.textContent = 'AKTIF SIFIR-NAKIT HAVUZU: ' + POOL.pool_id + ' (300.00 USD, bitis ' + POOL.expires_on + ') | %80 Tavan: 240.00 USD | Taban: 60.00 USD | ' + String(horizon) + ' Ay Toplam: ' + fmtUsd(BigInt(cs.horizon_spend_ucr)) + ' | Kalan: ' + fmtUsd(BigInt(cs.remaining_ucr)) + ' | 5*rem>=ini: ' + (cs.credit80_lock_pass ? 'PASS' : 'BLOCK') + ' | Kapi: ' + verd.verdict;
+
+    document.getElementById('kDefCost').textContent = fmtUsd(p.totCostD);
+    document.getElementById('kActCost').textContent = fmtUsd(p.totCostA);
+    document.getElementById('kSave').textContent = fmtUsd(p.totSave);
+    document.getElementById('kRoi').textContent = (p.netRoi >= 0n ? '+' : '') + fmtUsd(p.netRoi);
+
+    var sb = document.getElementById('statusBar');
+    sb.replaceChildren();
+    var pillCls = 'pill-ok', pillTxt = 'OMNIBUS <= 50t MUAF (' + (Number(p.eligKg)/1000).toFixed(1) + ' t)';
+    if(p.lines.length === 0){ pillCls = 'pill-bad'; pillTxt = 'BOS PORTFOY (MUHUR BLOKLU)'; }
+    else if(p.hasNonDeMin && !p.above50t){ pillCls = 'pill-bad'; pillTxt = 'HIDROJEN MUAF DISI (CBAM TABI | Elig=' + (Number(p.eligKg)/1000).toFixed(1) + ' t)'; }
+    else if(p.above50t){ pillCls = 'pill-warn'; pillTxt = 'OMNIBUS > 50t TABI (' + (Number(p.eligKg)/1000).toFixed(1) + ' t)'; }
+    sb.appendChild(el('span', pillCls, pillTxt));
+    sb.appendChild(el('span', 'badge', 'Ucretsiz Tahsisat: %' + (Number(FREE_ALLOC_BPS[yr])/100).toFixed(1) + ' | Faz-Cikisi: %' + ((10000 - Number(FREE_ALLOC_BPS[yr]))/100).toFixed(1)));
+    sb.appendChild(el('span', 'badge', 'Kapi Karari: ' + verd.verdict));
+
+    var tb = document.getElementById('resBody');
+    tb.replaceChildren();
+    p.lines.forEach(function(r){
+      var tr = el('tr');
+      tr.appendChild(el('td', '', r.cn));
+      tr.appendChild(el('td', '', (Number(r.massKg)/1000).toFixed(1)));
+      tr.appendChild(el('td', '', (Number(r.certD)/1000000).toFixed(2) + ' t'));
+      tr.appendChild(el('td', '', (Number(r.certA)/1000000).toFixed(2) + ' t'));
+      tr.appendChild(el('td', '', fmtUsd(r.costD)));
+      tr.appendChild(el('td', '', fmtUsd(r.costA)));
+      tr.appendChild(el('td', 'c-ok', fmtUsd(r.save)));
+      tr.appendChild(el('td', '', (Number(r.defPctBps)/100).toFixed(2) + '%'));
+      tb.appendChild(tr);
+    });
+    renderChart(euEtsU, trEtsU);
+  }
+
+  function sealReceipt(){
+    if(!lastPortfolio || !lastPortfolio.lines.length){ recalc(); return; }
+    lastReceipt = buildReceiptObj(lastPortfolio, lastCreditShield);
+    document.getElementById('btnDlJson').disabled = false;
+    var txt = JSON.stringify(lastReceipt, null, 2);
+    document.getElementById('receiptOut').textContent = txt;
+    document.getElementById('verifyBox').value = txt;
+  }
+
+  function verifyPastedReceipt(){
+    var outEl = document.getElementById('verifyOut');
+    try {
+      var raw = document.getElementById('verifyBox').value.trim();
+      if(!raw){ outEl.textContent = 'HATA: KS26V12-* JSON yapistirin.'; return; }
+      if(raw.indexOf(String.fromCharCode(36)) !== -1){ outEl.textContent = 'FAIL: KURAL3_CHR36_DETECTED'; return; }
+      var rc = JSON.parse(raw);
+      var b = rc.rfc8785_jcs;
+      if(!rc.receipt_id || !rc.receipt_id.startsWith(RECEIPT_PREFIX) || rc.rfc6962_leaf_count !== 4 || rc.server_cost_usd !== '0.00 USD' || !b || !b.meta || !b.detail || !b.credit_shield){
+        outEl.textContent = 'FAIL: MALFORMED_KS26V12_RECEIPT'; return;
+      }
+      var prov = {cost_usd:'0.00 USD', finding_refs:FINDING_REFS, pool_id:POOL.pool_id, tool_version:VERSION, zero_pii:true};
+      var l0 = enc.encode(jcs({gate_verdict: b.gate_verdict, meta: b.meta}));
+      var l1 = enc.encode(jcs(b.detail));
+      var l2 = enc.encode(jcs({credit_shield: b.credit_shield}));
+      var l3 = enc.encode(jcs(prov));
+      var root = toHex(mth([l0, l1, l2, l3]));
+      var inc0 = verifyInclusion(l0, 0, 4, (rc.inclusion_proofs && rc.inclusion_proofs.leaf0_meta_path) || [], rc.rfc6962_merkle_root);
+      var inc2 = verifyInclusion(l2, 2, 4, (rc.inclusion_proofs && rc.inclusion_proofs.leaf2_credit_path) || [], rc.rfc6962_merkle_root);
+      var inLns = (b.detail.lines || []).map(function(x){ return {cn:x.cn_code, massKg:BigInt(x.mass_kg), actD:BigInt(x.actual_direct_u), actI:BigInt(x.actual_indirect_u), defD:BigInt(x.default_direct_u), defI:BigInt(x.default_indirect_u)}; });
+      var reP = evalPortfolio(inLns, b.meta.year, BigInt(b.meta.eu_ets_micro_usd_per_t), BigInt(b.meta.tr_ets_micro_usd_per_t), BigInt(b.meta.verifier_fee_micro_usd));
+      var reCs = computeCredit80(BigInt(b.credit_shield.monthly_api_spend_ucr), b.credit_shield.horizon_months);
+      var reRc = buildReceiptObj(reP, reCs);
+      var reasons = [];
+      if(root !== rc.rfc6962_merkle_root) reasons.push('RFC6962_MERKLE_ROOT_MISMATCH');
+      if(RECEIPT_PREFIX + root.slice(0,12).toUpperCase() !== rc.receipt_id) reasons.push('RECEIPT_ID_PREFIX_MISMATCH');
+      if(!inc0) reasons.push('LEAF0_INCLUSION_PROOF_INVALID');
+      if(!inc2) reasons.push('LEAF2_INCLUSION_PROOF_INVALID');
+      if(jcs(reRc.rfc8785_jcs.meta) !== jcs(b.meta) || jcs(reRc.rfc8785_jcs.detail) !== jcs(b.detail)) reasons.push('ARITHMETIC_RECOMPUTE_MISMATCH');
+      if(jcs(reRc.rfc8785_jcs.credit_shield) !== jcs(b.credit_shield)) reasons.push('CREDIT_SHIELD_RECOMPUTE_MISMATCH');
+      if(jcs(reRc.rfc8785_jcs.gate_verdict) !== jcs(b.gate_verdict)) reasons.push('GATE_VERDICT_MISMATCH');
+      outEl.textContent = JSON.stringify({verified: reasons.length === 0, receipt_id: rc.receipt_id, verdict: reRc.rfc8785_jcs.gate_verdict.verdict, credit80_lock_pass: reCs.credit80_lock_pass, leaf0_ok: inc0, leaf2_ok: inc2, computed_root: root, reasons: reasons}, null, 2);
+    } catch (err) {
+      outEl.textContent = 'FAIL: ' + String(err);
+    }
+  }
+
+  function downloadText(name, mime, text){
+    var b = new Blob([text], {type:mime});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name; a.click();
+  }
+
+  function loadPreset(kind){
+    if(kind === 'mix'){
+      lines = [
+        {cn:'76042100', massKg:250000n, actD:1580000n, actI:0n, defD:2680000n, defI:0n},
+        {cn:'72142000', massKg:800000n, actD:460000n, actI:0n, defD:1180000n, defI:0n},
+        {cn:'25232900', massKg:1500000n, actD:680000n, actI:52000n, defD:840000n, defI:85000n}
+      ];
+    } else if(kind === 'alu'){
+      lines = [
+        {cn:'76042100', massKg:400000n, actD:1580000n, actI:0n, defD:2680000n, defI:0n},
+        {cn:'76042990', massKg:200000n, actD:1890000n, actI:0n, defD:3120000n, defI:0n},
+        {cn:'76012080', massKg:300000n, actD:720000n, actI:0n, defD:1920000n, defI:0n}
+      ];
+    } else if(kind === 'h2'){
+      lines = [{cn:'28041000', massKg:10000n, actD:8900000n, actI:450000n, defD:10400000n, defI:850000n}];
+    } else {
+      lines = [{cn:'76042100', massKg:45000n, actD:1580000n, actI:0n, defD:2680000n, defI:0n}];
+    }
+    recalc();
+  }
+
+  populateCnSelect();
+  document.getElementById('inCn').addEventListener('change', syncCnDefaults);
+  ['inYear','inEuEts','inTrEts','inVerFee','inApiSpend','inHorizon'].forEach(function(id){ document.getElementById(id).addEventListener('input', recalc); document.getElementById(id).addEventListener('change', recalc); });
+  document.getElementById('btnPreMix').addEventListener('click', function(){ loadPreset('mix'); });
+  document.getElementById('btnPreAlu').addEventListener('click', function(){ loadPreset('alu'); });
+  document.getElementById('btnPreH2').addEventListener('click', function(){ loadPreset('h2'); });
+  document.getElementById('btnPreSmall').addEventListener('click', function(){ loadPreset('small'); });
+  document.getElementById('btnClear').addEventListener('click', function(){ lines=[]; recalc(); });
+  document.getElementById('btnAdd').addEventListener('click', function(){
+    var cn = document.getElementById('inCn').value;
+    var p = CATALOG[cn];
+    var kg = safeScaledBigInt(document.getElementById('inTonnes').value, 1000, 100, 100000000);
+    if(kg < 1000n) kg = 1000n;
+    var actD = safeScaledBigInt(document.getElementById('inActDir').value, 1000000, Number(p.actD)/1000000, 100000);
+    var defD = safeScaledBigInt(document.getElementById('inDefDir').value, 1000000, Number(p.defD)/1000000, 100000);
+    lines.push({cn:cn, massKg:kg, actD:actD, actI:p.actI, defD:defD, defI:p.defI});
+    recalc();
+  });
+  document.getElementById('btnSeal').addEventListener('click', sealReceipt);
+  document.getElementById('btnVerify').addEventListener('click', verifyPastedReceipt);
+  document.getElementById('btnDlJson').addEventListener('click', function(){
+    if(!lastReceipt) return;
+    downloadText(lastReceipt.receipt_id + '.ks26v12.json', 'application/json;charset=utf-8', JSON.stringify(lastReceipt, null, 2) + '\n');
+  });
+  document.getElementById('btnDlCsv').addEventListener('click', function(){
+    if(!lastPortfolio || !lastPortfolio.lines.length) return;
+    var rows = ['year,cn_code,sector,mass_tonnes,certificates_default_tco2e,certificates_actual_tco2e,cost_default_usd,cost_actual_usd,savings_usd'];
+    lastPortfolio.lines.forEach(function(r){
+      rows.push([lastPortfolio.year, r.cn, r.sector, (Number(r.massKg)/1000).toFixed(3), (Number(r.certD)/1000000).toFixed(6), (Number(r.certA)/1000000).toFixed(6), (Number(r.costD)/1000000).toFixed(2), (Number(r.costA)/1000000).toFixed(2), (Number(r.save)/1000000).toFixed(2)].join(','));
+    });
+    downloadText('karbonsinir_cbam_' + lastPortfolio.year + '.csv', 'text/csv;charset=utf-8', rows.join('\n') + '\n');
+  });
+
+  loadPreset('mix');
+})();</script>
+</body>
+</html>

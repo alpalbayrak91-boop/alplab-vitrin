@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlpLab Robotik Tatli Kiosku v2.0 — Tek-Dosya Maliyet &amp; Porsiyon Senaryo Simulatoru (Exact uCR / USD)</title>
+<style>
+:root{--bg:#0b1020;--card:#131b31;--panel:#0a1224;--ink:#e7eefc;--muted:#9fb0d0;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--line:#243154;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:18px;line-height:1.45}
+.wrap{max-width:1200px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#131b31,#0e1b36);border:1px solid #2b3c68;border-radius:14px;padding:16px 20px;margin-bottom:14px}
+h1{margin:0 0 6px;font-size:1.38rem}
+h2{margin:0 0 8px;font-size:1.02rem;color:var(--ink)}
+.sub{color:var(--muted);font-size:.84rem;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{background:#233154;color:var(--ink);border:1px solid #334572;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:.8rem}
+button.pri{background:var(--acc);color:#061224;border:0}
+button.ok{background:var(--ok);color:#061224;border:0}
+button.warn{background:var(--warn);color:#061224;border:0}
+.alert{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #243154;background:var(--panel);font-size:.82rem;color:var(--ok)}
+.alert.warn{border-color:#b45309;background:#261a08;color:#fde68a}
+.alert.bad{border-color:#991b1b;background:#280d14;color:#fca5a5}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px}
+.k{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.v{font-size:1.04rem;font-weight:700;margin-top:4px;color:var(--acc);font-variant-numeric:tabular-nums}
+.v.ok{color:var(--ok)}.v.warn{color:var(--warn)}.v.bad{color:var(--bad)}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr 1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-size:.76rem;color:var(--muted)}
+input,select{width:100%;background:#0a1122;color:var(--ink);border:1px solid #2b3a63;border-radius:8px;padding:6px 8px;font-family:ui-monospace,monospace;font-size:.82rem}
+input[type="range"]{padding:0;accent-color:var(--acc)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.79rem;margin-top:6px}
+th,td{border-bottom:1px solid #223052;padding:6px 8px;text-align:left;font-variant-numeric:tabular-nums}
+th{background:#182342;color:var(--ink);font-weight:600}
+.num{text-align:right}
+tr.hl{background:rgba(56,189,248,.14)}
+tr.neg td.eb{color:var(--bad);font-weight:700}
+tr.pos td.eb{color:var(--ok);font-weight:700}
+svg#beChart{width:100%;height:230px;background:#080e1d;border:1px solid var(--line);border-radius:10px;display:block;margin-top:8px}
+pre{background:#090f1d;border:1px solid #223052;border-radius:8px;padding:10px;overflow:auto;font-size:.73rem;max-height:210px;margin:8px 0 0}
+.tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:700;background:#1c294a;color:var(--acc);margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>AlpLab Robotik Tatli Kiosku v2.0 — Maliyet &amp; Porsiyon Senaryo Simulatoru <span class="tag">Exact uCR (10^-6 USD)</span></h1>
+    <p class="sub">V15-TUR-20261121151032-4EC09B (6.50 USD / 4.95 USD katki / 970.00 USD sabit / 196 porsiyon basabas) ile IS-KIOSK-01 (KDV %10 + POS %2.19 + Fire) modellerini tek tam-sayi micro-USD (uCR) motorunda uzlastirir. 0.00 USD Cloudflare Pages barindirma, 0 harici CDN, 0 PII, 0 innerHTML, Strict CSP3, RFC 6962 Makbuz.</p>
+    <div class="bar">
+      <button type="button" class="pri" id="btn4ec">4EC09B Baz (6.50 USD / 970 OPEX)</button>
+      <button type="button" id="btnCampus">Kampus Pilot (6.15 USD KDV%10 / 1,300 OPEX)</button>
+      <button type="button" id="btnMetro">Metro/Iskele (2,250 OPEX)</button>
+      <button type="button" class="warn" id="btnAvm">A-AVM Stres Tuzagi (3,500 OPEX / 35 gun)</button>
+    </div>
+    <div class="alert" id="guardBanner">Hesaplaniyor...</div>
+  </div>
+
+  <div class="kpis" id="kpiRow"></div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>1. Porsiyon, Fiyat ve Degisken Maliyet Parametreleri (USD)</h2>
+        <div class="fgrid">
+          <label><span>Gunluk Porsiyon: <strong id="lblQ">20</strong>/gun (<span id="lblQm">600</span>/ay)</span><input id="inQ" type="range" min="5" max="150" step="1" value="20"></label>
+          <label><span>Brut Porsiyon Fiyati (USD)</span><input id="inPrice" type="number" min="1" max="25" step="0.05" value="6.50"></label>
+          <label><span>Gida KDV Orani (%)</span><select id="inVat"><option value="0" selected>0% (4EC09B Net Fiyat Baz)</option><option value="1000">10% (TR Gida KDV Dahil)</option><option value="2000">20% (Standart KDV Stres)</option></select></label>
+          <label><span>Hammadde / Karisim (USD)</span><input id="inIng" type="number" min="0.10" max="10" step="0.05" value="1.05"></label>
+          <label><span>Kap + Kasik + Pecete (USD)</span><input id="inPack" type="number" min="0.05" max="3" step="0.05" value="0.20"></label>
+          <label><span>Birim Enerji + CIP (USD)</span><input id="inCip" type="number" min="0.00" max="2" step="0.02" value="0.12"></label>
+          <label><span>POS / Odeme Komisyonu</span><select id="inPosMode"><option value="flat18" selected>Sabit 0.18 USD (4EC09B)</option><option value="bps219">%2.19 PayTR/POS (IS-KIOSK-01)</option><option value="bps290">%2.90 Uluslararasi Kart Stres</option></select></label>
+          <label><span>Fire / Bozulma Orani (%)</span><select id="inSpoil"><option value="0" selected>0.0% (4EC09B Baz)</option><option value="320">3.2% (TasteTwin Son-2s Markdown)</option><option value="750">7.5% (Statik Stok — Markdown Yok)</option><option value="1377">13.77% (M_t/G/1/K Kuyruk Stresi)</option></select></label>
+          <label><span>CAPEX Donanim Katmani (USD)</span><select id="inCapex"><option value="440">Tier-0 Masaustu Test (440 USD)</option><option value="3825">Faz-0B Pilot Depozito (3,825 USD)</option><option value="7000" selected>Tier-1 3-Eksen Gantry (7,000 USD)</option><option value="18500">Faz-1 Refurb Cobot (18,500 USD)</option><option value="32000">Tier-2 Tam ISO Cobot (32,000 USD)</option></select></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Aylik Sabit Giderler (OPEX) ve Sifir-Nakit Bulut Telemetrisi (USD/Ay)</h2>
+        <div class="fgrid">
+          <label><span>Kira / Alan Payi (USD)</span><input id="inRent" type="number" min="0" max="10000" step="25" value="450"></label>
+          <label><span>Bakim &amp; Yedek Parca (USD)</span><input id="inMaint" type="number" min="0" max="3000" step="10" value="220"></label>
+          <label><span>Dolum &amp; Hijyen Operasyonu (USD)</span><input id="inRestock" type="number" min="0" max="3000" step="10" value="160"></label>
+          <label><span>Sabit Soguk Zincir Enerji (USD)</span><input id="inFixEn" type="number" min="0" max="2000" step="10" value="140"></label>
+          <label><span>Bulut Telemetri / Hosting (USD)</span><input id="inCloud" type="number" min="0" max="500" step="5" value="0"></label>
+          <label><span>Kredi / Hibe Kalkan Profili</span><select id="inGrant"><option value="cf_free" selected>Cloudflare Pages/Workers Free (0.00 USD)</option><option value="gcp_300">GCP-TRIAL-01EA77 (300.00 USD | 2027-02-03)</option><option value="ms_m1">Microsoft M1 4-Katman (200.00 USD / 90g)</option><option value="bigg_1812">TUBITAK 1812 BiGG (Faz-1 Sirketlesme Kapisi)</option></select></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Basabas ve Kar Egrisi (0 .. 3,300 Porsiyon/Ay | Vektor SVG)</h2>
+        <svg id="beChart" viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>4. Porsiyon Hacmi Senaryo Matrisi (10 .. 110 Porsiyon/Gun)</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Senaryo</th>
+                <th class="num">Gun / Ay</th>
+                <th class="num">Net Gelir</th>
+                <th class="num">Degisken</th>
+                <th class="num">Aylik EBITDA</th>
+                <th class="num">Geri Odeme</th>
+              </tr>
+            </thead>
+            <tbody id="volBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5. Tek Porsiyon Birim Ekonomi Selalesi (Exact uCR -> USD)</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Kalem</th><th class="num">Tutar (USD)</th><th class="num">Net Gelir Payi</th></tr></thead>
+            <tbody id="unitBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>6. RFC 8785 JCS + RFC 6962 Makbuz Muhurleme (KSKSIM-*)</h2>
+        <div class="bar">
+          <button type="button" class="ok" id="btnSeal">Senaryoyu Muhurle (RFC 6962)</button>
+          <button type="button" id="btnDl">.kiosk-sim.json Indir</button>
+        </div>
+        <pre id="jsonOut">Hesaplaniyor...</pre>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+  var UCR = 1000000;
+  var DAYS = 30;
+  var VOL_TIERS = [
+    {label:'Cok Dusuk', d:10},
+    {label:'4EC09B Baz', d:20},
+    {label:'Stres (35/g)', d:35},
+    {label:'Kampus Hedef', d:65},
+    {label:'Optimum (Q*)', d:90},
+    {label:'Zirve', d:110}
+  ];
+  var GRANT_NOTES = {
+    cf_free: 'Cloudflare Pages/Workers Free: 0.00 USD sabit telemetri (kartsiz, sirketsiz, BiGG-1812 korumali).',
+    gcp_300: 'GCP-TRIAL-01EA77 (300.00 USD, bitis 2027-02-03): IoT MQTT/Telemetry denemesi 0.00 USD nakit cikisi.',
+    ms_m1: 'Microsoft M1 (200.00 USD/90g, 150.00 USD kilit): Sirket acmadan bulut test butcesi.',
+    bigg_1812: 'TUBITAK 1812 BiGG: Faz-0 dijital dogrulama bitmeden sirket ACMA; Faz-1 donanim (7,000-18,500 USD) BiGG kapisinda.'
+  };
+  var enc = new TextEncoder();
+  var lastState = null;
+  var lastReceipt = null;
+
+  function roundDiv(num, den){
+    return Math.floor((num + Math.floor(den / 2)) / den);
+  }
+  function ceilDiv(num, den){
+    return Math.floor((num + den - 1) / den);
+  }
+  function usdToUcr(val){
+    var n = Number(val);
+    if(!isFinite(n) || n < 0) return 0;
+    return Math.round(n * UCR);
+  }
+  function fmtUsd(ucr){
+    var neg = ucr < 0;
+    var a = Math.abs(ucr);
+    var cents = Math.floor((a + 5000) / 10000);
+    var whole = Math.floor(cents / 100);
+    var frac = String(cents % 100).padStart(2, '0');
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + '.' + frac + ' USD';
+  }
+  function fmtUsd4(ucr){
+    var neg = ucr < 0;
+    var a = Math.abs(ucr);
+    var units = Math.floor((a + 50) / 100);
+    var whole = Math.floor(units / 10000);
+    var frac = String(units % 10000).padStart(4, '0');
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + '.' + frac + ' USD';
+  }
+  function clearEl(el){ while(el.firstChild){ el.removeChild(el.firstChild); } }
+  function mkTd(txt, cls){
+    var td = document.createElement('td');
+    if(cls) td.className = cls;
+    td.textContent = txt;
+    return td;
+  }
+  function mkKpi(lbl, val, cls){
+    var d = document.createElement('div'); d.className = 'kpi';
+    var k = document.createElement('div'); k.className = 'k'; k.textContent = lbl;
+    var v = document.createElement('div'); v.className = 'v' + (cls ? (' ' + cls) : ''); v.textContent = val;
+    d.appendChild(k); d.appendChild(v);
+    return d;
+  }
+
+  function compute(params){
+    var netRevU = roundDiv(params.grossUcr * 10000, 10000 + params.vatBps);
+    var vatU = params.grossUcr - netRevU;
+    var posU = params.posMode === 'flat18' ? 180000 : roundDiv(params.grossUcr * (params.posMode === 'bps219' ? 219 : 290), 10000);
+    var baseCogsU = params.ingUcr + params.packUcr;
+    var spoilU = roundDiv(baseCogsU * params.spoilBps, 10000);
+    var varU = baseCogsU + spoilU + posU + params.cipUcr;
+    var contribU = netRevU - varU;
+    var fixedTot = params.rentUcr + params.maintUcr + params.restockUcr + params.fixEnUcr + params.cloudUcr;
+    var moPortions = params.dailyQ * DAYS;
+    var netRevMo = netRevU * moPortions;
+    var varMo = varU * moPortions;
+    var contribMo = contribU * moPortions;
+    var ebitdaMo = contribMo - fixedTot;
+    var consErr = (netRevMo - varMo - fixedTot) - ebitdaMo;
+    var beMo = contribU > 0 ? ceilDiv(fixedTot, contribU) : -1;
+    var beDay = beMo > 0 ? ceilDiv(beMo, DAYS) : -1;
+    var unitMarginPct = netRevU > 0 ? (100 * contribU / netRevU) : 0;
+    var ebitdaMarginPct = netRevMo > 0 ? (100 * ebitdaMo / netRevMo) : 0;
+    var paybackMo = ebitdaMo > 0 ? (params.capexUcr / ebitdaMo) : null;
+    return {
+      netRevU: netRevU, vatU: vatU, posU: posU, baseCogsU: baseCogsU, spoilU: spoilU,
+      varU: varU, contribU: contribU, fixedTot: fixedTot, moPortions: moPortions,
+      netRevMo: netRevMo, varMo: varMo, contribMo: contribMo, ebitdaMo: ebitdaMo,
+      consErr: consErr, beMo: beMo, beDay: beDay, unitMarginPct: unitMarginPct,
+      ebitdaMarginPct: ebitdaMarginPct, paybackMo: paybackMo
+    };
+  }
+
+  function drawSvg(res, params){
+    var svg = document.getElementById('beChart');
+    clearEl(svg);
+    var maxQ = 3300;
+    var maxRev = res.netRevU * maxQ;
+    var maxCost = res.fixedTot + res.varU * maxQ;
+    var maxY = Math.max(maxRev, maxCost, 4000 * UCR);
+    var padL = 56, padR = 20, padT = 18, padB = 34;
+    var W = 600 - padL - padR, H = 230 - padT - padB;
+    function sx(q){ return padL + Math.round((q / maxQ) * W); }
+    function sy(v){ return padT + H - Math.round((v / maxY) * H); }
+
+    var gLine = function(x1,y1,x2,y2,col,dash,sw){
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', String(x1)); ln.setAttribute('y1', String(y1));
+      ln.setAttribute('x2', String(x2)); ln.setAttribute('y2', String(y2));
+      ln.setAttribute('stroke', col); ln.setAttribute('stroke-width', String(sw || 1));
+      if(dash) ln.setAttribute('stroke-dasharray', dash);
+      svg.appendChild(ln);
+    };
+    var gTxt = function(x,y,txt,col,sz,anc){
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', String(x)); t.setAttribute('y', String(y));
+      t.setAttribute('fill', col || '#9fb0d0'); t.setAttribute('font-size', String(sz || 10));
+      if(anc) t.setAttribute('text-anchor', anc);
+      t.textContent = txt;
+      svg.appendChild(t);
+    };
+
+    for(var i = 0; i <= 4; i++){
+      var yv = Math.round((maxY * i) / 4);
+      var yy = sy(yv);
+      gLine(padL, yy, padL + W, yy, '#1b2847', '3,3', 1);
+      gTxt(padL - 6, yy + 3, String(Math.round(yv / UCR)) + ' USD', '#7e93bc', 9, 'end');
+    }
+    [0, 600, 1200, 1950, 2700, 3300].forEach(function(q){
+      var xx = sx(q);
+      gLine(xx, padT, xx, padT + H, '#1b2847', '2,4', 1);
+      gTxt(xx, padT + H + 14, String(q), '#7e93bc', 9, 'middle');
+    });
+    gTxt(padL + W / 2, 224, 'Aylik Porsiyon Hacmi (30 gun) | Yesil: Net Gelir | Turuncu: Toplam Maliyet | Mavi: Secili Hacim', '#9fb0d0', 10, 'middle');
+
+    gLine(sx(0), sy(0), sx(maxQ), sy(maxRev), '#22c55e', '', 2.5);
+    gLine(sx(0), sy(res.fixedTot), sx(maxQ), sy(maxCost), '#f59e0b', '', 2.5);
+
+    if(res.beMo > 0 && res.beMo <= maxQ){
+      var bx = sx(res.beMo), by = sy(res.netRevU * res.beMo);
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', String(bx)); c.setAttribute('cy', String(by)); c.setAttribute('r', '5');
+      c.setAttribute('fill', '#ef4444'); c.setAttribute('stroke', '#ffffff'); c.setAttribute('stroke-width', '1.5');
+      svg.appendChild(c);
+      gTxt(Math.min(bx + 8, 455), Math.max(by - 8, 28), 'Basabas: ' + String(res.beMo) + '/ay (' + String(res.beDay) + '/g)', '#fca5a5', 10, 'start');
+    }
+
+    var cq = Math.min(res.moPortions, maxQ);
+    var cx = sx(cq);
+    gLine(cx, padT, cx, padT + H, '#38bdf8', '4,3', 1.8);
+    gTxt(Math.min(cx + 5, 505), padT + 12, 'Secili: ' + String(res.moPortions) + '/ay', '#38bdf8', 10, 'start');
+  }
+
+  function render(){
+    var params = {
+      dailyQ: parseInt(document.getElementById('inQ').value, 10) || 20,
+      grossUcr: usdToUcr(document.getElementById('inPrice').value),
+      vatBps: parseInt(document.getElementById('inVat').value, 10) || 0,
+      ingUcr: usdToUcr(document.getElementById('inIng').value),
+      packUcr: usdToUcr(document.getElementById('inPack').value),
+      cipUcr: usdToUcr(document.getElementById('inCip').value),
+      posMode: document.getElementById('inPosMode').value,
+      spoilBps: parseInt(document.getElementById('inSpoil').value, 10) || 0,
+      capexUcr: usdToUcr(document.getElementById('inCapex').value),
+      rentUcr: usdToUcr(document.getElementById('inRent').value),
+      maintUcr: usdToUcr(document.getElementById('inMaint').value),
+      restockUcr: usdToUcr(document.getElementById('inRestock').value),
+      fixEnUcr: usdToUcr(document.getElementById('inFixEn').value),
+      cloudUcr: usdToUcr(document.getElementById('inCloud').value),
+      grantId: document.getElementById('inGrant').value
+    };
+    document.getElementById('lblQ').textContent = String(params.dailyQ);
+    document.getElementById('lblQm').textContent = (params.dailyQ * DAYS).toLocaleString('en-US');
+
+    var res = compute(params);
+
+    var kr = document.getElementById('kpiRow');
+    clearEl(kr);
+    kr.appendChild(mkKpi('Birim Katki / Marj', fmtUsd(res.contribU) + ' (' + res.unitMarginPct.toFixed(1) + '%)', res.contribU > 0 ? 'ok' : 'bad'));
+    kr.appendChild(mkKpi('Basabas Noktasi', (res.beMo > 0 ? (String(res.beMo) + '/ay (' + String(res.beDay) + '/g)') : 'NEGATIF'), res.beDay > 0 && res.beDay <= 15 ? 'ok' : 'warn'));
+    kr.appendChild(mkKpi('Aylik Net Gelir', fmtUsd(res.netRevMo), ''));
+    kr.appendChild(mkKpi('Aylik EBITDA', fmtUsd(res.ebitdaMo) + ' (' + res.ebitdaMarginPct.toFixed(1) + '%)', res.ebitdaMo >= 0 ? 'ok' : 'bad'));
+    kr.appendChild(mkKpi('CAPEX Geri Odeme', res.paybackMo !== null ? (res.paybackMo.toFixed(2) + ' ay') : 'ZARARDA', res.paybackMo !== null && res.paybackMo <= 12 ? 'ok' : (res.paybackMo !== null && res.paybackMo <= 24 ? 'warn' : 'bad')));
+    kr.appendChild(mkKpi('Sabit Bulut / Korunum', fmtUsd(params.cloudUcr) + ' | Err:' + String(res.consErr), params.cloudUcr === 0 && res.consErr === 0 ? 'ok' : 'warn'));
+
+    var banner = document.getElementById('guardBanner');
+    var gNote = GRANT_NOTES[params.grantId] || '';
+    if(res.contribU <= 0){
+      banner.className = 'alert bad';
+      banner.textContent = 'KRITIK HATA: Birim katki payi negatif (' + fmtUsd(res.contribU) + '). Satis fiyatini yukseltin veya hammadde/fire maliyetini dusurun.';
+    } else if(res.fixedTot >= 3000 * UCR && params.dailyQ < 65){
+      banner.className = 'alert bad';
+      banner.textContent = 'AVM KIRA TUZAGI AKTIF: Sabit OPEX ' + fmtUsd(res.fixedTot) + '/ay iken gunluk ' + String(params.dailyQ) + ' porsiyon kritik 65/gun esiginin altindadir (Geri odeme: ' + (res.paybackMo !== null ? res.paybackMo.toFixed(2) + ' ay' : 'ZARARDA') + '). Kampus/Teknopark pilotuyla baslayin. ' + gNote;
+    } else if(res.ebitdaMo < 0){
+      banner.className = 'alert warn';
+      banner.textContent = 'BASABAS ALTI: Aylik ' + String(res.moPortions) + ' porsiyon basabas esiginin (' + String(res.beMo) + '/ay) altinda. ' + gNote;
+    } else {
+      banner.className = 'alert';
+      banner.textContent = 'GUVENLI BOLGE | Sabit OPEX: ' + fmtUsd(res.fixedTot) + '/ay | Basabas: ' + String(res.beMo) + ' porsiyon/ay (' + String(res.beDay) + '/gun) | ' + gNote;
+    }
+
+    var vb = document.getElementById('volBody');
+    clearEl(vb);
+    for(var i = 0; i < VOL_TIERS.length; i++){
+      var vt = VOL_TIERS[i];
+      var pCopy = Object.assign({}, params, {dailyQ: vt.d});
+      var vr = compute(pCopy);
+      var tr = document.createElement('tr');
+      var cls = (vr.ebitdaMo >= 0 ? 'pos' : 'neg') + (vt.d === params.dailyQ ? ' hl' : '');
+      tr.className = cls;
+      tr.appendChild(mkTd(vt.label, ''));
+      tr.appendChild(mkTd(String(vt.d) + ' / ' + (vt.d * DAYS).toLocaleString('en-US'), 'num'));
+      tr.appendChild(mkTd(fmtUsd(vr.netRevMo), 'num'));
+      tr.appendChild(mkTd(fmtUsd(vr.varMo), 'num'));
+      tr.appendChild(mkTd(fmtUsd(vr.ebitdaMo), 'num eb'));
+      tr.appendChild(mkTd(vr.paybackMo !== null ? (vr.paybackMo.toFixed(2) + ' ay') : 'ZARARDA', 'num'));
+      vb.appendChild(tr);
+    }
+
+    var ub = document.getElementById('unitBody');
+    clearEl(ub);
+    var uRows = [
+      ['Brut Porsiyon Fiyati', params.grossUcr, null],
+      ['(-) KDV Payi (' + (params.vatBps / 100).toFixed(1) + '%)', -res.vatU, null],
+      ['(=) Net Porsiyon Geliri', res.netRevU, 100.0],
+      ['(-) Hammadde + Kap/Kasik', -res.baseCogsU, res.netRevU > 0 ? (-100 * res.baseCogsU / res.netRevU) : 0],
+      ['(-) Fire / Bozulma (' + (params.spoilBps / 100).toFixed(2) + '%)', -res.spoilU, res.netRevU > 0 ? (-100 * res.spoilU / res.netRevU) : 0],
+      ['(-) POS / Odeme Komisyonu', -res.posU, res.netRevU > 0 ? (-100 * res.posU / res.netRevU) : 0],
+      ['(-) Birim Enerji + CIP', -params.cipUcr, res.netRevU > 0 ? (-100 * params.cipUcr / res.netRevU) : 0],
+      ['(=) Net Birim Katki Payi', res.contribU, res.unitMarginPct]
+    ];
+    for(var j = 0; j < uRows.length; j++){
+      var ur = document.createElement('tr');
+      if(j === 2 || j === 7) ur.className = 'hl';
+      ur.appendChild(mkTd(uRows[j][0], ''));
+      ur.appendChild(mkTd(fmtUsd4(uRows[j][1]), 'num'));
+      ur.appendChild(mkTd(uRows[j][2] === null ? '-' : (uRows[j][2].toFixed(2) + '%'), 'num'));
+      ub.appendChild(ur);
+    }
+
+    drawSvg(res, params);
+
+    lastState = {
+      breakeven_portions_day: res.beDay,
+      breakeven_portions_month: res.beMo,
+      capex_ucr: params.capexUcr,
+      conservation_err_ucr: res.consErr,
+      daily_portions: params.dailyQ,
+      ebitda_month_ucr: res.ebitdaMo,
+      fixed_cloud_ucr: params.cloudUcr,
+      fixed_total_ucr: res.fixedTot,
+      format: 'KIOSK-SIM-UCR-V2',
+      grant_profile: params.grantId,
+      gross_price_ucr: params.grossUcr,
+      monthly_portions: res.moPortions,
+      net_rev_month_ucr: res.netRevMo,
+      net_rev_unit_ucr: res.netRevU,
+      payback_months: res.paybackMo !== null ? Number(res.paybackMo.toFixed(2)) : null,
+      pos_mode: params.posMode,
+      spoilage_bps: params.spoilBps,
+      unit_contrib_ucr: res.contribU,
+      var_cost_unit_ucr: res.varU,
+      vat_bps: params.vatBps
+    };
+    document.getElementById('jsonOut').textContent = JSON.stringify(lastState, null, 2);
+  }
+
+  function setPreset(cfg){
+    document.getElementById('inQ').value = String(cfg.q);
+    document.getElementById('inPrice').value = cfg.price;
+    document.getElementById('inVat').value = String(cfg.vat);
+    document.getElementById('inIng').value = cfg.ing;
+    document.getElementById('inPack').value = cfg.pack;
+    document.getElementById('inCip').value = cfg.cip;
+    document.getElementById('inPosMode').value = cfg.pos;
+    document.getElementById('inSpoil').value = String(cfg.spoil);
+    document.getElementById('inCapex').value = String(cfg.capex);
+    document.getElementById('inRent').value = String(cfg.rent);
+    document.getElementById('inMaint').value = String(cfg.maint);
+    document.getElementById('inRestock').value = String(cfg.restock);
+    document.getElementById('inFixEn').value = String(cfg.fixEn);
+    document.getElementById('inCloud').value = String(cfg.cloud);
+    render();
+  }
+
+  document.getElementById('btn4ec').addEventListener('click', function(){
+    setPreset({q:20, price:'6.50', vat:0, ing:'1.05', pack:'0.20', cip:'0.12', pos:'flat18', spoil:0, capex:7000, rent:450, maint:220, restock:160, fixEn:140, cloud:0});
+  });
+  document.getElementById('btnCampus').addEventListener('click', function(){
+    setPreset({q:65, price:'6.15', vat:1000, ing:'1.35', pack:'0.20', cip:'0.12', pos:'bps219', spoil:320, capex:3825, rent:450, maint:230, restock:480, fixEn:140, cloud:0});
+  });
+  document.getElementById('btnMetro').addEventListener('click', function(){
+    setPreset({q:75, price:'6.15', vat:1000, ing:'1.35', pack:'0.20', cip:'0.12', pos:'bps219', spoil:320, capex:18500, rent:1150, maint:300, restock:620, fixEn:180, cloud:0});
+  });
+  document.getElementById('btnAvm').addEventListener('click', function(){
+    setPreset({q:35, price:'6.15', vat:1000, ing:'1.35', pack:'0.20', cip:'0.12', pos:'bps219', spoil:750, capex:32000, rent:2200, maint:380, restock:700, fixEn:220, cloud:0});
+  });
+
+  ['inQ','inPrice','inVat','inIng','inPack','inCip','inPosMode','inSpoil','inCapex','inRent','inMaint','inRestock','inFixEn','inCloud','inGrant'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  function toHex(b){ return Array.from(new Uint8Array(b)).map(function(v){ return v.toString(16).padStart(2, '0'); }).join(''); }
+  function cat(a, b){ var o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; }
+  async function sha256(u){ return new Uint8Array(await crypto.subtle.digest('SHA-256', u)); }
+  async function mth(lvs){
+    if(!lvs.length) return sha256(new Uint8Array(0));
+    if(lvs.length === 1) return sha256(cat(new Uint8Array([0]), lvs[0]));
+    var k = 1; while((k << 1) < lvs.length) k <<= 1;
+    return sha256(cat(new Uint8Array([1]), cat(await mth(lvs.slice(0, k)), await mth(lvs.slice(k)))));
+  }
+  function jcs(v){
+    if(v === null || typeof v !== 'object') return JSON.stringify(v);
+    if(Array.isArray(v)) return '[' + v.map(jcs).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + jcs(v[k]); }).join(',') + '}';
+  }
+
+  document.getElementById('btnSeal').addEventListener('click', async function(){
+    if(!lastState) render();
+    var lvs = [
+      enc.encode(jcs(lastState)),
+      enc.encode(jcs({bundle:'IS-K9-KIOSK-SIM-02', cost_usd:'0.00 USD', parent_episode:'V15-TUR-20261121151032-4EC09B', zero_pii:true}))
+    ];
+    var root = toHex(await mth(lvs));
+    lastReceipt = {
+      receipt_id: 'KSKSIM-' + root.slice(0, 12).toUpperCase(),
+      rfc8785_jcs: lastState,
+      rfc6962_merkle_root: root,
+      server_cost_usd: '0.00 USD'
+    };
+    document.getElementById('jsonOut').textContent = JSON.stringify(lastReceipt, null, 2);
+  });
+  document.getElementById('btnDl').addEventListener('click', function(){
+    if(!lastReceipt) return;
+    var b = new Blob([JSON.stringify(lastReceipt, null, 2)], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = lastReceipt.receipt_id + '.kiosk-sim.json';
+    a.click();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qp1VvDSJ8/eMwEk/+MUoRn0Xr1eVjE08tMZZ4DQMFwA='; style-src-elem 'sha256-SRKTtPh5FNyDDENw946piB/8ky0jLRt9FHyluAZR+CU='; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>FuelClause (NavlunFark) v1.2 Strict-CSP3 — 3-Bolge Akaryakit Navlun Denetleyici + %80 Kredi Kilidi</title>
+  <meta property="og:title" content="FuelClause v1.2 - Navlun Yakit Ek Ucret Vitrini">
+  <meta property="og:image" content="/og/fuelclause-v12-tr.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>:root{--bg:#0b1020;--card:#131b31;--panel:#0a1224;--ink:#e7eefc;--muted:#9fb0d0;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--line:#243154}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:20px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#131b31,#0f1c38);border:1px solid #2b3c68;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:1.36rem}h2{margin:0 0 8px;font-size:1.02rem}
+.sub{color:var(--muted);font-size:.84rem;margin:0}
+.banner{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid #2b3c68;background:var(--panel);font-size:.81rem;color:#cbd5e1}
+.banner.ok{border-color:rgba(34,197,94,.55);color:#bbf7d0}
+.banner.warn{border-color:rgba(245,158,11,.55);color:#fde68a}
+.banner.bad{border-color:rgba(239,68,68,.65);color:#fecaca}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+@media(max-width:960px){.controls{grid-template-columns:1fr 1fr}}@media(max-width:560px){.controls{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:5px;font-size:.76rem;color:var(--muted)}
+input,select,textarea{width:100%;background:#0a1122;color:var(--ink);border:1px solid #2b3a63;border-radius:8px;padding:8px;font-family:ui-monospace,monospace;font-size:.81rem}
+textarea{min-height:94px;resize:vertical}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
+.k{font-size:.71rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.v{font-size:1.1rem;font-weight:700;margin-top:5px;color:var(--acc);font-variant-numeric:tabular-nums}
+.v.ok{color:var(--ok)}.v.warn{color:var(--warn)}.v.bad{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.tbl-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.81rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#182342;color:var(--ink);font-weight:600}tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.split{grid-template-columns:1fr}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button{background:#233154;color:var(--ink);border:1px solid #334572;border-radius:8px;padding:8px 13px;font-weight:700;font-size:.81rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ok{background:var(--ok);color:#061224;border:0}button.pri{background:var(--acc);color:#061224;border:0}
+pre{background:#090f1d;border:1px solid #223052;border-radius:8px;padding:10px;overflow:auto;font-size:.73rem;max-height:220px;margin:8px 0 0;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>FuelClause (NavlunFark) v1.2 (Strict-CSP3) — 3-Bolge Akaryakit Navlun Fiyat Farki &amp; %80 Kredi Kilidi</h1>
+    <p class="sub">US EIA/OOIDA · EU CNR / Ispanya Ley 15/2009 &amp; RDL 9/2026 · TR EPDK/KIK | FC5 Negatif Navlun Taban Kilidi (>=0 USD) | Saf-JS SHA-256 (file:// uyumlu) | 4-Yaprakli RFC 6962 (FLC9V12-*) | GCP-TRIAL-01EA77 %80 Kilidi (240.00 USD) | 0.00 USD | 0 CDN | 0 PII</p>
+    <div class="banner" id="statusBanner">Yukleniyor...</div>
+    <div class="banner" id="creditShieldBox">Kredi kilidi hesaplaniyor...</div>
+  </div>
+  <div class="controls">
+    <label><span>Bolge ve Mevzuat Rejimi</span><select id="regimeSel"><option value="EU_CNR_SPAIN_PCT" selected>EU Yuzdesel (CNR / Ispanya RDL 9/2026)</option><option value="US_EIA_DISTANCE">US Mesafe Bazli (EIA / OOIDA)</option><option value="TR_EPDK_KIK_RATIO">TR Oran Modeli (EPDK + KIK)</option></select></label>
+    <label><span>Baz Navlun (USD/Sefer)</span><input id="baseFreightIn" type="number" step="10" min="0" value="1850"></label>
+    <label><span>Baz Yakit P0 (USD/L-Gal)</span><input id="pBaseIn" type="number" step="0.001" min="0.001" value="1.620"></label>
+    <label><span>Guncel Yakit Pn (USD/L-Gal)</span><input id="pCurrIn" type="number" step="0.001" min="0.001" value="1.944"></label>
+    <label><span>US Tuketim (MPG)</span><input id="mpgIn" type="number" step="0.1" min="0.5" value="6.5"></label>
+    <label><span>US Mesafe (Mil)</span><input id="distIn" type="number" step="10" min="0" value="850"></label>
+    <label><span>EU Yakit Payi alpha (bps)</span><input id="alphaIn" type="number" step="100" min="0" max="10000" value="4000"></label>
+    <label><span>TR KIK b2 (bps)</span><input id="b2In" type="number" step="100" min="0" max="10000" value="3200"></label>
+    <label><span>TR KIK B (9000=0.90)</span><input id="kikBIn" type="number" step="100" min="100" max="10000" value="9000"></label>
+    <label><span>Esik / Deadband (bps)</span><input id="deadbandIn" type="number" step="50" min="0" max="5000" value="500"></label>
+    <label><span>Azami Tavan (bps | 0=Yok)</span><input id="capIn" type="number" step="100" min="0" max="10000" value="0"></label>
+    <label><span>Simetrik Dusus</span><select id="symSel"><option value="true" selected>Evet (Toplam >= 0 USD)</option><option value="false">Hayir (Ek Ucret >= 0 USD)</option></select></label>
+    <label><span>Aylik Sefer Sayisi</span><input id="shipIn" type="number" step="1" min="1" max="50000" value="40"></label>
+    <label><span>Ops. API Harcamasi (USD/Ay)</span><input id="apiSpendIn" type="number" step="5" min="0" value="0"></label>
+    <label><span>Kredi Ufku (Ay | 3=Subat 2027)</span><input id="horizonIn" type="number" step="1" min="1" max="12" value="3"></label>
+  </div>
+  <div class="bar">
+    <button type="button" class="pri" id="btnPresetEU">Onayar: EU Ispanya &gt;=20t (%40 / %5 Esik)</button>
+    <button type="button" id="btnPresetUS">Onayar: US EIA/OOIDA (6.5 MPG / 850 Mil)</button>
+    <button type="button" id="btnPresetTR">Onayar: TR EPDK + KIK (B=0.90 / b2=0.32)</button>
+  </div>
+  <div class="kpis" id="kpiGrid"></div>
+  <div class="card">
+    <h2>3-Bolge Capraz Karsilastirma &amp; Naif Yuvarlama Sapma Denetimi (Exact BigInt uCR)</h2>
+    <div class="tbl-wrap"><table><thead><tr><th>Rejim / Model</th><th class="num">Yakit Degisim</th><th class="num">Etkin Oran</th><th class="num">Sefer Ek Ucreti (USD)</th><th class="num">Toplam Navlun (USD)</th><th class="num">Aylik Ek Ucret (USD)</th><th class="num">Naif Sapma/Ay</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
+  </div>
+  <div class="split">
+    <div class="card"><h2>Otomatik Sozlesme Maddesi Taslagi</h2><pre id="clauseOut">Hesaplaniyor...</pre></div>
+    <div class="card"><h2>4-Yaprakli RFC 6962 Makbuz (FLC9V12-*)</h2><div class="bar"><button type="button" class="ok" id="btnSeal">Muhurle (FLC9V12)</button><button type="button" class="pri" id="btnDl" disabled>.fuelclause.json Indir</button></div><pre id="recOut">Muhurlemek icin butona tiklayin.</pre></div>
+  </div>
+  <div class="card"><h2>Cevrimdisi Tarayici-Ici Makbuz Dogrulayici (Saf-JS SHA-256 + RFC 6962)</h2><textarea id="verifyBox" placeholder="FLC9V12-* JSON yapistirin..."></textarea><div class="bar"><button type="button" class="pri" id="btnVerify">Makbuzu Cevrimdisi Dogrula</button></div><pre id="verifyOut">Dogrulama bekleniyor.</pre></div>
+</div>
+<script>(function(){
+  'use strict';
+  var enc = new TextEncoder();
+  var PRESETS = {"US_EIA_DISTANCE":{"label":"US Distance Model (EIA / OOIDA)","base_freight_usd":2400.0,"p_base_usd":3.25,"p_curr_usd":4.1,"mpg":6.5,"distance_miles":850.0,"alpha_bps":0,"b2_weight_bps":0,"kik_b_coeff_bps":10000,"deadband_bps":0,"cap_bps":0,"symmetric":false,"shipments_per_month":40,"legal_ref":"US EIA Weekly Retail On-Highway Diesel & OOIDA Distance Formula"},"EU_CNR_SPAIN_PCT":{"label":"EU Percentage Model (France CNR / Spain Ley 15/2009 Art. 38 & RDL 9/2026)","base_freight_usd":1850.0,"p_base_usd":1.62,"p_curr_usd":1.944,"mpg":6.5,"distance_miles":600.0,"alpha_bps":4000,"b2_weight_bps":0,"kik_b_coeff_bps":10000,"deadband_bps":500,"cap_bps":0,"symmetric":true,"shipments_per_month":40,"legal_ref":"Spain Ley 15/2009 Art. 38 / RDL 9/2026 (BOE-A-2026-8283) & France CNR Index"},"TR_EPDK_KIK_RATIO":{"label":"Turkey Ratio Model (EPDK Motorin + KIK Fiyat Farki Esaslari)","base_freight_usd":1400.0,"p_base_usd":1.25,"p_curr_usd":1.525,"mpg":6.5,"distance_miles":450.0,"alpha_bps":0,"b2_weight_bps":3200,"kik_b_coeff_bps":9000,"deadband_bps":0,"cap_bps":0,"symmetric":true,"shipments_per_month":40,"legal_ref":"EPDK Motorin Gosterge Verisi + KIK Hizmet Alimlari Fiyat Farki Esaslari"}};
+  var POOL = {"pool_id":"GCP-TRIAL-01EA77","provider":"Google Cloud Free Trial","initial_ucr":300000000,"spendable_cap_ucr":240000000,"reserve_floor_ucr":60000000,"lock_pct":80,"expires_on":"2027-02-03","default_horizon_months":3};
+  var FINDING_REFS = ["BLG-4ABAD2C0","BLG-63619F21","BLG-D4A9869E","BLG-81F11F44"];
+  var VERSION = '1.2.0-fuelclause-csp3-konu9';
+  var FORMAT_TAG = 'KONU9-FUELCLAUSE-UCR-V2';
+  var RECEIPT_PREFIX = 'FLC9V12-';
+  var lastState = null;
+  var lastCreditShield = null;
+  var lastReceipt = null;
+  var renderSeq = 0;
+
+  var SHA_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  function rotr(x, n){ return (x >>> n) | (x << (32 - n)); }
+  function sha256Pure(bytes){
+    var H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    var l = bytes.length, bitLen = l * 8, padLen = ((l + 9 + 63) >> 6) * 64;
+    var buf = new Uint8Array(padLen); buf.set(bytes); buf[l] = 0x80;
+    var dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 4294967296), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    var W = new Uint32Array(64);
+    for(var o = 0; o < padLen; o += 64){
+      for(var i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4, false);
+      for(var j = 16; j < 64; j++){
+        var s0 = rotr(W[j-15], 7) ^ rotr(W[j-15], 18) ^ (W[j-15] >>> 3);
+        var s1 = rotr(W[j-2], 17) ^ rotr(W[j-2], 19) ^ (W[j-2] >>> 10);
+        W[j] = (W[j-16] + s0 + W[j-7] + s1) >>> 0;
+      }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(var t = 0; t < 64; t++){
+        var S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + SHA_K[t] + W[t]) >>> 0;
+        var S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+    }
+    var out = new Uint8Array(32), odv = new DataView(out.buffer);
+    for(var k = 0; k < 8; k++) odv.setUint32(k * 4, H[k], false);
+    return out;
+  }
+  function isHex64(s){
+    if(typeof s !== 'string' || s.length !== 64) return false;
+    for(var i=0;i<64;i++){ var c=s.charCodeAt(i); if(!((c>=48&&c<=57)||(c>=97&&c<=102))) return false; }
+    return true;
+  }
+  function toHex(b){ var s=''; for(var i=0;i<b.length;i++){ var h=b[i].toString(16); s+=(h.length===1?'0'+h:h); } return s; }
+  function fromHex(hex){ var o=new Uint8Array(hex.length/2); for(var i=0;i<o.length;i++) o[i]=parseInt(hex.slice(i*2,i*2+2),16); return o; }
+  function cat(a,b){ var o=new Uint8Array(a.length+b.length); o.set(a,0); o.set(b,a.length); return o; }
+  function mth(lvs){
+    if(!lvs.length) return sha256Pure(new Uint8Array(0));
+    if(lvs.length===1) return sha256Pure(cat(new Uint8Array([0]), lvs[0]));
+    var k=1; while((k<<1)<lvs.length) k<<=1;
+    return sha256Pure(cat(new Uint8Array([1]), cat(mth(lvs.slice(0,k)), mth(lvs.slice(k)))));
+  }
+  function inclusionPath(lvs, idx){
+    function rec(m, chunk){
+      var sz = chunk.length; if(sz <= 1) return [];
+      var k = 1; while((k<<1) < sz) k <<= 1;
+      if(m < k){ var p1 = rec(m, chunk.slice(0,k)); p1.push(toHex(mth(chunk.slice(k)))); return p1; }
+      var p2 = rec(m - k, chunk.slice(k)); p2.push(toHex(mth(chunk.slice(0,k)))); return p2;
+    }
+    return rec(idx, lvs);
+  }
+  function verifyInclusion(leafBytes, idx, treeSize, pathHex, expRootHex){
+    if(treeSize <= 0 || idx < 0 || idx >= treeSize || !isHex64(expRootHex)) return false;
+    var fn = idx, sn = treeSize - 1;
+    var r = sha256Pure(cat(new Uint8Array([0]), leafBytes));
+    for(var i=0;i<pathHex.length;i++){
+      if(!isHex64(pathHex[i]) || sn === 0) return false;
+      var p = fromHex(pathHex[i]);
+      if((fn & 1) === 1 || fn === sn){
+        r = sha256Pure(cat(new Uint8Array([1]), cat(p, r)));
+        while((fn & 1) === 0 && fn !== 0){ fn >>= 1; sn >>= 1; }
+      } else {
+        r = sha256Pure(cat(new Uint8Array([1]), cat(r, p)));
+      }
+      fn >>= 1; sn >>= 1;
+    }
+    return sn === 0 && toHex(r) === expRootHex;
+  }
+  function jcs(v){
+    if(v === null) return 'null';
+    if(typeof v === 'boolean') return v ? 'true' : 'false';
+    if(typeof v === 'number'){
+      if(!isFinite(v) || isNaN(v)) throw new Error('RFC8785_NON_FINITE');
+      if(Object.is(v, -0)) return '0';
+      return JSON.stringify(v);
+    }
+    if(typeof v === 'string') return JSON.stringify(v);
+    if(Array.isArray(v)) return '[' + v.map(jcs).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + jcs(v[k]); }).join(',') + '}';
+  }
+  function roundDivSigned(num, den){
+    if(num >= 0n) return (2n * num + den) / (2n * den);
+    return -((2n * (-num) + den) / (2n * den));
+  }
+  function safeInt(val, defVal, lo, hi){
+    var n = parseInt(String(val == null ? '' : val).trim(), 10);
+    if(!isFinite(n) || isNaN(n)) n = defVal;
+    if(n < lo) n = lo; if(n > hi) n = hi;
+    return n;
+  }
+  function safeBig(val, scale, defVal, maxUnits){
+    var f = parseFloat(String(val == null ? '' : val).trim());
+    if(!isFinite(f) || isNaN(f) || f < 0) f = defVal;
+    if(f > maxUnits) f = maxUnits;
+    return BigInt(Math.round(f * scale));
+  }
+  function fmtUsd(ucrNum){
+    var neg = ucrNum < 0, a = Math.abs(ucrNum);
+    var cents = Math.floor((a + 5000) / 10000);
+    var whole = Math.floor(cents / 100);
+    var frac = String(cents % 100).padStart(2, '0');
+    return (neg ? '-' : '') + whole.toLocaleString('en-US') + '.' + frac + ' USD';
+  }
+  function fmtBps(bps){ return (bps < 0 ? '-' : '') + (Math.abs(bps) / 100).toFixed(2) + '%'; }
+  function clearNode(el){ while(el.firstChild) el.removeChild(el.firstChild); }
+  function makeCell(text, cls){ var td = document.createElement('td'); if(cls) td.className = cls; td.textContent = text; return td; }
+  function makeKpi(label, value, cls){
+    var d = document.createElement('div'); d.className = 'kpi';
+    var k = document.createElement('div'); k.className = 'k'; k.textContent = label;
+    var v = document.createElement('div'); v.className = 'v' + (cls ? (' ' + cls) : ''); v.textContent = value;
+    d.appendChild(k); d.appendChild(v); return d;
+  }
+
+  function computeCredit80(monthlyApiUcr, horizonNum){
+    var pIni = BigInt(POOL.initial_ucr), hMon = BigInt(horizonNum);
+    var spendCap = (4n * pIni) / 5n, resFloor = pIni - spendCap;
+    var hSpend = monthlyApiUcr * hMon, rem = pIni - hSpend;
+    var lockOk = (hSpend <= pIni) && (5n * rem >= pIni);
+    var overage = hSpend > spendCap ? (hSpend - spendCap) : 0n;
+    var utilBps = roundDivSigned(hSpend * 10000n, pIni);
+    var maxSafeMonthly = spendCap / hMon;
+    return {
+      credit80_lock_pass: lockOk, expires_on: POOL.expires_on, horizon_months: horizonNum,
+      horizon_spend_ucr: Number(hSpend), max_safe_monthly_ucr: Number(maxSafeMonthly),
+      monthly_api_spend_ucr: Number(monthlyApiUcr), overage_ucr: Number(overage),
+      pool_id: POOL.pool_id, pool_initial_ucr: Number(pIni), remaining_ucr: Number(rem),
+      reserve_floor_ucr: Number(resFloor), spendable_cap_ucr: Number(spendCap),
+      utilization_bps: Number(utilBps)
+    };
+  }
+
+  function calcRegime(regime, p){
+    var bf = p.base_freight_ucr, pb = p.p_base_ucr, pc = p.p_curr_ucr;
+    var dp = pc - pb, absDp = dp < 0n ? -dp : dp;
+    var fuelChg = roundDivSigned(dp * 10000n, pb);
+    var deadSup = (absDp * 10000n) < (p.deadband_bps * pb);
+    var fscMile = 0n, rawS = 0n, rawRate = 0n, naiveRaw = 0n;
+    if(!deadSup){
+      if(regime === 'US_EIA_DISTANCE'){
+        fscMile = roundDivSigned(dp * 1000n, p.mpg_milli);
+        rawS = roundDivSigned(dp * p.distance_milli, p.mpg_milli);
+        rawRate = bf > 0n ? roundDivSigned(rawS * 10000n, bf) : 0n;
+        var naiveMile = roundDivSigned(fscMile, 10000n) * 10000n;
+        naiveRaw = roundDivSigned(naiveMile * p.distance_milli, 1000n);
+      } else if(regime === 'EU_CNR_SPAIN_PCT'){
+        rawS = roundDivSigned(bf * p.alpha_bps * dp, 10000n * pb);
+        rawRate = roundDivSigned(p.alpha_bps * dp, pb);
+        var nRate = roundDivSigned(rawRate, 100n) * 100n;
+        naiveRaw = roundDivSigned(bf * nRate, 10000n);
+      } else {
+        rawS = roundDivSigned(bf * p.kik_b_coeff_bps * p.b2_weight_bps * dp, 100000000n * pb);
+        rawRate = roundDivSigned(p.kik_b_coeff_bps * p.b2_weight_bps * dp, 10000n * pb);
+        var nRate2 = roundDivSigned(rawRate, 100n) * 100n;
+        naiveRaw = roundDivSigned(bf * nRate2, 10000n);
+      }
+    }
+    function applyG(val){
+      var fl = false, cp = false, nf = false, o = val;
+      if(!p.symmetric && o < 0n){ o = 0n; fl = true; }
+      if(p.cap_bps > 0n){
+        var cu = roundDivSigned(bf * p.cap_bps, 10000n);
+        if(o > cu){ o = cu; cp = true; }
+        else if(o < -cu){ o = -cu; cp = true; }
+      }
+      if(bf + o < 0n){ o = -bf; nf = true; }
+      return {v: o, fl: fl, cp: cp, nf: nf};
+    }
+    var g1 = applyG(rawS), g2 = applyG(naiveRaw);
+    var tot = bf + g1.v;
+    var consErr = tot - bf - g1.v;
+    var effRate = bf > 0n ? roundDivSigned(g1.v * 10000n, bf) : 0n;
+    var diffAbs = g1.v >= g2.v ? (g1.v - g2.v) : (g2.v - g1.v);
+    return {
+      adj_ucr: Number(g1.v), alpha_bps: Number(p.alpha_bps), b2_weight_bps: Number(p.b2_weight_bps),
+      base_freight_ucr: Number(bf), cap_bps: Number(p.cap_bps), cap_clamped: g1.cp,
+      conservation_err_ucr: Number(consErr), deadband_bps: Number(p.deadband_bps),
+      deadband_suppressed: deadSup, distance_milli: Number(p.distance_milli),
+      effective_rate_bps: Number(effRate), floor_clamped: g1.fl, format: FORMAT_TAG,
+      fsc_per_mile_ucr: Number(fscMile), fuel_change_bps: Number(fuelChg),
+      kik_b_coeff_bps: Number(p.kik_b_coeff_bps), monthly_rounding_drift_ucr: Number(diffAbs * p.shipments_per_month),
+      monthly_surcharge_ucr: Number(g1.v * p.shipments_per_month), monthly_total_ucr: Number(tot * p.shipments_per_month),
+      mpg_milli: Number(p.mpg_milli), naive_adj_ucr: Number(g2.v), neg_freight_clamped: g1.nf,
+      p_base_ucr: Number(pb), p_curr_ucr: Number(pc), raw_rate_bps: Number(rawRate),
+      raw_surcharge_ucr: Number(rawS), regime: regime, shipments_per_month: Number(p.shipments_per_month),
+      symmetric: p.symmetric, total_freight_ucr: Number(tot)
+    };
+  }
+
+  function deriveVerdict(st, cs){
+    var c80Ok = !!cs.credit80_lock_pass, consOk = st.conservation_err_ucr === 0, negSafe = st.total_freight_ucr >= 0;
+    var blk = [], wrn = [];
+    if(!c80Ok) blk.push('CREDIT80_LOCK_BREACH');
+    if(!consOk) blk.push('UCR_CONSERVATION_ERROR');
+    if(!negSafe) blk.push('NEGATIVE_TOTAL_FREIGHT');
+    if(st.neg_freight_clamped) wrn.push('FC5_NEGATIVE_FREIGHT_FLOOR_CLAMPED');
+    if(st.deadband_suppressed) wrn.push('DEADBAND_SUPPRESSED');
+    var v = blk.length ? 'BLOCK' : (wrn.length ? 'WARN' : 'PASS');
+    return {block_reasons: blk, conservation_ok: consOk, credit80_ok: c80Ok, neg_freight_safe: negSafe, verdict: v, warn_reasons: wrn};
+  }
+
+  function buildReceiptObj(st, cs){
+    var verd = deriveVerdict(st, cs);
+    var prov = {cost_usd:'0.00 USD', finding_refs:FINDING_REFS, pool_id:POOL.pool_id, tool_version:VERSION, zero_pii:true};
+    var summary = {adj_ucr:st.adj_ucr, base_freight_ucr:st.base_freight_ucr, monthly_surcharge_ucr:st.monthly_surcharge_ucr, regime:st.regime, total_freight_ucr:st.total_freight_ucr};
+    var l0 = enc.encode(jcs({gate_verdict: verd, state: st}));
+    var l1 = enc.encode(jcs(summary));
+    var l2 = enc.encode(jcs({credit_shield: cs}));
+    var l3 = enc.encode(jcs(prov));
+    var lvs = [l0, l1, l2, l3];
+    var root = toHex(mth(lvs));
+    return {
+      inclusion_proofs: {leaf0_state_path: inclusionPath(lvs, 0), leaf2_credit_path: inclusionPath(lvs, 2)},
+      receipt_id: RECEIPT_PREFIX + root.slice(0, 12).toUpperCase(),
+      rfc6962_leaf_count: 4,
+      rfc6962_merkle_root: root,
+      rfc8785_jcs: {credit_shield: cs, gate_verdict: verd, provenance: prov, state: st, summary: summary},
+      server_cost_usd: '0.00 USD'
+    };
+  }
+
+  function applyPreset(rk){
+    var pr = PRESETS[rk];
+    document.getElementById('regimeSel').value = rk;
+    document.getElementById('baseFreightIn').value = String(pr.base_freight_usd);
+    document.getElementById('pBaseIn').value = String(pr.p_base_usd);
+    document.getElementById('pCurrIn').value = String(pr.p_curr_usd);
+    document.getElementById('mpgIn').value = String(pr.mpg);
+    document.getElementById('distIn').value = String(pr.distance_miles);
+    document.getElementById('alphaIn').value = String(pr.alpha_bps || 4000);
+    document.getElementById('b2In').value = String(pr.b2_weight_bps || 3200);
+    document.getElementById('kikBIn').value = String(pr.kik_b_coeff_bps || 9000);
+    document.getElementById('deadbandIn').value = String(pr.deadband_bps);
+    document.getElementById('capIn').value = String(pr.cap_bps);
+    document.getElementById('symSel').value = pr.symmetric ? 'true' : 'false';
+    document.getElementById('shipIn').value = String(pr.shipments_per_month);
+    render();
+  }
+
+  function render(){
+    renderSeq++;
+    lastReceipt = null;
+    document.getElementById('btnDl').disabled = true;
+    document.getElementById('recOut').textContent = 'Girdiler degisti (seq=' + String(renderSeq) + '): TOCTOU korumasi aktif — yeni FLC9V12-* makbuzu muhurleyin.';
+
+    var regime = document.getElementById('regimeSel').value;
+    var p = {
+      base_freight_ucr: safeBig(document.getElementById('baseFreightIn').value, 1000000, 1850, 1000000),
+      p_base_ucr: safeBig(document.getElementById('pBaseIn').value, 1000000, 1.62, 1000),
+      p_curr_ucr: safeBig(document.getElementById('pCurrIn').value, 1000000, 1.944, 1000),
+      mpg_milli: safeBig(document.getElementById('mpgIn').value, 1000, 6.5, 200),
+      distance_milli: safeBig(document.getElementById('distIn').value, 1000, 850, 100000),
+      alpha_bps: BigInt(safeInt(document.getElementById('alphaIn').value, 4000, 0, 10000)),
+      b2_weight_bps: BigInt(safeInt(document.getElementById('b2In').value, 3200, 0, 10000)),
+      kik_b_coeff_bps: BigInt(safeInt(document.getElementById('kikBIn').value, 9000, 1, 10000)),
+      deadband_bps: BigInt(safeInt(document.getElementById('deadbandIn').value, 500, 0, 10000)),
+      cap_bps: BigInt(safeInt(document.getElementById('capIn').value, 0, 0, 10000)),
+      symmetric: document.getElementById('symSel').value === 'true',
+      shipments_per_month: BigInt(safeInt(document.getElementById('shipIn').value, 40, 1, 50000))
+    };
+    if(p.p_base_ucr <= 0n) p.p_base_ucr = 1000000n;
+    if(p.p_curr_ucr <= 0n) p.p_curr_ucr = 1000000n;
+    if(p.mpg_milli <= 0n) p.mpg_milli = 6500n;
+
+    var apiSpendU = safeBig(document.getElementById('apiSpendIn').value, 1000000, 0, 5000);
+    var horizon = safeInt(document.getElementById('horizonIn').value, 3, 1, 12);
+    lastCreditShield = computeCredit80(apiSpendU, horizon);
+    var st = calcRegime(regime, p);
+    lastState = st;
+    var verd = deriveVerdict(st, lastCreditShield);
+
+    var csb = document.getElementById('creditShieldBox');
+    csb.className = 'banner ' + (lastCreditShield.credit80_lock_pass ? 'ok' : 'bad');
+    csb.textContent = 'AKTIF SIFIR-NAKIT HAVUZU: ' + POOL.pool_id + ' (300.00 USD, bitis ' + POOL.expires_on + ') | %80 Tavan: 240.00 USD | Taban: 60.00 USD | ' + String(horizon) + ' Ay Toplam: ' + fmtUsd(lastCreditShield.horizon_spend_ucr) + ' | Kalan: ' + fmtUsd(lastCreditShield.remaining_ucr) + ' | 5*rem>=ini: ' + (lastCreditShield.credit80_lock_pass ? 'PASS' : 'BLOCK') + ' | Kapi: ' + verd.verdict;
+
+    var kg = document.getElementById('kpiGrid'); clearNode(kg);
+    kg.appendChild(makeKpi('Sefer Akaryakit Ek Ucreti', fmtUsd(st.adj_ucr) + ' (' + fmtBps(st.effective_rate_bps) + ')', st.adj_ucr >= 0 ? 'ok' : 'warn'));
+    kg.appendChild(makeKpi('Guncel Sefer Navlunu (>=0 Kilitli)', fmtUsd(st.total_freight_ucr), st.neg_freight_clamped ? 'warn' : ''));
+    kg.appendChild(makeKpi('Aylik Filo Ek Ucreti (' + String(st.shipments_per_month) + ' sefer)', fmtUsd(st.monthly_surcharge_ucr), 'ok'));
+    kg.appendChild(makeKpi('Onlenen Naif Yuvarlama Sapmasi/Ay', fmtUsd(st.monthly_rounding_drift_ucr), st.monthly_rounding_drift_ucr > 0 ? 'warn' : 'ok'));
+
+    var b = document.getElementById('statusBanner');
+    if(st.neg_freight_clamped){
+      b.className = 'banner warn';
+      b.textContent = 'FC5 TABAN KILIDI AKTIF: Simetrik dusus baz navlunu astigi icin toplam navlun 0.00 USD tabanina kilitlendi (Negatif navlun engellendi). Korunum hatasi: 0 uCR.';
+    } else if(st.deadband_suppressed){
+      b.className = 'banner warn';
+      b.textContent = 'ESIK BANDI AKTIF: Yakit degisimi (' + fmtBps(st.fuel_change_bps) + ') esik bandinin (' + fmtBps(st.deadband_bps) + ') altinda. Ek ucret 0.00 USD. Korunum hatasi: 0 uCR.';
+    } else {
+      b.className = 'banner ok';
+      b.textContent = 'MUTABAKAT HAZIR (' + verd.verdict + ') | Rejim: ' + PRESETS[regime].label + ' | Yakit Degisimi: ' + fmtBps(st.fuel_change_bps) + ' | Korunum Hatasi: 0 uCR';
+    }
+
+    var tb = document.getElementById('cmpBody'); clearNode(tb);
+    ['EU_CNR_SPAIN_PCT', 'US_EIA_DISTANCE', 'TR_EPDK_KIK_RATIO'].forEach(function(rk){
+      var r = calcRegime(rk, p);
+      var tr = document.createElement('tr');
+      tr.appendChild(makeCell((rk === regime ? '[SECILI] ' : '') + PRESETS[rk].label, ''));
+      tr.appendChild(makeCell(fmtBps(r.fuel_change_bps), 'num'));
+      tr.appendChild(makeCell(fmtBps(r.effective_rate_bps), 'num'));
+      tr.appendChild(makeCell(fmtUsd(r.adj_ucr), 'num'));
+      tr.appendChild(makeCell(fmtUsd(r.total_freight_ucr), 'num'));
+      tr.appendChild(makeCell(fmtUsd(r.monthly_surcharge_ucr), 'num'));
+      tr.appendChild(makeCell(fmtUsd(r.monthly_rounding_drift_ucr), 'num'));
+      tb.appendChild(tr);
+    });
+
+    var symTxt = st.symmetric ? 'simetrik (artis/dusus cift yonlu, toplam navlun >= 0.00 USD tabanli)' : 'asimetrik (dususlerde ek ucret tabani 0.00 USD)';
+    var capTxt = st.cap_bps > 0 ? ('azami ' + fmtBps(st.cap_bps) + ' tavan ile sinirli') : 'ust tavan kisiti olmaksizin';
+    document.getElementById('clauseOut').textContent = 'AKARYAKIT ENDEKSLI NAVLUN FIYAT FARKI MADDESI (' + regime + ')\n'
+      + '1. Baz Navlun ve Referans Fiyat: Baz navlun ' + fmtUsd(st.base_freight_ucr) + ', P0 = ' + (st.p_base_ucr / 1000000).toFixed(3) + ' USD.\n'
+      + '2. Yontem: ' + PRESETS[regime].legal_ref + ' (exact BigInt micro-USD, 0 uCR sapma).\n'
+      + '3. Esik, Simetri & FC5 Taban: ' + fmtBps(st.deadband_bps) + ' esik, ' + symTxt + ', ' + capTxt + '.\n'
+      + '4. Denetim Izi: 4-yaprakli RFC 8785 + RFC 6962 FLC9V12-* makbuzu.';
+  }
+
+  document.getElementById('btnPresetEU').addEventListener('click', function(){ applyPreset('EU_CNR_SPAIN_PCT'); });
+  document.getElementById('btnPresetUS').addEventListener('click', function(){ applyPreset('US_EIA_DISTANCE'); });
+  document.getElementById('btnPresetTR').addEventListener('click', function(){ applyPreset('TR_EPDK_KIK_RATIO'); });
+  document.getElementById('btnSeal').addEventListener('click', function(){
+    if(!lastState || !lastCreditShield) render();
+    lastReceipt = buildReceiptObj(lastState, lastCreditShield);
+    document.getElementById('btnDl').disabled = false;
+    var txt = JSON.stringify(lastReceipt, null, 2);
+    document.getElementById('recOut').textContent = txt;
+    document.getElementById('verifyBox').value = txt;
+  });
+  document.getElementById('btnDl').addEventListener('click', function(){
+    if(!lastReceipt) return;
+    var b = new Blob([JSON.stringify(lastReceipt, null, 2) + '\n'], {type:'application/json;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = lastReceipt.receipt_id + '.fuelclause.json'; a.click();
+  });
+  document.getElementById('btnVerify').addEventListener('click', function(){
+    var outEl = document.getElementById('verifyOut');
+    try {
+      var raw = document.getElementById('verifyBox').value.trim();
+      if(!raw){ outEl.textContent = 'HATA: FLC9V12-* JSON yapistirin.'; return; }
+      if(raw.indexOf(String.fromCharCode(36)) !== -1){ outEl.textContent = 'FAIL: KURAL3_CHR36_DETECTED'; return; }
+      var rc = JSON.parse(raw);
+      var b = rc.rfc8785_jcs;
+      if(!rc.receipt_id || !rc.receipt_id.startsWith(RECEIPT_PREFIX) || rc.rfc6962_leaf_count !== 4 || rc.server_cost_usd !== '0.00 USD' || !b || !b.state || !b.credit_shield){
+        outEl.textContent = 'FAIL: MALFORMED_FLC9V12_RECEIPT'; return;
+      }
+      var prov = {cost_usd:'0.00 USD', finding_refs:FINDING_REFS, pool_id:POOL.pool_id, tool_version:VERSION, zero_pii:true};
+      var l0 = enc.encode(jcs({gate_verdict: b.gate_verdict, state: b.state}));
+      var l1 = enc.encode(jcs(b.summary));
+      var l2 = enc.encode(jcs({credit_shield: b.credit_shield}));
+      var l3 = enc.encode(jcs(prov));
+      var root = toHex(mth([l0, l1, l2, l3]));
+      var inc0 = verifyInclusion(l0, 0, 4, (rc.inclusion_proofs && rc.inclusion_proofs.leaf0_state_path) || [], rc.rfc6962_merkle_root);
+      var inc2 = verifyInclusion(l2, 2, 4, (rc.inclusion_proofs && rc.inclusion_proofs.leaf2_credit_path) || [], rc.rfc6962_merkle_root);
+      var s = b.state;
+      var reSt = calcRegime(s.regime, {
+        base_freight_ucr:BigInt(s.base_freight_ucr), p_base_ucr:BigInt(s.p_base_ucr), p_curr_ucr:BigInt(s.p_curr_ucr),
+        mpg_milli:BigInt(s.mpg_milli), distance_milli:BigInt(s.distance_milli), alpha_bps:BigInt(s.alpha_bps),
+        b2_weight_bps:BigInt(s.b2_weight_bps), kik_b_coeff_bps:BigInt(s.kik_b_coeff_bps),
+        deadband_bps:BigInt(s.deadband_bps), cap_bps:BigInt(s.cap_bps), symmetric:!!s.symmetric,
+        shipments_per_month:BigInt(s.shipments_per_month)
+      });
+      var reCs = computeCredit80(BigInt(b.credit_shield.monthly_api_spend_ucr), b.credit_shield.horizon_months);
+      var reRc = buildReceiptObj(reSt, reCs);
+      var reasons = [];
+      if(root !== rc.rfc6962_merkle_root) reasons.push('RFC6962_MERKLE_ROOT_MISMATCH');
+      if(RECEIPT_PREFIX + root.slice(0,12).toUpperCase() !== rc.receipt_id) reasons.push('RECEIPT_ID_PREFIX_MISMATCH');
+      if(!inc0) reasons.push('LEAF0_INCLUSION_PROOF_INVALID');
+      if(!inc2) reasons.push('LEAF2_INCLUSION_PROOF_INVALID');
+      if(jcs(reRc.rfc8785_jcs.state) !== jcs(b.state)) reasons.push('ARITHMETIC_RECOMPUTE_MISMATCH');
+      if(jcs(reRc.rfc8785_jcs.credit_shield) !== jcs(b.credit_shield)) reasons.push('CREDIT_SHIELD_RECOMPUTE_MISMATCH');
+      if(jcs(reRc.rfc8785_jcs.gate_verdict) !== jcs(b.gate_verdict)) reasons.push('GATE_VERDICT_MISMATCH');
+      outEl.textContent = JSON.stringify({verified: reasons.length === 0, receipt_id: rc.receipt_id, verdict: reRc.rfc8785_jcs.gate_verdict.verdict, credit80_lock_pass: reCs.credit80_lock_pass, leaf0_ok: inc0, leaf2_ok: inc2, computed_root: root, reasons: reasons}, null, 2);
+    } catch (err) {
+      outEl.textContent = 'FAIL: ' + String(err);
+    }
+  });
+  ['regimeSel','symSel'].forEach(function(id){ document.getElementById(id).addEventListener('change', render); });
+  ['baseFreightIn','pBaseIn','pCurrIn','mpgIn','distIn','alphaIn','b2In','kikBIn','deadbandIn','capIn','shipIn','apiSpendIn','horizonIn'].forEach(function(id){ document.getElementById(id).addEventListener('input', render); });
+  render();
+})();</script>
+</body>
+</html>

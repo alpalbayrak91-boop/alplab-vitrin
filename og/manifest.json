@@ -1,0 +1,111 @@
+{
+  "cards": [
+    {
+      "bytes": 1399,
+      "card": "altech-saha-en.svg",
+      "sha256": "e58da62f5448693c4b20a6f2ada486ec668cc2af73ab3d470a52fb9949f730ae"
+    },
+    {
+      "bytes": 1388,
+      "card": "altech-saha-tr.svg",
+      "sha256": "5f51270fbe56819e110a633231bea13209f598a5a878e4e0ef0d84e3e254e13d"
+    },
+    {
+      "bytes": 1429,
+      "card": "ekonomi-en.svg",
+      "sha256": "5871c3e5ab7f38ec73d782d74a3f751db59a20202e8f4b049e1d1a37d1fffc0e"
+    },
+    {
+      "bytes": 1429,
+      "card": "ekonomi-tr.svg",
+      "sha256": "13d27d91c0eb3f48f563822040ca189cf17d1be0796d2d242262544ac6be2f79"
+    },
+    {
+      "bytes": 1401,
+      "card": "fuelclause-v12-en.svg",
+      "sha256": "c4bbabd7f18874f1fe69b14d6cc6e372698578e8e142fa0c0d64259ca8b7de9b"
+    },
+    {
+      "bytes": 1403,
+      "card": "fuelclause-v12-tr.svg",
+      "sha256": "fbb1462d8e9ba3bddecfaf9bc8e94cf31a29e151d0a6bab66dbd8c7f46076839"
+    },
+    {
+      "bytes": 1403,
+      "card": "kappagate-v12-en.svg",
+      "sha256": "c72f16227a166e58702638668933dd9d45d3f6eafb7bfc58d2fa021bd037ba65"
+    },
+    {
+      "bytes": 1403,
+      "card": "kappagate-v12-tr.svg",
+      "sha256": "8d8457bfc05faf85be342cb7ed7922aef3b407da3bd486a844c716fe53d0d3b5"
+    },
+    {
+      "bytes": 1407,
+      "card": "karbonsinir-v12-en.svg",
+      "sha256": "a23c0d2b53079d78818265d28fc6be344387250cac95bff5e8e058f78cd875b6"
+    },
+    {
+      "bytes": 1399,
+      "card": "karbonsinir-v12-tr.svg",
+      "sha256": "cbd74f51c6fda692dba142e6df89095ef146546f3b8a7fe526b6b2a8a4e1251c"
+    },
+    {
+      "bytes": 1417,
+      "card": "kiosk-en.svg",
+      "sha256": "88ffb7769d6ef3336677c3353b4053aaf2a2e9be8b7fb6cf020192ef2aa57d6d"
+    },
+    {
+      "bytes": 1405,
+      "card": "kiosk-tr.svg",
+      "sha256": "103ab56820b0e3d2f70b404c920b8f7720a349c6ef75eeca0319d9d6370ef401"
+    },
+    {
+      "bytes": 1391,
+      "card": "muhur-en.svg",
+      "sha256": "48e701c629823ab0b3c020db10c63dd197249780601e84bdd41172cf4e686c61"
+    },
+    {
+      "bytes": 1377,
+      "card": "muhur-tr.svg",
+      "sha256": "7672495b970bf7f833979def0895fd6e8b98f80d5729574f3dc4ce8e47577ac3"
+    },
+    {
+      "bytes": 1408,
+      "card": "plakakes-2d-en.svg",
+      "sha256": "abb1a66038cf7a249557d5b75946f0e287f1c293b544639166fa51a44e75e51f"
+    },
+    {
+      "bytes": 1403,
+      "card": "plakakes-2d-tr.svg",
+      "sha256": "13af5ef5fa101a32ee1b8ad806448789e4295cae8c1ad6558ea4fc34dbef13a3"
+    },
+    {
+      "bytes": 1388,
+      "card": "tahta-lab-en.svg",
+      "sha256": "5c24ff7983f21c6eb436d7efff915bd8c0ced31f060a52f670b3274a6466bbd1"
+    },
+    {
+      "bytes": 1390,
+      "card": "tahta-lab-tr.svg",
+      "sha256": "dba035257b7c84dd23f840c320b2b4eb719bdcd9ccde09506a58e6459b71991e"
+    },
+    {
+      "bytes": 1384,
+      "card": "tastetwin-en.svg",
+      "sha256": "76db9831ef878d85377de99cb9db4156a197dadee3069305da0f4c5e97587ad4"
+    },
+    {
+      "bytes": 1369,
+      "card": "tastetwin-tr.svg",
+      "sha256": "c7ff0959809c50c74b2045fb76be94f992f6903448f306473a4591e0fa95dcb7"
+    }
+  ],
+  "cash_cost_usd": "0.0000 USD",
+  "cf_observability_mb_day": 0.0,
+  "generated_utc": "2026-11-28T23:45:00Z",
+  "receipt_id": "K9OGIMG4V90-C187FDFADC5C",
+  "rfc6962_merkle_root": "c187fdfadc5cb1718a4096a9bb0029d54610a83826be5b1f638933f1c3020ad0",
+  "tool_version": "OGIMG4-ROUTER-v1.3-HARDENED-20CARDS",
+  "total_svg_bytes": 27993
+}

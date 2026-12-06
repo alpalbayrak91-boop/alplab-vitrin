@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "altech-cbam-exporter"
+version = "1.4.0"
+description = "EU CBAM 2026 Definitive Period deterministic XML/JSON exporter, XSW-hardened verifier, quarterly rollup, retroactive Art. 21(1a)/23/24/26 settlement engine, exact-Decimal payout allocator, and SARIF 2.1.0 CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+altech-cbam-cli = "altech_cbam_xml_exporter:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "altech_cbam_2026_settlement_engine",
+    "altech_cbam_2026_verification_roi_engine",
+    "altech_cbam_payout_allocator",
+    "altech_cbam_quarterly_rollup",
+    "altech_cbam_xml_exporter",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

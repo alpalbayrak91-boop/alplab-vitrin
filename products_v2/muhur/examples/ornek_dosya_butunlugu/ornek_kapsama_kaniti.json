@@ -1,0 +1,16 @@
+{
+  "schema_version": "muhur.proof.v1",
+  "is_id": "IS-KONU4-MUHUR-DOSYA-BUTUNLUGU-CLI-20261201",
+  "timestamp": "2026-12-01T22:15:00Z",
+  "algorithm": "sha256",
+  "path": "ornek_girdi.json",
+  "size_bytes": 214,
+  "file_sha256": "5f2576c6ff6bff0d1ee4be04cf9cb68d3783d72ee7ee289c9251735f649056c3",
+  "leaf_sha256": "426f2d66b4279809a0a27898d34c30bdbca8df687d5ea0161a48d2f7e4047d14",
+  "leaf_index": 0,
+  "tree_size": 1,
+  "audit_path": [],
+  "merkle_root_sha256": "426f2d66b4279809a0a27898d34c30bdbca8df687d5ea0161a48d2f7e4047d14",
+  "manifest_sha256": "3999a44fcff12d5a937d3485e888559f2f43149419413dc6f7ad0ea515e38915",
+  "seal_sha256": "ce7f4008ee21c650c81efc28a85fafd3aecf240e45a61e46518abd0ee72dbab4"
+}

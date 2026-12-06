@@ -1,0 +1,11 @@
+{
+  "demo_id": "ALPESS-VITRIN-DEMO-01",
+  "auction_mechanism": "VCG-Combinatorial-Corridor",
+  "winning_carrier_slot": "CARRIER-SLOT-03",
+  "bid_amount_usd": 1950.0,
+  "vcg_payment_usd": 2080.0,
+  "escrow_fee_usd": 45.0,
+  "platform_cost_usd": 0.0,
+  "currency": "USD",
+  "reconciliation_status": "BALANCED"
+}

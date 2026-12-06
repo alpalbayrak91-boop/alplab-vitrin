@@ -1,0 +1,21 @@
+{
+  "schema_version": "muhur.manifest.v1",
+  "is_id": "IS-KONU4-MUHUR-DOSYA-BUTUNLUGU-CLI-20261201",
+  "timestamp": "2026-12-01T22:15:00Z",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "ornek_girdi.json",
+      "size_bytes": 214,
+      "sha256": "5f2576c6ff6bff0d1ee4be04cf9cb68d3783d72ee7ee289c9251735f649056c3"
+    }
+  ],
+  "metadata": {
+    "paket_kodu": "KIMI-91A75A77BF",
+    "konu": "KONU-4-ONCU-ARGE-VITRIN"
+  },
+  "merkle_root_sha256": "426f2d66b4279809a0a27898d34c30bdbca8df687d5ea0161a48d2f7e4047d14",
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest_sha256": "ba0d7801afdb8b54de65f2b4d48e86e1b954e45dc1d5129644548d50f354adce",
+  "seal_sha256": "86e9d9f8053380df4feb1058b3944f71594da0ef71ca260cfadfc58cc0b6578f"
+}

@@ -554,9 +554,24 @@ def parse_xml_defused(xml_input: str | bytes, *, max_bytes: int = MAX_IO_BYTES) 
     return root
 
 
+def _sanitize_field_label(field_name: str) -> str:
+    return str(field_name).replace(chr(36), "[CHR36_REDACTED]")
+
+
+def _contains_surrogate(obj: Any) -> bool:
+    if isinstance(obj, str):
+        return any(0xD800 <= ord(ch) <= 0xDFFF for ch in obj)
+    if isinstance(obj, Mapping):
+        return any(_contains_surrogate(k) or _contains_surrogate(v) for k, v in obj.items())
+    if isinstance(obj, Sequence) and not isinstance(obj, (bytes, bytearray)):
+        return any(_contains_surrogate(item) for item in obj)
+    return False
+
+
 def _reject_chr36(value: str, field_name: str) -> None:
     if chr(36) in value:
-        raise CbamExportValidationError(f"FORBIDDEN_CHR36_IN_{field_name.upper()}")
+        safe_field = _sanitize_field_label(field_name)
+        raise CbamExportValidationError(f"FORBIDDEN_CHR36_IN_{safe_field.upper()}")
 
 
 def _contains_chr36(obj: Any) -> bool:
@@ -570,16 +585,19 @@ def _contains_chr36(obj: Any) -> bool:
 
 
 def _require_nonempty_str(value: Any, field_name: str) -> str:
+    safe_field = _sanitize_field_label(field_name)
     if not isinstance(value, str):
-        raise CbamExportValidationError(f"INVALID_STRING_{field_name.upper()}")
+        raise CbamExportValidationError(f"INVALID_STRING_{safe_field.upper()}")
+    if _contains_surrogate(value):
+        raise CbamExportValidationError(f"FORBIDDEN_UTF16_SURROGATE_{safe_field.upper()}")
+    _reject_chr36(value, safe_field)
     if ZERO_WIDTH_OR_INVISIBLE_RE.search(value):
-        raise CbamExportValidationError(f"FORBIDDEN_INVISIBLE_CHAR_{field_name.upper()}")
+        raise CbamExportValidationError(f"FORBIDDEN_INVISIBLE_CHAR_{safe_field.upper()}")
     cleaned = value.strip()
     if not cleaned:
-        raise CbamExportValidationError(f"INVALID_STRING_{field_name.upper()}")
-    _reject_chr36(cleaned, field_name)
+        raise CbamExportValidationError(f"INVALID_STRING_{safe_field.upper()}")
     if XML_10_ILLEGAL_CTRL_RE.search(cleaned):
-        raise CbamExportValidationError(f"INVALID_XML_CONTROL_CHAR_{field_name.upper()}")
+        raise CbamExportValidationError(f"INVALID_XML_CONTROL_CHAR_{safe_field.upper()}")
     return cleaned
 
 
@@ -591,43 +609,47 @@ def _validate_origin_country(value: Any, field_name: str) -> str:
 
 
 def _require_int_not_bool(value: Any, field_name: str) -> int:
+    safe_field = _sanitize_field_label(field_name)
     if isinstance(value, bool) or not isinstance(value, int):
-        raise CbamExportValidationError(f"INVALID_INT_{field_name.upper()}")
+        raise CbamExportValidationError(f"INVALID_INT_{safe_field.upper()}")
     return value
 
 
 def _require_decimal(value: Any, field_name: str, *, allow_zero: bool = True) -> Decimal:
+    safe_field = _sanitize_field_label(field_name)
     if isinstance(value, bool):
-        raise CbamExportValidationError(f"BOOL_NOT_ALLOWED_{field_name.upper()}")
+        raise CbamExportValidationError(f"BOOL_NOT_ALLOWED_{safe_field.upper()}")
     if isinstance(value, Decimal):
         d = value
     elif isinstance(value, (int, str)):
         if isinstance(value, str):
-            _reject_chr36(value, field_name)
+            if _contains_surrogate(value):
+                raise CbamExportValidationError(f"FORBIDDEN_UTF16_SURROGATE_{safe_field.upper()}")
+            _reject_chr36(value, safe_field)
             if not value.strip():
-                raise CbamExportValidationError(f"EMPTY_DECIMAL_{field_name.upper()}")
+                raise CbamExportValidationError(f"EMPTY_DECIMAL_{safe_field.upper()}")
         try:
             d = Decimal(str(value).strip())
         except InvalidOperation as exc:
-            raise CbamExportValidationError(f"INVALID_DECIMAL_{field_name.upper()}") from exc
+            raise CbamExportValidationError(f"INVALID_DECIMAL_{safe_field.upper()}") from exc
     elif isinstance(value, float):
         try:
             d = Decimal(str(value))
         except InvalidOperation as exc:
-            raise CbamExportValidationError(f"INVALID_DECIMAL_{field_name.upper()}") from exc
+            raise CbamExportValidationError(f"INVALID_DECIMAL_{safe_field.upper()}") from exc
     else:
-        raise CbamExportValidationError(f"INVALID_TYPE_{field_name.upper()}")
+        raise CbamExportValidationError(f"INVALID_TYPE_{safe_field.upper()}")
 
     if not d.is_finite():
-        raise CbamExportValidationError(f"NON_FINITE_DECIMAL_{field_name.upper()}")
+        raise CbamExportValidationError(f"NON_FINITE_DECIMAL_{safe_field.upper()}")
     if allow_zero:
         if d < Decimal("0"):
-            raise CbamExportValidationError(f"NEGATIVE_DECIMAL_{field_name.upper()}")
+            raise CbamExportValidationError(f"NEGATIVE_DECIMAL_{safe_field.upper()}")
         if d == Decimal("0"):
             d = Decimal("0")
     else:
         if d <= Decimal("0"):
-            raise CbamExportValidationError(f"NON_POSITIVE_DECIMAL_{field_name.upper()}")
+            raise CbamExportValidationError(f"NON_POSITIVE_DECIMAL_{safe_field.upper()}")
     return d
 
 
@@ -702,6 +724,19 @@ def _strict_loads_json(raw_json: str) -> tuple[Any, list[str]]:
         parse_constant=_parse_constant,
     )
     return parsed, errors
+
+
+def _load_and_validate_request_json(raw_req: str) -> Mapping[str, Any]:
+    if chr(36) in raw_req:
+        raise CbamExportValidationError("FORBIDDEN_CHR36_IN_RAW_JSON")
+    req_obj, strict_errs = _strict_loads_json(raw_req)
+    if _contains_chr36(req_obj) or any(chr(36) in err for err in strict_errs):
+        raise CbamExportValidationError("FORBIDDEN_CHR36_IN_DECODED_JSON")
+    if _contains_surrogate(req_obj) or any(_contains_surrogate(err) for err in strict_errs):
+        raise CbamExportValidationError("FORBIDDEN_UTF16_SURROGATE_IN_JSON")
+    if strict_errs or not isinstance(req_obj, Mapping):
+        raise CbamExportValidationError(f"INVALID_REQUEST_JSON:{_sanitize_chr36(strict_errs)}")
+    return req_obj
 
 
 def build_cbam_declaration(
@@ -2057,7 +2092,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="version",
         version=f"%(prog)s {TOOL_VERSION} (schema {SCHEMA_VERSION})",
     )
-    sub = parser.add_subparsers(dest="command", required=True, parser_class=_HardenedArgumentParser)
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        dest="self_test_flag",
+        help="Run built-in deterministic security and round-trip checks.",
+    )
+    sub = parser.add_subparsers(dest="command", required=False, parser_class=_HardenedArgumentParser)
 
     sub.add_parser("self-test", help="Run built-in deterministic security and round-trip checks.")
 
@@ -2119,9 +2160,30 @@ def main(argv: Sequence[str] | None = None) -> int:
         code = exc.code if isinstance(exc.code, int) else 0
         return code
 
-    if args.command == "self-test":
+    if args.self_test_flag and args.command is not None:
+        print(
+            json.dumps(
+                {"ok": False, "error": "CLI_ARGUMENT_ERROR:--self-test cannot be combined with subcommand"},
+                sort_keys=True,
+                ensure_ascii=True,
+            )
+        )
+        return 2
+    if not args.self_test_flag and args.command is None:
+        print(
+            json.dumps(
+                {"ok": False, "error": "CLI_ARGUMENT_ERROR:the following arguments are required: command"},
+                sort_keys=True,
+                ensure_ascii=True,
+            )
+        )
+        return 2
+    if args.self_test_flag or args.command == "self-test":
         res = _run_self_test()
-        print(json.dumps(res, sort_keys=True, ensure_ascii=True))
+        rendered_st = json.dumps(res, sort_keys=True, ensure_ascii=True)
+        if chr(36) in rendered_st:
+            raise CbamExportValidationError("FORBIDDEN_CHR36_IN_SELFTEST_OUTPUT")
+        print(rendered_st)
         return 0 if res["ok"] else 2
 
     try:
@@ -2133,9 +2195,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             out_xml = _resolve_safe_path(args.out_xml, anchor)
             out_json = _resolve_safe_path(args.out_json, anchor) if args.out_json else None
             raw_req = _read_text_nofollow(in_path, max_bytes=eff_max_bytes)
-            req_obj, strict_errs = _strict_loads_json(raw_req)
-            if strict_errs or not isinstance(req_obj, Mapping):
-                raise CbamExportValidationError(f"INVALID_REQUEST_JSON:{strict_errs}")
+            req_obj = _load_and_validate_request_json(raw_req)
             bundle = export_cbam_bundle(
                 declaration_id=req_obj["declaration_id"],
                 importer_eori=req_obj["importer_eori"],
@@ -2196,9 +2256,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             in_path = _resolve_safe_path(args.input, anchor)
             out_json = _resolve_safe_path(args.out_json, anchor) if args.out_json else None
             raw_req = _read_text_nofollow(in_path, max_bytes=eff_max_bytes)
-            req_obj, strict_errs = _strict_loads_json(raw_req)
-            if strict_errs or not isinstance(req_obj, Mapping):
-                raise CbamExportValidationError(f"INVALID_REQUEST_JSON:{strict_errs}")
+            req_obj = _load_and_validate_request_json(raw_req)
             rollup = compute_annual_quarterly_rollup(
                 importer_eori=req_obj["importer_eori"],
                 declarant_name=req_obj["declarant_name"],
@@ -2224,9 +2282,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             in_path = _resolve_safe_path(args.input, anchor)
             out_json = _resolve_safe_path(args.out_json, anchor) if args.out_json else None
             raw_req = _read_text_nofollow(in_path, max_bytes=eff_max_bytes)
-            req_obj, strict_errs = _strict_loads_json(raw_req)
-            if strict_errs or not isinstance(req_obj, Mapping):
-                raise CbamExportValidationError(f"INVALID_REQUEST_JSON:{strict_errs}")
+            req_obj = _load_and_validate_request_json(raw_req)
             settlement = compute_2026_cbam_settlement(
                 importer_eori=req_obj["importer_eori"],
                 declarant_name=req_obj["declarant_name"],
@@ -2256,9 +2312,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             in_path = _resolve_safe_path(args.input, anchor)
             out_json = _resolve_safe_path(args.out_json, anchor) if args.out_json else None
             raw_req = _read_text_nofollow(in_path, max_bytes=eff_max_bytes)
-            req_obj, strict_errs = _strict_loads_json(raw_req)
-            if strict_errs or not isinstance(req_obj, Mapping):
-                raise CbamExportValidationError(f"INVALID_REQUEST_JSON:{strict_errs}")
+            req_obj = _load_and_validate_request_json(raw_req)
             raw_weights = req_obj.get("cost_center_weights")
             if not isinstance(raw_weights, Mapping) or not raw_weights:
                 raise CbamExportValidationError("COST_CENTER_WEIGHTS_MUST_BE_NONEMPTY_MAPPING")
@@ -2293,9 +2347,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             in_path = _resolve_safe_path(args.input, anchor)
             out_json = _resolve_safe_path(args.out_json, anchor) if args.out_json else None
             raw_req = _read_text_nofollow(in_path, max_bytes=eff_max_bytes)
-            req_obj, strict_errs = _strict_loads_json(raw_req)
-            if strict_errs or not isinstance(req_obj, Mapping):
-                raise CbamExportValidationError(f"INVALID_REQUEST_JSON:{strict_errs}")
+            req_obj = _load_and_validate_request_json(raw_req)
             raw_inst = req_obj.get("installations")
             if not isinstance(raw_inst, list) or not raw_inst:
                 raise CbamExportValidationError("INSTALLATIONS_MUST_BE_NONEMPTY_LIST")
@@ -2341,7 +2393,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 1
     except (CbamExportValidationError, OSError, TypeError, AttributeError, ValueError, json.JSONDecodeError) as exc:
-        print(json.dumps({"ok": False, "error": str(exc)}, sort_keys=True, ensure_ascii=True))
+        err_out = json.dumps({"ok": False, "error": _sanitize_chr36(exc)}, sort_keys=True, ensure_ascii=True)
+        if chr(36) in err_out:
+            err_out = err_out.replace(chr(36), "[CHR36_REDACTED]")
+        print(err_out)
         return 1
 
     return 1

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muhur"
+version = "0.7.0"
+description = "Deterministic RFC 8785 JCS canonical JSON, RFC 6962 Merkle inclusion/consistency proofs, SLSA v1.0/in-toto SARIF 2.1.0 auditor, and SHA-256 file integrity sealer/verifier (USD-only, zero external dependencies)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+muhur = "muhur:main"
+muhur-slsa-sarif = "muhur_slsa_sarif:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["muhur", "muhur_v060_hardening", "muhur_witness_quorum", "muhur_slsa_sarif"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

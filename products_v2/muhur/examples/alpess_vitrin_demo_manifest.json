@@ -1,0 +1,31 @@
+{
+  "schema_version": "muhur.manifest.v1",
+  "is_id": "IS-ALPESS-VITRIN-MUHUR-DEMO-01",
+  "timestamp": "2026-12-01T18:30:42Z",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "alpess_vitrin_demo/alpess_vitrin_audit_summary.md",
+      "size_bytes": 287,
+      "sha256": "7cebc6ab71f958269b4f6b779e723421992ef5965c0f9abc702efa6ada7af2db"
+    },
+    {
+      "path": "alpess_vitrin_demo/alpess_vitrin_corridor_quote.json",
+      "size_bytes": 293,
+      "sha256": "96e6759eebf2ebe234398152a85734092c9914ba9c89e29adc15e259d978f1ea"
+    },
+    {
+      "path": "alpess_vitrin_demo/alpess_vitrin_vcg_settlement.json",
+      "size_bytes": 310,
+      "sha256": "4b0fa00de68513aee5e1655be0fc18285296e6da7aeb6521d5c4f0ff8e1d2589"
+    }
+  ],
+  "metadata": {
+    "paket_kodu": "KIMI-9303CF2575",
+    "konu": "KONU-4-ONCU-ARGE-VITRIN",
+    "demo": "ALPESS-VITRIN-DEMO-01"
+  },
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest_sha256": "22e240496fc340db9b2e7e52e50084fef59aaa6db4f34aa414cebce0fd77f4cb",
+  "seal_sha256": "863a4461653f3c1b335e2e72b535bd8da1e6add3f8eb25403dab3155e92e4ba8"
+}

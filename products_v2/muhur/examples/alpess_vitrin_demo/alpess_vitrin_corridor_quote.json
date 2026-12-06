@@ -1,0 +1,11 @@
+{
+  "demo_id": "ALPESS-VITRIN-DEMO-01",
+  "corridor": "IST-MUN-LTL-40FT",
+  "currency": "USD",
+  "base_freight_usd": 1840.0,
+  "fuel_surcharge_usd": 165.0,
+  "detention_cap_usd": 120.0,
+  "total_quote_usd": 2125.0,
+  "sla_hours": 54,
+  "deterministic_quote_engine": "alpess_vcg_corridor_v1"
+}

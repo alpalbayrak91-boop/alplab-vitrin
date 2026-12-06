@@ -1,0 +1,10 @@
+{
+  "payload": {
+    "doc": "demo-01",
+    "amount_usd": 45.0
+  },
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "body_hash": "72f092e89f802fd25d6c978902020c00863699396dbc527a8f2f84589538ba53",
+  "receipt_hash": "808e48d1d86bca0172220ea9e4c02f9aae094f22d560e73c90206dbdb124f677",
+  "verified": true
+}

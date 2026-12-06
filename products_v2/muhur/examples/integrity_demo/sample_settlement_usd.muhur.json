@@ -1,0 +1,21 @@
+{
+  "schema_version": "muhur.manifest.v1",
+  "is_id": "IS-MUHUR-INTEGRITY-DEMO-01",
+  "timestamp": "2026-12-01T22:30:00Z",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "sample_settlement_usd.json",
+      "size_bytes": 134,
+      "sha256": "e12ca3577ef13225fa1ecc09fe72eb448428e99e46d183501a878b070273fbd1"
+    }
+  ],
+  "merkle_root_sha256": "8e55d13e2abde6c20d9a6430b613ec0ca704b9907bdbc065269a25269155ea0c",
+  "metadata": {
+    "paket_kodu": "KIMI-91A75A77BF",
+    "currency": "USD"
+  },
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest_sha256": "e33b10033577cb5195ee9f8eb357e295abbb4a65e485ceb303d89e7eeb1cc462",
+  "seal_sha256": "91ea03a3a3a0e3a22c9d0a9c2eb55adadff8c466e191d6788445358749db4650"
+}

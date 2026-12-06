@@ -1,0 +1,174 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Kaynakli Rapor MCP Server",
+    "version": "4.3.0",
+    "description": "Single-tenant Apify Server Actor (SINGLE_TENANT_PER_RUN) implementing Model Context Protocol (MCP) Streamable HTTP 2025-03-26 at /mcp with deterministic signed numeric claim verification, ISO prefix/suffix currency and URL sanitization, SSRF-safe live URL evidence fetching, inline report annotation, RFC 6962 Merkle transparency receipts and inclusion proof verification, Origin DNS-rebinding protection, HTTP Idempotency-Key PPE deduplication, and integer micro-USD Pay-Per-Event (PPE) charging via Apify."
+  },
+  "externalDocs": {
+    "description": "Apify Actor Web Server Schema Documentation",
+    "url": "https://docs.apify.com/actors/development/actor-definition/web-server-schema"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getRoot",
+        "summary": "Service metadata and Apify readiness probe",
+        "responses": {
+          "200": {
+            "description": "Service is ready"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Liveness and readiness health check",
+        "responses": {
+          "200": {
+            "description": "Healthy status payload"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSchema",
+        "summary": "Retrieve live OpenAPI 3.0.3 schema",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.0.3 JSON document"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "get": {
+        "operationId": "mcpReadinessProbe",
+        "summary": "Apify Standby readiness probe on /mcp (returns 405 without probe header)",
+        "responses": {
+          "200": {
+            "description": "Readiness probe OK"
+          },
+          "405": {
+            "description": "Method Not Allowed without readiness probe header"
+          }
+        }
+      },
+      "post": {
+        "operationId": "mcpJsonRpcDispatch",
+        "summary": "MCP Streamable HTTP 2025-03-26 JSON-RPC 2.0 endpoint (initialize, ping, tools/list, tools/call: verify_report_claims, annotate_report, fetch_and_verify_report_claims, verify_claim_inclusion_proof, audit_apify_tos_and_ppe; supports Idempotency-Key, Mcp-Session-Id, MCP-Protocol-Version, and Origin DNS-rebinding guard)",
+        "parameters": [
+          {
+            "name": "Mcp-Session-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Active MCP session identifier returned by initialize."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional client idempotency key preventing duplicate claim-verified PPE charges on retries."
+          },
+          {
+            "name": "MCP-Protocol-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "MCP Streamable HTTP protocol version header (2025-03-26)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response or batch response"
+          },
+          "202": {
+            "description": "Notification accepted"
+          },
+          "400": {
+            "description": "Malformed JSON or batch exceeds MAX_BATCH_SIZE=50"
+          },
+          "403": {
+            "description": "Untrusted Origin header blocked by DNS-rebinding guard (-32003)"
+          },
+          "404": {
+            "description": "Unknown or terminated Mcp-Session-Id (-32001)"
+          },
+          "411": {
+            "description": "Missing Content-Length header"
+          },
+          "413": {
+            "description": "Payload exceeds 1 MiB limit"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "mcpDeleteSession",
+        "summary": "Terminate an active MCP session by Mcp-Session-Id header",
+        "responses": {
+          "204": {
+            "description": "Session terminated"
+          },
+          "400": {
+            "description": "Missing Mcp-Session-Id header"
+          },
+          "404": {
+            "description": "Unknown or already terminated session"
+          }
+        }
+      },
+      "options": {
+        "operationId": "mcpOptionsPreflight",
+        "summary": "CORS and allowed methods preflight for /mcp",
+        "responses": {
+          "204": {
+            "description": "Allowed methods: GET, POST, DELETE, OPTIONS"
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "operationId": "getMetrics",
+        "summary": "Thread-safe integer micro-USD PPE session ledger and idempotency metrics",
+        "responses": {
+          "200": {
+            "description": "Metrics snapshot (kaynakli_rapor_mcp_http_metrics_v4_3)"
+          }
+        }
+      }
+    }
+  },
+  "x-mcp-tools": [
+    {
+      "name": "verify_report_claims",
+      "description": "Deterministic signed numeric & unit/currency claim verification (OLCUM/HESAP/KAYNAKSIZ/CELISKILI) with RFC 6962 Merkle transparency root and SHA-256 receipt."
+    },
+    {
+      "name": "annotate_report",
+      "description": "Inline Markdown annotation inserting [OLCUM], [HESAP], [KAYNAKSIZ], [CELISKILI] tags with RFC 6962 Merkle transparency root and SHA-256 receipt."
+    },
+    {
+      "name": "fetch_and_verify_report_claims",
+      "description": "SSRF-safe live URL evidence fetcher (IP-pinned, max 3 redirects, 512 KiB cap) coupled with deterministic claim verification/annotation, per-URL snapshot_sha256, and RFC 6962 Merkle root."
+    },
+    {
+      "name": "verify_claim_inclusion_proof",
+      "description": "Fail-closed RFC 6962 Section 2.1.1 Merkle inclusion proof verifier for an individual claim verdict against a receipt merkle_transparency root."
+    },
+    {
+      "name": "audit_apify_tos_and_ppe",
+      "description": "Apify Store Publishing Terms and zero ASCII-36 compliance audit."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Kaynakli Rapor MCP Verifier Input",
+  "description": "Input schema for deterministic numeric claim verification against primary source documents (ISO currency codes only; zero ASCII-36).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "report_text": {
+      "title": "Report Text",
+      "type": "string",
+      "description": "Markdown or plain-text report containing numeric claims and inline primary source URLs.",
+      "editor": "textarea"
+    },
+    "sources": {
+      "title": "Primary Source Documents",
+      "type": "array",
+      "description": "Array of primary source objects with url, title, and content fields.",
+      "editor": "json"
+    },
+    "strict_mode": {
+      "title": "Strict Grounding Mode",
+      "type": "boolean",
+      "description": "When true, any KAYNAKSIZ or CELISKILI claim marks all_claims_grounded as false.",
+      "default": true
+    }
+  },
+  "required": ["report_text", "sources"]
+}

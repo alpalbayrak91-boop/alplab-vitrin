@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "kaynakli-rapor-mcp-verifier",
+  "title": "Kaynakli Rapor MCP - Deterministic Citation & Numeric Claim Verifier (v4.3.0)",
+  "version": "4.3.0",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "usesStandbyMode": true,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "webServerSchema": "./openapi.json",
+  "webServerMcpPath": "/mcp",
+  "isolationMode": "SINGLE_TENANT_PER_RUN",
+  "pricingInfo": {
+    "pricingModel": "PAY_PER_EVENT",
+    "apifyActorStartUsd": 0.00005,
+    "apifyActorStartMicroUsd": 50,
+    "claimVerifiedEventUsd": 0.004,
+    "claimVerifiedEventMicroUsd": 4000,
+    "creatorRevenueSharePct": 80
+  }
+}

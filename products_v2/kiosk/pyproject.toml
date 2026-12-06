@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kiosk-haccp-sim"
+version = "1.1.1"
+description = "Robotic Dessert Kiosk M/G/1 queue simulator, fail-closed HACCP cold-chain auditor, restock buffer optimizer, CIP/TOU energy tariff scheduler, and SARIF 2.1.0 CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+kiosk-cli = "kiosk_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "kiosk_cip_energy_tariff_scheduler",
+    "kiosk_cli",
+    "kiosk_haccp_and_restock_optimizer",
+    "kiosk_queue_spoilage_sim",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
